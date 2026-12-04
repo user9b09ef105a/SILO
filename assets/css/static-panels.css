@@ -1,0 +1,17 @@
+/* Dynamic feature discoverability: all public surfaces fail closed before API response. */
+a[data-silo-feature][hidden],a[data-silo-feature]:not([data-silo-visible="true"]),[data-audience-link-container]:not([data-silo-visible="true"]){display:none!important}
+[data-static-feature][hidden],#silo-access-wall[hidden],[data-static-feature][hidden]{display:none!important}
+.static-panel-wall{max-width:560px!important;margin:clamp(2rem,10vh,7rem) auto;padding:clamp(1.3rem,4vw,2.6rem);border:1px solid var(--line);border-radius:24px;text-align:center}.static-panel-wall .access-symbol{font-size:3rem;color:var(--accent)}.static-panel-wall form{display:grid;gap:12px;margin:2rem 0}.static-panel-wall label{text-align:start}.static-panel-wall input,.static-panel-wall button,.audience-exit{font:inherit;color:inherit;background:transparent;border:1px solid var(--line);padding:.8rem;border-radius:12px;min-width:0}.static-panel-wall button{background:var(--accent);color:#08252a;font-weight:650;cursor:pointer}.audience-exit{font-size:.8rem;cursor:pointer;opacity:.8;margin:2rem 0}.static-panel-wall button:focus-visible,.static-panel-wall input:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+
+/* SILO v1.21 workspace shell and identity */
+.article.static-wide{width:min(calc(100% - clamp(24px,4vw,70px)),1480px);max-width:1480px;padding-top:clamp(28px,5vw,70px)}.static-wide>.page-prose{max-width:none;width:100%}.static-wide .page-header{margin-bottom:20px}.panel-intro{border:1px solid var(--line);border-radius:24px;overflow:hidden;margin:0 0 24px;background:var(--surface)}.panel-art[hidden]{display:none!important}.panel-art img{width:100%;height:clamp(135px,22vw,265px);object-fit:cover;display:block;margin:0!important;border-radius:0!important}.panel-intro-copy{padding:clamp(18px,3vw,34px)}.panel-intro-copy h2{margin:6px 0 12px!important;font-size:clamp(1.5rem,3vw,2.5rem);letter-spacing:-.03em}.panel-intro-copy p{max-width:75ch;margin:0!important}.panel-kicker{font-size:.75rem;letter-spacing:.11em;color:var(--accent);font-weight:700}.silo-owner-tick{display:inline-flex!important;vertical-align:middle;align-items:center;justify-content:center;flex:none;width:1.15em;height:1.15em;margin-inline:5px;border-radius:50%;background:#1677d9;color:white!important;font:700 .8em/1 system-ui;box-shadow:0 0 0 2px var(--surface,transparent)}
+/* Git-backed workspaces: labels and controls remain readable on mobile and RTL. */
+[data-public-workspace] { display:grid; gap:1rem; }
+[data-public-workspace] form { display:grid; gap:0.85rem; }
+[data-public-workspace] form label { display:grid; gap:0.35rem; }
+[data-public-workspace] form input,[data-public-workspace] form textarea { width:100%; min-width:0; box-sizing:border-box; }
+[data-public-workspace] .button { margin:.25rem; }
+[data-public-workspace] article { overflow-wrap:anywhere; }
+
+
+.terminal-page .silo-terminal{margin:20px 0;min-height:0;display:flex;flex-direction:column;box-sizing:border-box}.terminal-page .terminal-output{height:clamp(240px,45vh,420px);min-height:0;flex:0 0 auto;overflow:auto}.terminal-page .terminal-prompt,.terminal-page .terminal-status{flex:0 0 auto}.terminal-page .terminal-prompt{padding:10px 14px}.terminal-page .terminal-prompt button{border:1px solid #244e34;background:#091b10}.terminal-page .terminal-status{font-size:.72rem;color:#82b491}.terminal-page .silo-terminal .terminal-output .command{color:#8cffab}@media(max-width:600px){.terminal-page .terminal-output{height:280px}.terminal-page .terminal-prompt span{flex-basis:auto}}

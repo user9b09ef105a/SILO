@@ -1,0 +1,8 @@
+---
+layout: null
+permalink: /search.json
+sitemap: false
+---
+[
+{% assign emitted = false %}{% for post in site.posts %}{% unless post.draft or post.desk_draft or post.silo_desk_preview or post.published == false or post.path contains '_drafts/' %}{% if emitted %},{% endif %}{"title":{{ post.title | jsonify }},"summary":{{ post.summary | default: post.excerpt | strip_html | normalize_whitespace | jsonify }},"url":{{ post.url | relative_url | jsonify }},"date":{{ post.date | date_to_xmlschema | jsonify }},"lang":{{ post.lang | default: site.default_lang | jsonify }},"kind":{{ post.kind | default: 'post' | jsonify }},"domain":{{ post.domain | default: site.content_defaults.domain | jsonify }},"nature":{{ post.nature | default: site.content_defaults.nature | jsonify }},"media":{{ post.media_type | default: site.content_defaults.media_type | jsonify }},"path":{{ post.taxonomy_path | default: post.domain | jsonify }},"content_id":{{ post.content_id | default: post.slug | jsonify }},"parent_id":{{ post.parent_id | default: '' | jsonify }},"series":{{ post.series | default: '' | jsonify }},"tags":{{ post.tags | jsonify }}}{% assign emitted = true %}{% endunless %}
+{% endfor %}]

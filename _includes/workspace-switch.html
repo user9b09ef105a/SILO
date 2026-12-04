@@ -1,0 +1,13 @@
+{% case page.nav_key %}
+{% when 'library' or 'second-brain' %}
+{% assign first_url = '/library/' %}{% assign first_en = 'Knowledge Hub' %}{% assign first_fa = 'مرکز دانش' %}{% assign second_url = '/second-brain/' %}{% assign second_en = 'Knowledge Graph' %}{% assign second_fa = 'گراف دانش' %}{% assign second_gate = 'graph' %}
+{% when 'solutions' or 'klaus' %}
+<nav class="nx-section-links nx-workspace-switch shell klaus-switch" aria-label="Workspace views">
+<a href="{{ '/requests/' | relative_url }}" hidden data-silo-feature="solutions"{% if page.nav_key == 'solutions' %} aria-current="page"{% endif %}><span data-silo-name="solutions" data-localized-en="Questions &amp; Ideas" data-localized-fa="پرسش‌ها و ایده‌ها">Questions &amp; Ideas</span></a>
+<a href="{{ '/intelligence-chat/' | relative_url }}" hidden data-klaus-link{% if page.nav_key == 'klaus' %} aria-current="page"{% endif %}><img src="{{ '/assets/brand/klaus.svg' | relative_url }}" alt="" width="22" height="22"><span data-silo-name="klaus" data-localized-en="Klaus" data-localized-fa="کلاوس">Klaus</span></a>
+</nav>
+{% endcase %}
+{% if first_url %}<nav class="nx-section-links nx-workspace-switch shell" aria-label="Workspace views">
+<a data-silo-name="library" href="{{ first_url | relative_url }}" {% if page.url == first_url %}aria-current="page"{% elsif first_gate %}hidden data-silo-feature="{{ first_gate }}"{% endif %} data-localized-en="{{ first_en | escape }}" data-localized-fa="{{ first_fa | escape }}">{{ first_en }}</a>
+<a data-silo-name="second-brain" href="{{ second_url | relative_url }}" {% if page.url == second_url %}aria-current="page"{% elsif second_gate %}hidden data-silo-feature="{{ second_gate }}"{% endif %} data-localized-en="{{ second_en | escape }}" data-localized-fa="{{ second_fa | escape }}">{{ second_en }}</a>
+</nav>{% endif %}

@@ -1,0 +1,15 @@
+{% assign panel_key = include.feature | default: page.nav_key %}
+{% assign panel_cfg = nil %}
+{% assign banner_src = include.image %}
+{% assign banner_hidden = false %}
+{% assign panel_heading = include.heading %}{% assign panel_heading_fa = include.heading_fa %}
+{% assign panel_desc = include.desc %}{% assign panel_desc_fa = include.desc_fa %}
+  {% assign panel_cfg = site.data.public_access.panels[panel_key] %}
+  {% assign panel_heading = panel_cfg.heading_en | default: panel_heading %}{% assign panel_heading_fa = panel_cfg.heading_fa | default: panel_heading_fa %}
+  {% assign panel_desc = panel_cfg.desc_en | default: panel_desc %}{% assign panel_desc_fa = panel_cfg.desc_fa | default: panel_desc_fa %}
+  {% unless include.feature %}{% if panel_cfg.mode == 'hidden' %}{% assign banner_hidden = true %}{% elsif panel_cfg.mode == 'custom' and panel_cfg.image != '' %}{% assign banner_src = panel_cfg.image %}{% endif %}{% endunless %}
+<section class="panel-intro" {% if include.feature %}data-panel-intro="{{ include.feature }}" data-default-banner="{% if include.image and include.image != '' %}{{ include.image | relative_url }}{% endif %}"{% else %}data-static-panel-intro{% endif %}>
+<div class="panel-art"{% if include.feature or banner_hidden %} hidden{% endif %}><img{% unless include.feature or banner_hidden %} src="{{ banner_src | relative_url }}"{% endunless %} alt="" decoding="async"{% unless include.feature %} width="1600" height="520"{% endunless %}></div>
+{% unless include.image_only %}<div class="panel-intro-copy"><p class="panel-kicker" data-localized-en="{{ include.kicker | escape }}" data-localized-fa="{{ include.kicker_fa | escape }}">{{ include.kicker | escape }}</p>
+<h2 data-localized-en="{{ panel_heading | escape }}" data-localized-fa="{{ panel_heading_fa | escape }}">{{ panel_heading | escape }}</h2>
+<p data-panel-description data-localized-en="{{ panel_desc | escape }}" data-localized-fa="{{ panel_desc_fa | escape }}">{{ panel_desc | escape }}</p></div>{% endunless %}</section>

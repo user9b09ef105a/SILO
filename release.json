@@ -1,0 +1,6 @@
+---
+layout: null
+permalink: /release.json
+sitemap: false
+---
+{"version":1,"release":"1.52.8-alpha","revision":{{ site.silo_commit | default: "" | jsonify }},"tree":{{ site.silo_tree | default: "" | jsonify }}}

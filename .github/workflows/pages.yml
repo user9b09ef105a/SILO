@@ -1,0 +1,151 @@
+name: Deploy SILO to GitHub Pages
+
+on:
+  push:
+    branches: ["main"]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  build:
+    if: github.repository == 'user9b09ef105a/SILO'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v6
+
+      - name: Run SILO source checks
+        shell: pwsh
+        run: |
+          ./scripts/check-founder.ps1
+          ./scripts/check.ps1
+          ./scripts/test-publication-boundary.ps1
+
+      - name: Test profile data editor
+        run: cd desk && python3 -m unittest -v test_profile_editor test_public_studio test_soundtrack test_space_studio && python3 -c "from pathlib import Path; from public_studio import read; read(Path('..').resolve()); from space_studio import result; result(Path('..').resolve())"
+
+      - name: Test Execute review
+        run: cd desk && python3 -m unittest -v test_execute_review test_publication_history
+        env:
+          SILO_REPO: ${{ runner.temp }}/silo-test-repo
+          SILO_DESK_DATA_ROOT: ${{ runner.temp }}/silo-test-runtime
+
+      - name: Test Git-backed public runtime
+        run: node scripts/test-klaus.js && node scripts/test-public-runtime.js && node scripts/test-toolkit-experiences.js && node scripts/test-connect-terminal.js && node scripts/test-space.js && node scripts/test-retro.js && node --check desk/static/space-studio.js && node --check assets/js/connect.js && node --check assets/js/terminal.js && node --check assets/js/audio.js && node --check assets/js/utilities.js && node --check desk/static/public-studio.js && node --check desk/static/publication-history.js
+
+      - name: Setup Ruby
+        # Pinned to the full SHA used by GitHub's official Jekyll Pages starter workflow.
+        uses: ruby/setup-ruby@95ef2b042f9d7a56d8268cba8559e2842e2ad01b
+        with:
+          ruby-version: "3.3"
+          bundler-cache: true
+
+      - name: Verify Ruby runtime
+        run: bundle exec ruby scripts/test-ruby-runtime.rb
+
+      - name: Test GitHub-style profile rendering
+        run: bundle exec ruby scripts/test-profile-readme.rb
+
+      - name: Test full static site
+        run: ruby scripts/test-foundation.rb && bundle exec ruby scripts/test-site-build.rb
+
+      - name: Setup Pages
+        id: pages
+        uses: actions/configure-pages@v5
+
+      - name: Create production URL config
+        shell: bash
+        run: |
+          set -euo pipefail
+          cat > _config.production.yml <<EOF
+          url: "${{ steps.pages.outputs.origin }}"
+          baseurl: "${{ steps.pages.outputs.base_path }}"
+          silo_commit: "${{ github.sha }}"
+          silo_tree: "$(git rev-parse HEAD^{tree})"
+          silo_staging: false
+          EOF
+
+      - name: Build SILO
+        run: bundle exec jekyll build --config _config.yml,_config.production.yml --strict_front_matter
+        env:
+          JEKYLL_ENV: production
+
+      - name: Verify generated site
+        shell: bash
+        run: |
+          set -euo pipefail
+          BASE_PATH="${{ steps.pages.outputs.base_path }}"
+          test -f _site/index.html
+          test -f _site/out-of-the-box/index.html
+          test ! -e _site/legal/index.html
+          test -f _site/LICENSE
+          test -f _site/NOTICE
+          test -f _site/THIRD_PARTY_NOTICES.md
+          test -f _site/assets/css/main.css
+          test -f _site/assets/js/site.js
+          test -f _site/library/index.html
+          test -f _site/space/index.html
+          test -f _site/assets/js/space-defaults.json
+          test -f _site/archive/index.html
+          test -f _site/topics/index.html
+          test -f _site/projects/index.html
+          test -f _site/search/index.html
+          test -f _site/search.json
+          test -f _site/klaus-index.json
+          python3 -m json.tool _site/klaus-index.json >/dev/null
+          test -f _site/release.json
+          python3 -c 'import json,sys; p=json.load(open("_site/release.json")); assert p["revision"]==sys.argv[1] and p["tree"]==sys.argv[2] and p["release"]==json.load(open("silo.version.json"))["version"]' "${{ github.sha }}" "$(git rev-parse HEAD^{tree})"
+          test -f _site/public-access.json
+          test ! -e _site/relay
+          test ! -e _site/.silo
+          test -f _site/assets/js/public-runtime.js
+          grep -F "${BASE_PATH}/assets/js/public-runtime.js" _site/index.html
+          python3 -m json.tool _site/public-access.json >/dev/null
+          test -f _site/feed.xml
+          test -f _site/sitemap.xml
+          grep -F "${BASE_PATH}/assets/css/main.css" _site/index.html
+          grep -F "${BASE_PATH}/library/" _site/index.html
+          grep -F "${BASE_PATH}/archive/" _site/archive/index.html
+          grep -F "rel=\"canonical\"" _site/index.html
+          if [ "${{ github.repository }}" = "user9b09ef105a/SILO" ]; then
+            grep -F "${{ steps.pages.outputs.origin }}${BASE_PATH}/" _site/sitemap.xml
+          fi
+          test -f _site/feed-en.xml
+          test -f _site/feed-fa.xml
+          grep -F 'data-language-switch="fa"' _site/index.html
+          SITE_BYTES=$(du -sb _site | cut -f1)
+          MAX_BYTES=$((900 * 1024 * 1024))
+          echo "Generated site size: $((SITE_BYTES / 1024 / 1024)) MB"
+          if [ "$SITE_BYTES" -gt "$MAX_BYTES" ]; then echo "Generated site exceeds SILO 900 MB safety target."; exit 1; fi
+
+      - name: Audit production SEO
+        if: github.repository == 'user9b09ef105a/SILO'
+        run: bundle exec ruby scripts/audit-seo.rb _site "${{ steps.pages.outputs.base_path }}"
+
+      - name: Upload Pages artifact
+        uses: actions/upload-pages-artifact@v4
+        with:
+          path: ./_site
+
+  deploy:
+    if: github.repository == 'user9b09ef105a/SILO'
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    runs-on: ubuntu-latest
+    needs: build
+    permissions:
+      pages: write
+      id-token: write
+    steps:
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v4

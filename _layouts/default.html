@@ -1,0 +1,20 @@
+<!doctype html>
+{% assign initial_lang = page.lang | default: site.default_lang | default: 'en' %}
+<html lang="{{ initial_lang }}" dir="{% if initial_lang == 'fa' %}rtl{% else %}ltr{% endif %}" data-active-lang="{{ initial_lang }}" data-theme="ocean">
+{% include head.html %}
+<body{% if page.nav_key == "terminal" %} class="terminal-page"{% elsif page.nav_key == "out-of-the-box" %} class="signature-page"{% endif %} data-baseurl="{{ site.baseurl }}" data-page-lang="{{ page.lang | default: '' }}">
+  {% include header.html %}
+  <main id="content" class="main">
+    {% if site.silo_staging == true %}<aside role="note" class="silo-staging-notice" data-localized-en="SILO · Test environment" data-localized-fa="SILO · محیط آزمایشی">SILO · Test environment</aside>{% endif %}
+    {{ content }}</main>
+  {% unless page.nav_key == "out-of-the-box" %}
+  {% include footer.html %}
+  {% include audio.html %}
+  {% endunless %}
+  <script src="{{ '/assets/js/site.js' | relative_url }}" defer></script>
+  <script src="{{ '/assets/js/brand-preview.js' | relative_url }}" defer></script>
+  {% unless page.nav_key == "out-of-the-box" %}
+  <script>window.addEventListener('load',function(){var start=function(){var s=document.createElement('script');s.src={{ '/assets/js/intelligence.js' | relative_url | jsonify }};s.defer=true;s.dataset.siloEnhancement='intelligence';document.body.appendChild(s)};if('requestIdleCallback' in window){requestIdleCallback(start,{timeout:1400})}else{setTimeout(start,260)}},{once:true});</script>
+  {% endunless %}
+</body>
+</html>

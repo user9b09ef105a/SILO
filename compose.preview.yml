@@ -1,0 +1,137 @@
+services:
+  preview:
+    build:
+      context: .
+      dockerfile: Dockerfile.preview
+    image: silo-publishing-preview:1.52.8
+    working_dir: /workspace
+    init: true
+    environment:
+      JEKYLL_ENV: development
+      BUNDLE_GEMFILE: /opt/silo/Gemfile
+      BUNDLE_FROZEN: "true"
+      SILO_PREVIEW_BASEURL: "${SILO_PREVIEW_BASEURL:-/SILO}"
+      SILO_INCLUDE_DRAFTS: "${SILO_INCLUDE_DRAFTS:-1}"
+      SILO_ENABLE_LIVERELOAD: "${SILO_ENABLE_LIVERELOAD:-1}"
+    volumes:
+      - .:/workspace:ro
+    tmpfs:
+      - /tmp
+      - /workspace/.silo
+    ports:
+      - "127.0.0.1:${SILO_PREVIEW_PORT:-4000}:4000"
+      - "127.0.0.1:${SILO_LIVERELOAD_PORT:-35729}:35729"
+    command:
+      - bash
+      - -lc
+      - >-
+        DRAFT_ARGS=""; LIVE_ARGS=""; CONFIG="/workspace/_config.yml,/workspace/_config.preview.yml";
+        if [ "$${SILO_INCLUDE_DRAFTS}" = "1" ]; then DRAFT_ARGS="--drafts"; fi;
+        if [ "$${SILO_ENABLE_LIVERELOAD}" = "1" ]; then LIVE_ARGS="--livereload --livereload-port 35729"; fi;
+        exec bundle exec jekyll serve
+        --source /workspace
+        --config "$${CONFIG}"
+        --host 0.0.0.0
+        --port 4000
+        $${LIVE_ARGS}
+        --force_polling
+        $${DRAFT_ARGS}
+        --strict_front_matter
+        --disable-disk-cache
+        --baseurl "$${SILO_PREVIEW_BASEURL}"
+        --destination /tmp/silo-site
+
+
+  # Serves only the last successful candidate built from a temporary Git index.
+  release-preview:
+    image: silo-publishing-preview:1.52.8
+    working_dir: /tmp
+    init: true
+    environment:
+      BUNDLE_GEMFILE: /opt/silo/Gemfile
+      BUNDLE_FROZEN: "true"
+      JEKYLL_ENV: production
+    volumes:
+      - ./.silo/desk/release:/release
+    tmpfs:
+      - /tmp
+    ports:
+      - "127.0.0.1:4001:4000"
+    command: ["bundle", "exec", "ruby", "-run", "-e", "httpd", "--", "--port=4000", "--bind-address=0.0.0.0", "/release/site"]
+
+  redis:
+    image: redis:7-alpine
+    command: ["redis-server", "--save", "", "--appendonly", "no"]
+    init: true
+    tmpfs:
+      - /data
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 2s
+      timeout: 2s
+      retries: 20
+
+  desk:
+    build:
+      context: ./desk
+      dockerfile: Dockerfile
+    image: silo-publishing-desk:1.52.8
+    working_dir: /app
+    init: true
+    environment: &desk-env
+      SILO_REPO: /workspace
+      SILO_DESK_PORT: 8787
+      SILO_PREVIEW_ORIGIN: "${SILO_PREVIEW_ORIGIN:-http://127.0.0.1:4000}"
+      SILO_PREVIEW_INTERNAL_ORIGIN: "http://preview:4000"
+      SILO_DESK_DATA_ROOT: "/desk-data"
+      SILO_DESK_AGENT_TOKEN: "${SILO_DESK_AGENT_TOKEN:-}"
+      SILO_PREVIEW_BASEURL: "${SILO_PREVIEW_BASEURL:-/SILO}"
+      SILO_DESK_MAX_UPLOAD_BYTES: "52428800"
+      SILO_DESK_REDIS_URL: redis://redis:6379/0
+      SILO_DESK_CELERY_RESULT_BACKEND: redis://redis:6379/1
+    volumes:
+      - .:/workspace
+      - silo-desk-runtime:/desk-data
+    ports:
+      - "127.0.0.1:${SILO_DESK_PORT:-8787}:8787"
+    depends_on:
+      redis:
+        condition: service_healthy
+    command: ["uvicorn", "silodesk.asgi:application", "--host", "0.0.0.0", "--port", "8787", "--workers", "1"]
+
+  desk-worker:
+    build:
+      context: ./desk
+      dockerfile: Dockerfile
+    image: silo-publishing-desk:1.52.8
+    working_dir: /app
+    init: true
+    environment: *desk-env
+    volumes:
+      - .:/workspace
+      - silo-desk-runtime:/desk-data
+    depends_on:
+      redis:
+        condition: service_healthy
+    command: ["celery", "-A", "silodesk.celery:app", "worker", "--loglevel=INFO", "--concurrency=2"]
+
+  desk-beat:
+    build:
+      context: ./desk
+      dockerfile: Dockerfile
+    image: silo-publishing-desk:1.52.8
+    working_dir: /app
+    init: true
+    environment: *desk-env
+    volumes:
+      - .:/workspace
+      - silo-desk-runtime:/desk-data
+    tmpfs:
+      - /tmp
+    depends_on:
+      redis:
+        condition: service_healthy
+    command: ["celery", "-A", "silodesk.celery:app", "beat", "--loglevel=INFO", "--schedule=/tmp/celerybeat-schedule"]
+
+volumes:
+  silo-desk-runtime:

@@ -1,0 +1,35 @@
+FROM ruby:3.3-bookworm
+
+ARG BUNDLER_VERSION=4.0.20
+
+ENV BUNDLE_JOBS=4 \
+    BUNDLE_RETRY=3 \
+    BUNDLE_WITHOUT="" \
+    BUNDLE_GEMFILE=/opt/silo/Gemfile \
+    BUNDLE_DISABLE_VERSION_CHECK=true
+
+RUN gem install bundler -v "${BUNDLER_VERSION}" --no-document
+
+WORKDIR /opt/silo
+COPY Gemfile ./Gemfile
+
+# Bundler 4 enables lockfile checksums by default. Some platform-specific gems
+# can initially resolve with an empty checksum entry. Normalize/fill checksums
+# explicitly, then prove the generated image can run in frozen mode *during the
+# image build* so a bad lockfile never survives until container startup.
+RUN bundle install \
+    && test -f Gemfile.lock \
+    && bundle lock --add-checksums \
+    && BUNDLE_FROZEN=true bundle check \
+    && BUNDLE_FROZEN=true bundle exec jekyll --version \
+    && BUNDLE_FROZEN=true bundle exec jekyll build --help | grep -q -- '--disable-disk-cache'
+
+# Verify actual library initialization and rendering before accepting an image.
+COPY scripts/test-ruby-runtime.rb /opt/silo/test-ruby-runtime.rb
+RUN BUNDLE_FROZEN=true bundle exec ruby /opt/silo/test-ruby-runtime.rb
+
+WORKDIR /workspace
+
+EXPOSE 4000 35729
+
+CMD ["bash", "-lc", "exec bundle exec jekyll serve --source /workspace --host 0.0.0.0 --port 4000 --disable-disk-cache"]

@@ -1,0 +1,11 @@
+---
+layout: null
+permalink: /klaus-index.json
+sitemap: false
+---
+{% assign klaus_enabled = site.data.public_access.klaus %}
+{"version":1,"enabled":{% if klaus_enabled != false %}true{% else %}false{% endif %},"limited":{% if site.posts.size > 2000 or site.data.silo_space_index.size > 1000 %}true{% else %}false{% endif %},"entries":[
+{% if klaus_enabled != false %}
+{% assign emitted = false %}{% for post in site.posts limit: 2000 %}{% unless post.draft or post.desk_draft or post.silo_desk_preview or post.seo_noindex or post.sitemap == false or post.published == false or post.path contains '_drafts/' %}{% if emitted %},{% endif %}{"title":{{ post.title | jsonify }},"summary":{{ post.summary | default: post.excerpt | strip_html | normalize_whitespace | truncate: 1000, '' | jsonify }},"text":{{ post.content | strip_html | normalize_whitespace | truncate: 6000, '' | jsonify }},"url":{{ post.url | relative_url | jsonify }},"lang":{{ post.lang | default: site.default_lang | jsonify }},"kind":"knowledge","keywords":{{ post.domain | append: ' ' | append: post.nature | append: ' ' | append: post.kind | append: ' ' | append: post.content_id | append: ' ' | append: post.tags | jsonify }}}{% assign emitted = true %}{% endunless %}{% endfor %}
+{% assign space_pages = site.pages | where: 'layout', 'space-entry' %}{% for p in space_pages limit: 1000 %}{% unless p.seo_noindex or p.sitemap == false %}{% if emitted %},{% endif %}{"title":{{ p.title | jsonify }},"summary":{{ p.space_entry.link_description | default: p.summary | strip_html | normalize_whitespace | truncate: 1000, '' | jsonify }},"text":{{ p.space_entry.body | normalize_whitespace | truncate: 6000, '' | jsonify }},"url":{{ p.url | relative_url | jsonify }},"lang":{{ p.lang | default: site.default_lang | jsonify }},"kind":"space","keywords":{{ p.space_entry.tags | join: ' ' | jsonify }}}{% assign emitted = true %}{% endunless %}{% endfor %}
+{% endif %}]}

@@ -1,0 +1,1 @@
+{%- assign asset = include.path -%}{%- if asset contains '://' -%}{{ asset | escape }}{%- else -%}{{ asset | relative_url | escape }}{%- endif -%}

@@ -1,0 +1,765 @@
+{
+  "version": "2.0.0",
+  "tasks": [
+    {
+      "label": "SILO: Open SILO Desk",
+      "type": "shell",
+      "command": "powershell",
+      "args": [
+        "-ExecutionPolicy",
+        "Bypass",
+        "-File",
+        "${workspaceFolder}\\scripts\\desk.ps1"
+      ],
+      "problemMatcher": []
+    },
+    {
+      "label": "SILO: Stop SILO Desk",
+      "type": "shell",
+      "command": "powershell",
+      "args": [
+        "-ExecutionPolicy",
+        "Bypass",
+        "-File",
+        "${workspaceFolder}\\scripts\\desk-stop.ps1"
+      ],
+      "problemMatcher": []
+    },
+    {
+      "label": "SILO: Desk logs",
+      "type": "shell",
+      "command": "powershell",
+      "args": [
+        "-ExecutionPolicy",
+        "Bypass",
+        "-File",
+        "${workspaceFolder}\\scripts\\desk-logs.ps1"
+      ],
+      "problemMatcher": []
+    },
+    {
+      "label": "SILO: First GitHub setup",
+      "type": "shell",
+      "command": "powershell",
+      "args": [
+        "-ExecutionPolicy",
+        "Bypass",
+        "-File",
+        "${workspaceFolder}\\scripts\\setup-github.ps1",
+        "-Owner",
+        "user9b09ef105a",
+        "-Repo",
+        "SILO"
+      ],
+      "problemMatcher": []
+    },
+    {
+      "label": "SILO: Test PowerShell scripts",
+      "type": "shell",
+      "command": "powershell",
+      "args": [
+        "-ExecutionPolicy",
+        "Bypass",
+        "-File",
+        "${workspaceFolder}\\scripts\\test-powershell.ps1"
+      ],
+      "problemMatcher": []
+    },
+    {
+      "label": "SILO: New domain hub",
+      "type": "shell",
+      "command": "powershell",
+      "args": [
+        "-ExecutionPolicy",
+        "Bypass",
+        "-File",
+        "${workspaceFolder}\\scripts\\new-domain.ps1",
+        "-DomainId",
+        "${input:domainId}",
+        "-Title",
+        "${input:domainTitle}",
+        "-Lang",
+        "${input:contentLang}",
+        "-Summary",
+        "${input:contentSummary}",
+        "-Open",
+        "-Preview"
+      ],
+      "problemMatcher": []
+    },
+    {
+      "label": "SILO: New domain content",
+      "type": "shell",
+      "command": "powershell",
+      "args": [
+        "-ExecutionPolicy",
+        "Bypass",
+        "-File",
+        "${workspaceFolder}\\scripts\\new-domain-content.ps1",
+        "-DomainId",
+        "${input:domainId}",
+        "-Section",
+        "${input:domainSection}",
+        "-RelativePath",
+        "${input:domainRelativePath}",
+        "-Title",
+        "${input:contentTitle}",
+        "-Slug",
+        "${input:contentSlug}",
+        "-Lang",
+        "${input:contentLang}",
+        "-Type",
+        "${input:domainContentType}",
+        "-Nature",
+        "${input:domainNature}",
+        "-Summary",
+        "${input:contentSummary}",
+        "-Open"
+      ],
+      "problemMatcher": []
+    },
+    {
+      "label": "SILO: Domain status",
+      "type": "shell",
+      "command": "powershell",
+      "args": [
+        "-ExecutionPolicy",
+        "Bypass",
+        "-File",
+        "${workspaceFolder}\\scripts\\domain-status.ps1",
+        "-DomainId",
+        "${input:domainId}"
+      ],
+      "problemMatcher": []
+    },
+    {
+      "label": "SILO: New content",
+      "type": "shell",
+      "command": "powershell",
+      "args": [
+        "-ExecutionPolicy",
+        "Bypass",
+        "-File",
+        "${workspaceFolder}\\scripts\\new-content.ps1",
+        "-Type",
+        "${input:contentType}",
+        "-Lang",
+        "${input:contentLang}",
+        "-Domain",
+        "${input:contentDomain}",
+        "-Nature",
+        "${input:contentNature}",
+        "-MediaType",
+        "${input:mediaType}",
+        "-Slug",
+        "${input:contentSlug}",
+        "-TranslationKey",
+        "${input:translationKey}",
+        "-Title",
+        "${input:contentTitle}",
+        "-Tags",
+        "${input:contentTags}",
+        "-Summary",
+        "${input:contentSummary}",
+        "-Open"
+      ],
+      "problemMatcher": []
+    },
+    {
+      "label": "SILO: New article from Markdown file",
+      "type": "shell",
+      "command": "powershell",
+      "args": [
+        "-ExecutionPolicy",
+        "Bypass",
+        "-File",
+        "${workspaceFolder}\\scripts\\new-content.ps1",
+        "-Type",
+        "${input:contentType}",
+        "-Lang",
+        "${input:contentLang}",
+        "-Domain",
+        "${input:contentDomain}",
+        "-Nature",
+        "${input:contentNature}",
+        "-Slug",
+        "${input:contentSlug}",
+        "-TranslationKey",
+        "${input:translationKey}",
+        "-Title",
+        "${input:contentTitle}",
+        "-Tags",
+        "${input:contentTags}",
+        "-Summary",
+        "${input:contentSummary}",
+        "-BodyFile",
+        "${input:bodyFilePath}",
+        "-Media",
+        "${input:mediaPath}",
+        "-Open"
+      ],
+      "problemMatcher": []
+    },
+    {
+      "label": "SILO: Create + publish Markdown file",
+      "type": "shell",
+      "command": "powershell",
+      "args": [
+        "-ExecutionPolicy",
+        "Bypass",
+        "-File",
+        "${workspaceFolder}\\scripts\\new-content.ps1",
+        "-Type",
+        "${input:contentType}",
+        "-Lang",
+        "${input:contentLang}",
+        "-Domain",
+        "${input:contentDomain}",
+        "-Nature",
+        "${input:contentNature}",
+        "-Slug",
+        "${input:contentSlug}",
+        "-TranslationKey",
+        "${input:translationKey}",
+        "-Title",
+        "${input:contentTitle}",
+        "-Tags",
+        "${input:contentTags}",
+        "-Summary",
+        "${input:contentSummary}",
+        "-BodyFile",
+        "${input:bodyFilePath}",
+        "-Media",
+        "${input:mediaPath}",
+        "-Publish",
+        "-PublishMessage",
+        "${input:commitMessage}"
+      ],
+      "problemMatcher": []
+    },
+    {
+      "label": "SILO: New media content",
+      "type": "shell",
+      "command": "powershell",
+      "args": [
+        "-ExecutionPolicy",
+        "Bypass",
+        "-File",
+        "${workspaceFolder}\\scripts\\new-content.ps1",
+        "-Type",
+        "${input:mediaContentType}",
+        "-Lang",
+        "${input:contentLang}",
+        "-Domain",
+        "${input:contentDomain}",
+        "-Nature",
+        "${input:contentNature}",
+        "-Slug",
+        "${input:contentSlug}",
+        "-TranslationKey",
+        "${input:translationKey}",
+        "-Title",
+        "${input:contentTitle}",
+        "-Tags",
+        "${input:contentTags}",
+        "-Summary",
+        "${input:contentSummary}",
+        "-Media",
+        "${input:mediaPath}",
+        "-Open"
+      ],
+      "problemMatcher": []
+    },
+    {
+      "label": "SILO: New draft",
+      "type": "shell",
+      "command": "powershell",
+      "args": [
+        "-ExecutionPolicy",
+        "Bypass",
+        "-File",
+        "${workspaceFolder}\\scripts\\new-content.ps1",
+        "-Type",
+        "${input:contentType}",
+        "-Lang",
+        "${input:contentLang}",
+        "-Domain",
+        "${input:contentDomain}",
+        "-Nature",
+        "${input:contentNature}",
+        "-MediaType",
+        "${input:mediaType}",
+        "-Slug",
+        "${input:contentSlug}",
+        "-TranslationKey",
+        "${input:translationKey}",
+        "-Title",
+        "${input:contentTitle}",
+        "-Tags",
+        "${input:contentTags}",
+        "-Summary",
+        "${input:contentSummary}",
+        "-Draft",
+        "-Open"
+      ],
+      "problemMatcher": []
+    },
+    {
+      "label": "SILO: Publish draft",
+      "type": "shell",
+      "command": "powershell",
+      "args": [
+        "-ExecutionPolicy",
+        "Bypass",
+        "-File",
+        "${workspaceFolder}\\scripts\\publish-draft.ps1",
+        "-Draft",
+        "${input:draftName}",
+        "-Open"
+      ],
+      "problemMatcher": []
+    },
+    {
+      "label": "SILO: Check",
+      "type": "shell",
+      "command": "powershell",
+      "args": [
+        "-ExecutionPolicy",
+        "Bypass",
+        "-File",
+        "${workspaceFolder}\\scripts\\check.ps1"
+      ],
+      "problemMatcher": []
+    },
+    {
+      "label": "SILO: Content report",
+      "type": "shell",
+      "command": "powershell",
+      "args": [
+        "-ExecutionPolicy",
+        "Bypass",
+        "-File",
+        "${workspaceFolder}\\scripts\\content-report.ps1"
+      ],
+      "problemMatcher": []
+    },
+    {
+      "label": "SILO: Performance report",
+      "type": "shell",
+      "command": "powershell",
+      "args": [
+        "-ExecutionPolicy",
+        "Bypass",
+        "-File",
+        "${workspaceFolder}\\scripts\\performance-report.ps1"
+      ],
+      "problemMatcher": []
+    },
+    {
+      "label": "SILO: Media report",
+      "type": "shell",
+      "command": "powershell",
+      "args": [
+        "-ExecutionPolicy",
+        "Bypass",
+        "-File",
+        "${workspaceFolder}\\scripts\\media-report.ps1"
+      ],
+      "problemMatcher": []
+    },
+    {
+      "label": "SILO: Review -> Publish -> Finalize",
+      "type": "shell",
+      "command": "powershell",
+      "args": [
+        "-ExecutionPolicy",
+        "Bypass",
+        "-File",
+        "${workspaceFolder}\\scripts\\review-publish.ps1",
+        "-Message",
+        "${input:commitMessage}"
+      ],
+      "problemMatcher": []
+    },
+    {
+      "label": "SILO: Publish (protected PR)",
+      "type": "shell",
+      "command": "powershell",
+      "args": [
+        "-ExecutionPolicy",
+        "Bypass",
+        "-File",
+        "${workspaceFolder}\\scripts\\publish.ps1",
+        "-Message",
+        "${input:commitMessage}"
+      ],
+      "problemMatcher": []
+    },
+    {
+      "label": "SILO: Diagnose Pages",
+      "type": "shell",
+      "command": "powershell",
+      "args": [
+        "-ExecutionPolicy",
+        "Bypass",
+        "-File",
+        "${workspaceFolder}\\scripts\\diagnose-pages.ps1",
+        "-SiteUrl",
+        "${input:siteUrl}"
+      ],
+      "problemMatcher": []
+    },
+    {
+      "label": "SILO: Data status",
+      "type": "shell",
+      "command": "powershell",
+      "args": [
+        "-ExecutionPolicy",
+        "Bypass",
+        "-File",
+        "${workspaceFolder}\\scripts\\data-status.ps1"
+      ],
+      "problemMatcher": []
+    },
+    {
+      "label": "SILO: Backup data",
+      "type": "shell",
+      "command": "powershell",
+      "args": [
+        "-ExecutionPolicy",
+        "Bypass",
+        "-File",
+        "${workspaceFolder}\\scripts\\backup-data.ps1"
+      ],
+      "problemMatcher": []
+    },
+    {
+      "label": "SILO: Export data pack",
+      "type": "shell",
+      "command": "powershell",
+      "args": [
+        "-ExecutionPolicy",
+        "Bypass",
+        "-File",
+        "${workspaceFolder}\\scripts\\export-data.ps1",
+        "-Destination",
+        "${input:dataPackDestination}"
+      ],
+      "problemMatcher": []
+    },
+    {
+      "label": "SILO: Import data pack",
+      "type": "shell",
+      "command": "powershell",
+      "args": [
+        "-ExecutionPolicy",
+        "Bypass",
+        "-File",
+        "${workspaceFolder}\\scripts\\import-data.ps1",
+        "-Pack",
+        "${input:dataPackPath}"
+      ],
+      "problemMatcher": []
+    },
+    {
+      "label": "SILO: Restore latest backup",
+      "type": "shell",
+      "command": "powershell",
+      "args": [
+        "-ExecutionPolicy",
+        "Bypass",
+        "-File",
+        "${workspaceFolder}\\scripts\\restore-data.ps1"
+      ],
+      "problemMatcher": []
+    },
+    {
+      "label": "SILO: Create clean source ZIP",
+      "type": "shell",
+      "command": "powershell",
+      "args": [
+        "-ExecutionPolicy",
+        "Bypass",
+        "-File",
+        "${workspaceFolder}\\scripts\\create-clean-source.ps1",
+        "-Destination",
+        "${input:cleanSourceDestination}"
+      ],
+      "problemMatcher": []
+    },
+    {
+      "label": "SILO: Create upgrade workspace",
+      "type": "shell",
+      "command": "powershell",
+      "args": [
+        "-ExecutionPolicy",
+        "Bypass",
+        "-File",
+        "${workspaceFolder}\\scripts\\new-upgrade-workspace.ps1",
+        "-Destination",
+        "${input:upgradeWorkspacePath}"
+      ],
+      "problemMatcher": []
+    },
+    {
+      "label": "SILO: Apply source update",
+      "type": "shell",
+      "command": "powershell",
+      "args": [
+        "-ExecutionPolicy",
+        "Bypass",
+        "-File",
+        "${workspaceFolder}\\scripts\\apply-source-update.ps1",
+        "-Workspace",
+        "${input:upgradeWorkspacePath}"
+      ],
+      "problemMatcher": []
+    },
+    {
+      "label": "SILO: Initialize profile data",
+      "type": "shell",
+      "command": "powershell",
+      "args": [
+        "-ExecutionPolicy",
+        "Bypass",
+        "-File",
+        "${workspaceFolder}\\scripts\\init-profile.ps1"
+      ],
+      "problemMatcher": []
+    },
+    {
+      "label": "SILO: Verify data pack",
+      "type": "shell",
+      "command": "powershell",
+      "args": [
+        "-ExecutionPolicy",
+        "Bypass",
+        "-File",
+        "${workspaceFolder}\\scripts\\verify-data-pack.ps1",
+        "-Pack",
+        "${input:dataPackPath}"
+      ],
+      "problemMatcher": []
+    },
+    {
+      "label": "SILO: Preview locally (Docker)",
+      "type": "shell",
+      "command": "powershell",
+      "args": [
+        "-ExecutionPolicy",
+        "Bypass",
+        "-File",
+        "${workspaceFolder}\\scripts\\preview.ps1"
+      ],
+      "problemMatcher": []
+    },
+    {
+      "label": "SILO: Preview logs (Docker)",
+      "type": "shell",
+      "command": "powershell",
+      "args": [
+        "-ExecutionPolicy",
+        "Bypass",
+        "-File",
+        "${workspaceFolder}\\scripts\\preview-logs.ps1"
+      ],
+      "problemMatcher": []
+    },
+    {
+      "label": "SILO: Stop preview (Docker)",
+      "type": "shell",
+      "command": "powershell",
+      "args": [
+        "-ExecutionPolicy",
+        "Bypass",
+        "-File",
+        "${workspaceFolder}\\scripts\\preview-stop.ps1"
+      ],
+      "problemMatcher": []
+    },
+    {
+      "label": "SILO: Local pre-publish gate",
+      "type": "shell",
+      "command": "powershell",
+      "args": [
+        "-ExecutionPolicy",
+        "Bypass",
+        "-File",
+        "${workspaceFolder}\\scripts\\prepublish-local.ps1"
+      ],
+      "problemMatcher": []
+    }
+  ],
+  "inputs": [
+    {
+      "id": "domainSection",
+      "type": "promptString",
+      "description": "Domain section (article, project, notes, docs, research, versions, field-notes, etc.)",
+      "default": "article"
+    },
+    {
+      "id": "domainTitle",
+      "type": "promptString",
+      "description": "Domain hub title",
+      "default": "Example domain"
+    },
+    {
+      "id": "domainId",
+      "type": "promptString",
+      "description": "Domain ID, e.g. example-domain",
+      "default": "example-domain"
+    },
+    {
+      "id": "domainRelativePath",
+      "type": "promptString",
+      "description": "Optional exact path beneath domains/<id>; leave blank to use Section/SubPath/Slug",
+      "default": ""
+    },
+    {
+      "id": "domainNature",
+      "type": "promptString",
+      "description": "Optional domain content nature; leave blank to use section default",
+      "default": ""
+    },
+    {
+      "id": "domainContentType",
+      "type": "promptString",
+      "description": "Optional domain content kind; leave blank to use section default",
+      "default": ""
+    },
+    {
+      "id": "contentType",
+      "type": "promptString",
+      "description": "Content kind (examples: post, project, note, domain, field-note)",
+      "default": "post"
+    },
+    {
+      "id": "mediaContentType",
+      "type": "pickString",
+      "description": "Media content type",
+      "options": [
+        "image",
+        "audio",
+        "video",
+        "document",
+        "tweet"
+      ],
+      "default": "image"
+    },
+    {
+      "id": "contentLang",
+      "type": "pickString",
+      "description": "Content language / زبان محتوا",
+      "options": [
+        "en",
+        "fa"
+      ],
+      "default": "en"
+    },
+    {
+      "id": "contentDomain",
+      "type": "promptString",
+      "description": "Domain ID (open, e.g. software, example-domain, consulting)",
+      "default": "general"
+    },
+    {
+      "id": "contentNature",
+      "type": "promptString",
+      "description": "Nature ID (open, e.g. analysis, guide, experiment, release-note)",
+      "default": "analysis"
+    },
+    {
+      "id": "mediaType",
+      "type": "pickString",
+      "description": "Media type (usually text for normal content)",
+      "options": [
+        "text",
+        "image",
+        "audio",
+        "video",
+        "document",
+        "link",
+        "mixed"
+      ],
+      "default": "text"
+    },
+    {
+      "id": "contentTitle",
+      "type": "promptString",
+      "description": "Title"
+    },
+    {
+      "id": "contentSlug",
+      "type": "promptString",
+      "description": "Optional URL slug (ASCII; useful for Persian titles)",
+      "default": ""
+    },
+    {
+      "id": "translationKey",
+      "type": "promptString",
+      "description": "Optional translation key shared by EN/FA versions",
+      "default": ""
+    },
+    {
+      "id": "contentTags",
+      "type": "promptString",
+      "description": "Tags (comma separated)",
+      "default": ""
+    },
+    {
+      "id": "contentSummary",
+      "type": "promptString",
+      "description": "Short public summary",
+      "default": ""
+    },
+    {
+      "id": "mediaPath",
+      "type": "promptString",
+      "description": "Local file path or public URL"
+    },
+    {
+      "id": "draftName",
+      "type": "promptString",
+      "description": "Draft filename, e.g. draft-idea.md"
+    },
+    {
+      "id": "commitMessage",
+      "type": "promptString",
+      "description": "Git commit message",
+      "default": "publish: update silo"
+    },
+    {
+      "id": "siteUrl",
+      "type": "promptString",
+      "description": "Live Pages URL, e.g. https://USER.github.io/silo"
+    },
+    {
+      "id": "dataPackDestination",
+      "type": "promptString",
+      "description": "Optional output ZIP path. Leave blank for .silo/exports default.",
+      "default": ""
+    },
+    {
+      "id": "dataPackPath",
+      "type": "promptString",
+      "description": "SILO data pack ZIP path to import"
+    },
+    {
+      "id": "cleanSourceDestination",
+      "type": "promptString",
+      "description": "Optional clean source ZIP path. Leave blank for .silo/exports default.",
+      "default": ""
+    },
+    {
+      "id": "upgradeWorkspacePath",
+      "type": "promptString",
+      "description": "Upgrade workspace folder path. Leave blank when creating to use a sibling timestamped folder.",
+      "default": ""
+    },
+    {
+      "id": "bodyFilePath",
+      "type": "promptString",
+      "description": "Existing Markdown/text body file path"
+    }
+  ]
+}

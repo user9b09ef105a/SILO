@@ -1,0 +1,7 @@
+{
+  "version": "1.52.8-alpha",
+  "name": "SILO",
+  "data_pack_schema": "silo-data-pack/v1",
+  "source_schema": "silo-source-ownership/v1",
+  "notes": "Production-only Pages; private development and local staging."
+}

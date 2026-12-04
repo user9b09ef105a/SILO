@@ -1,0 +1,53 @@
+---
+layout: default
+---
+{% assign p = site.data.profile %}
+{% assign professional = p.professional %}
+{% if p.about_header and p.about_header != '' and p.about_header_mode != 'hide' %}<div class="wide-shell connect-profile-header"><img src="{% include profile-asset-url.html path=p.about_header %}" alt="" decoding="async"></div>{% endif %}
+<section class="profile-overview wide-shell{% if p.about_identity_mode == 'hide' %} profile-no-sidebar{% endif %}" aria-label="Profile overview">
+  {% unless p.about_identity_mode == 'hide' %}<aside class="profile-identity">
+    {% assign avatar = p.avatar | default: '/assets/brand/silo-profile.webp' %}
+    {% unless p.about_avatar_mode == 'hide' %}<img class="profile-avatar" src="{% include profile-asset-url.html path=avatar %}" alt="{{ p.name | escape }}" width="256" height="256">{% endunless %}
+    <h1>{{ p.name | default: site.author.name | escape }}</h1>
+    {% if p.handle != nil and p.handle != '' %}<p class="profile-handle">{{ p.handle | escape }}</p>{% endif %}
+    <div data-lang-copy="en"><p class="profile-headline">{{ p.headline_en | escape }}</p><p class="profile-bio">{{ p.bio_en | escape }}</p></div>
+    <div data-lang-copy="fa" dir="rtl"><p class="profile-headline">{{ p.headline_fa | escape }}</p><p class="profile-bio">{{ p.bio_fa | escape }}</p></div>
+    {% unless p.about_cv_mode == 'hide' %}{% if p.resume_en and p.resume_en != '' %}<a class="button profile-cv" href="{% include profile-asset-url.html path=p.resume_en %}" download>↓ Download CV · EN</a>{% endif %}
+    {% if p.resume_fa and p.resume_fa != '' %}<a class="button ghost profile-cv" href="{% include profile-asset-url.html path=p.resume_fa %}" download>↓ دریافت رزومه · FA</a>{% endif %}
+    {% endunless %}<ul class="profile-details">
+      {% if p.organization and p.organization != '' %}<li><span aria-hidden="true">▣</span> {{ p.organization | escape }}</li>{% endif %}
+      {% if p.location and p.location != '' %}<li><span aria-hidden="true">⌖</span> {{ p.location | escape }}</li>{% endif %}
+
+      {% unless p.about_links_mode == 'hide' %}{% for link in p.links %}{% if link[1] and link[1] != '' %}
+      {% assign social_key = link[0] | downcase %}{% assign show_social = true %}
+      {% if social_key == 'discord' %}{% if p.contact_discord_mode == 'hide' %}{% assign show_social = false %}{% endif %}{% if p.discord_handle and p.discord_handle != '' %}{% assign show_social = false %}{% endif %}{% if p.discord_url and p.discord_url != '' %}{% assign show_social = false %}{% endif %}{% endif %}
+      {% if social_key == 'telegram' %}{% if p.contact_telegram_mode == 'hide' %}{% assign show_social = false %}{% endif %}{% if p.telegram_handle and p.telegram_handle != '' %}{% assign show_social = false %}{% endif %}{% endif %}
+      {% if show_social %}<li>{% assign social_label = link[0] %}{% assign social_url = link[1] %}{% include profile-social-icon.html label=social_label url=social_url %} <a href="{{ link[1] | escape }}" rel="me noopener">{{ link[0] | escape }}</a></li>{% endif %}
+      {% endif %}{% endfor %}{% endunless %}
+    </ul>
+    {% include contact-cards.html %}
+  </aside>{% endunless %}
+  <div class="profile-work">
+    <nav class="profile-nav" aria-label="Profile sections">{% if professional.enabled %}<a href="#profile-overview-content" data-profile-view="overview"><span data-lang-copy="en">Overview</span><span data-lang-copy="fa">نمای کلی</span></a><a href="#professional-profile" data-profile-view="professional"><span data-lang-copy="en">{{ professional.name.en | default: professional.name.fa | escape }}</span><span data-lang-copy="fa">{{ professional.name.fa | default: professional.name.en | escape }}</span></a>{% endif %}{% unless professional.enabled %}{% unless p.about_readme_mode == 'hide' %}<a href="#profile-readme"><span data-lang-copy="en">Overview</span><span data-lang-copy="fa">نمای کلی</span></a>{% endunless %}{% endunless %}{% unless p.about_projects_mode == 'hide' %}<a href="#profile-projects"><span data-lang-copy="en">Projects</span><span data-lang-copy="fa">پروژه‌ها</span></a>{% endunless %}<a href="{{ '/library/' | relative_url }}"><span data-lang-copy="en">Library</span><span data-lang-copy="fa">کتابخانه</span></a></nav>
+    <div id="profile-overview-content">
+    {% unless p.about_readme_mode == 'hide' %}<article class="profile-panel" id="profile-readme">
+      <header class="profile-panel-heading"><span>▤</span> {{ p.handle | default: p.name | escape }} / README.md</header>
+      {% if p.banner and p.banner != '' %}<img class="profile-cover" src="{% include profile-asset-url.html path=p.banner %}" alt="Profile cover" decoding="async">{% endif %}
+      <div class="prose profile-markdown" data-lang-copy="en">{{ p.about_en | default: site.description | profile_readme: "readme-en" }}</div>
+      <div class="prose profile-markdown" data-lang-copy="fa" dir="rtl">{{ p.about_fa | default: site.description_fa | profile_readme: "readme-fa" }}</div>
+    </article>{% endunless %}
+    {% assign portfolio_text = p.portfolio_en | append: p.portfolio_fa | strip %}{% if portfolio_text != '' and p.about_portfolio_mode != 'hide' %}
+    <article class="profile-panel"><header class="profile-panel-heading">PORTFOLIO.md</header><div class="prose profile-markdown" data-lang-copy="en">{{ p.portfolio_en | profile_readme: "portfolio-en" }}</div><div class="prose profile-markdown" data-lang-copy="fa" dir="rtl">{{ p.portfolio_fa | profile_readme: "portfolio-fa" }}</div></article>
+    {% endif %}
+    {% unless p.about_projects_mode == 'hide' %}<section id="profile-projects"><div class="profile-section-heading"><h2 data-lang-copy="en">Selected projects</h2><h2 data-lang-copy="fa">پروژه‌های منتخب</h2><a href="{{ '/projects/' | relative_url }}">All projects ↗</a></div>
+      {% assign projects = site.posts | where: 'kind', 'project' %}
+      <div class="profile-project-grid" data-lang-list>{% for post in projects limit: 6 %}{% include library-card.html post=post %}{% endfor %}</div><p class="empty" data-lang-empty hidden data-i18n="empty.projects">No public projects yet.</p>
+    </section>{% endunless %}
+    </div>
+    {% if professional.enabled %}{% include professional-profile.html profile=professional %}{% endif %}
+  </div>
+</section>
+
+<script src="{{ '/assets/js/connect.js' | relative_url }}" defer></script>
+
+{% if professional.enabled %}<script src="{{ '/assets/js/professional-profile.js' | relative_url }}" defer></script>{% endif %}

@@ -1,0 +1,4 @@
+# Local preview of the public Git-backed site. No external runtime required.
+
+# Match the canonical production origin; browser transport is local in preview.
+url: "https://user9b09ef105a.github.io"

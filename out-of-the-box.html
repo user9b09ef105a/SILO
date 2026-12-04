@@ -1,0 +1,42 @@
+---
+layout: default
+title: Out of the Box
+nav_key: out-of-the-box
+permalink: /out-of-the-box/
+seo_title: Out of the Box · SILO
+seo_description: user9 — Multidisciplinary. Out of the Box.
+---
+{% assign p = site.data.profile %}
+{% unless p.signature_content_mode == "hide" %}
+<section class="signature-identity" aria-label="Out of the Box">
+  {% if p.signature_avatar_mode != 'hide' and p.signature_avatar and p.signature_avatar != '' %}
+  {% capture portrait_url %}{% include profile-asset-url.html path=p.signature_avatar %}{% endcapture %}
+  <a class="signature-portrait" href="{{ portrait_url }}" target="_blank" rel="noopener noreferrer" aria-label="Open full-resolution profile picture"><img src="{{ portrait_url }}" alt="Profile picture" width="104" height="104"></a>
+  <dialog class="signature-image-dialog" aria-label="Full-resolution profile picture"><form method="dialog"><button aria-label="Close image">×</button></form><img src="{{ portrait_url }}" alt="Full-resolution profile picture" loading="lazy"><a href="{{ portrait_url }}" target="_blank" rel="noopener noreferrer">Open original</a></dialog>
+  <script>document.addEventListener('DOMContentLoaded',()=>{const a=document.querySelector('.signature-portrait'),d=document.querySelector('.signature-image-dialog');if(!a||!d||!d.showModal)return;a.addEventListener('click',e=>{e.preventDefault();d.showModal()});d.addEventListener('click',e=>{if(e.target===d)d.close()});d.addEventListener('close',()=>a.focus());});</script>
+  {% endif %}
+  {% if p.signature_name_mode == 'show' and p.signature_name and p.signature_name != '' %}<p class="signature-real-name">{{ p.signature_name | escape }}</p>{% endif %}
+  <div class="signature-name-row"><h1>{{ p.signature_handle | default: 'user9' | escape }}</h1>{% unless p.signature_badge_mode == 'hide' %}<svg class="signature-owner-badge" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" role="img" aria-label="Owner identity" ><path d="M12 2.5 15 5l3.9.4.7 3.8 2.1 3.1-2.1 3.1-.7 3.8-3.9.4-3 2.4-3-2.4-3.9-.4-.7-3.8-2.1-3.1 2.1-3.1.7-3.8L9 5Z"/><path d="m8.2 12.2 2.5 2.5 5.2-5.3"/></svg>{% endunless %}</div>
+  {% assign en = p.signature_role_en | default: 'Multidisciplinary' %}{% if p.signature_role_en == '' %}{% assign en = '' %}{% endif %}{% assign fa = p.signature_role_fa | default: en %}{% if p.signature_role_fa == nil %}{% assign fa = 'چندرشته‌ای' %}{% endif %}
+  {% if p.signature_role_mode != 'hide' and en != '' %}<p class="signature-role" data-localized-en="{{ en | escape }}" data-localized-fa="{{ fa | escape }}">{{ en | escape }}</p>{% endif %}
+  {% assign show_discord = false %}{% if p.signature_discord_mode != 'hide' and p.contact_discord_mode != 'hide' and p.discord_handle and p.discord_handle != '' %}{% assign show_discord = true %}{% endif %}
+  {% assign show_telegram = false %}{% if p.signature_telegram_mode != 'hide' and p.contact_telegram_mode != 'hide' and p.telegram_handle and p.telegram_handle != '' %}{% assign show_telegram = true %}{% endif %}
+  {% assign show_email = false %}{% if p.signature_email_mode != 'hide' and p.contact_email_mode != 'hide' and p.contact and p.contact != '' %}{% assign show_email = true %}{% endif %}
+  {% if p.signature_contact_mode != "hide" %}{% if show_discord or show_telegram or show_email %}
+  <div class="signature-contact">
+    {% assign en = p.signature_contact_en | default: 'Straight to the point' %}{% if p.signature_contact_en == '' %}{% assign en = '' %}{% endif %}{% assign fa = p.signature_contact_fa | default: 'مستقیم سر اصل مطلب' %}
+    {% if en != '' %}<h2><span data-localized-en="{{ en | escape }}" data-localized-fa="{{ fa | escape }}">{{ en | escape }}</span> <span aria-hidden="true">→</span></h2>{% endif %}
+    <div class="signature-channels">
+      {% if show_discord %}
+      {% if p.discord_url and p.discord_url != '' %}<a class="signature-channel" href="{{ p.discord_url | escape }}" target="_blank" rel="noopener noreferrer">{% else %}<div class="signature-channel">{% endif %}
+        {% include profile-social-icon.html label='discord' url='https://discord.com/' %}<span>Discord</span><strong dir="ltr">{{ p.discord_handle | escape }}</strong>
+      {% if p.discord_url and p.discord_url != '' %}</a>{% else %}</div>{% endif %}
+      {% endif %}
+      {% if show_telegram %}<a class="signature-channel" href="https://t.me/{{ p.telegram_handle | escape }}" target="_blank" rel="noopener noreferrer">{% include profile-social-icon.html label='telegram' url='https://t.me/' %}<span>Telegram</span><strong dir="ltr">@{{ p.telegram_handle | escape }}</strong></a>{% endif %}
+      {% if show_email %}<a class="signature-channel" href="mailto:{{ p.contact | escape }}"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg><span>Email</span><strong dir="ltr">{{ p.contact | escape }}</strong></a>{% endif %}
+    </div>
+  </div>
+  {% endif %}
+  {% endif %}
+</section>
+{% endunless %}

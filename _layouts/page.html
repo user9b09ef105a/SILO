@@ -1,0 +1,20 @@
+---
+layout: default
+---
+{% include workspace-switch.html %}
+{% if page.static_feature %}
+<section class="static-panel-wall shell" id="silo-access-wall"{% unless page.seo_noindex %} hidden{% endunless %}>
+  <div class="access-symbol" aria-hidden="true">◇</div>
+  <h1 data-localized-en="Workspace hidden" data-localized-fa="بخش پنهان است">Workspace hidden</h1>
+  <p data-localized-en="This section is currently hidden by the owner." data-localized-fa="این بخش در حال حاضر پنهان است.">This section is currently hidden by the owner.</p>
+  <a href="{{ '/' | relative_url }}" data-localized-en="Return to SILO" data-localized-fa="بازگشت به سیلو">Return to SILO</a>
+</section>
+{% endif %}
+<article class="article page-article shell{% if page.static_feature %} static-page static-wide{% endif %}"{% if page.static_feature %} data-static-feature="{{ page.static_feature }}"{% if page.seo_noindex or page.klaus_view %} hidden{% endif %}{% if page.klaus_view %} data-klaus-view{% endif %}{% endif %}>
+  {% unless page.minimal_header %}<header class="article-header page-header">
+    {% if page.eyebrow %}<p class="eyebrow" data-localized-en="{{ page.eyebrow | escape }}" data-localized-fa="{{ page.eyebrow_fa | default: page.eyebrow | escape }}">{{ page.eyebrow }}</p>{% endif %}
+    <h1{% if page.nav_key %} data-silo-name="{{ page.nav_key | escape }}"{% endif %} data-localized-en="{{ site.data.public_access.names[page.nav_key].en | default: page.title | escape }}" data-localized-fa="{{ site.data.public_access.names[page.nav_key].fa | default: page.title_fa | default: page.title | escape }}">{{ site.data.public_access.names[page.nav_key].en | default: page.title | escape }}</h1>
+    {% if page.summary %}<p class="article-summary" data-localized-en="{{ page.summary | escape }}" data-localized-fa="{{ page.summary_fa | default: page.summary | escape }}">{{ page.summary | escape }}</p>{% endif %}
+  </header>{% endunless %}
+  <div class="prose page-prose">{{ content }}</div>
+</article>

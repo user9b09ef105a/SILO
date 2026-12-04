@@ -1,0 +1,52 @@
+* text=auto
+*.md    text eol=lf
+*.yml   text eol=lf
+*.yaml  text eol=lf
+*.json  text eol=lf
+*.html  text eol=lf
+*.css   text eol=lf
+*.js    text eol=lf
+*.py    text eol=lf
+*.xml   text eol=lf
+*.ps1   text eol=crlf
+*.cmd   text eol=crlf
+Dockerfile* text eol=lf
+.dockerignore text eol=lf
+
+*.png   binary
+*.jpg   binary
+*.jpeg  binary
+*.gif   binary
+*.webp  binary
+*.ico   binary
+*.svgz  binary
+*.mp3   binary
+*.wav   binary
+*.ogg   binary
+*.m4a   binary
+*.flac  binary
+*.mp4   binary
+*.mov   binary
+*.webm  binary
+*.mkv   binary
+*.pdf   binary
+*.doc   binary
+*.docx  binary
+*.xls   binary
+*.xlsx  binary
+*.ppt   binary
+*.pptx  binary
+*.zip   binary
+*.7z    binary
+*.rar   binary
+
+*.rb text eol=lf
+*.svg text eol=lf
+*.txt text eol=lf
+*.jinja2 text eol=lf
+Gemfile text eol=lf
+LICENSE text eol=lf
+NOTICE text eol=lf
+.gitattributes text eol=lf
+.gitignore text eol=lf
+*.sh text eol=lf

@@ -1,0 +1,16 @@
+---
+layout: default
+---
+{% assign entry = page.space_entry %}
+<article class="article post shell" lang="{{ page.lang }}" dir="{% if page.lang == 'fa' %}rtl{% else %}ltr{% endif %}">
+  <header class="article-header"><a href="{{ '/space/' | relative_url }}" data-silo-name="space">Space</a><h1>{{ page.title | escape }}</h1><time datetime="{{ entry.date | escape }}">{{ entry.date | date: '%Y-%m-%d' }}</time></header>
+  <div class="prose" style="white-space:pre-wrap;overflow-wrap:anywhere">{{ entry.body | escape }}</div>
+  {% for name in entry.media %}{% assign ext = name | split: '.' | last %}{% assign src = name | prepend: '/assets/media/space/' | relative_url %}
+    {% if ext == 'png' or ext == 'jpg' or ext == 'jpeg' or ext == 'webp' or ext == 'gif' %}<img src="{{ src | escape }}" alt="{{ page.title | escape }}" loading="lazy" style="max-width:100%;height:auto">
+    {% elsif ext == 'mp4' or ext == 'webm' %}<video src="{{ src | escape }}" controls playsinline preload="metadata" style="max-width:100%"></video>
+    {% elsif ext == 'pdf' %}<p><a href="{{ src | escape }}">PDF</a></p>
+    {% else %}<audio src="{{ src | escape }}" controls preload="none" style="max-width:100%"></audio>{% endif %}
+  {% endfor %}
+  {% if entry.url != '' %}{% assign prefix = entry.url | slice: 0, 8 %}{% assign first = entry.url | slice: 0 %}{% assign two = entry.url | slice: 0,2 %}{% if prefix == 'https://' or first == '/' and two != '//' %}<p><a href="{% if first == '/' %}{{ entry.url | relative_url | escape }}{% else %}{{ entry.url | escape }}{% endif %}">{{ entry.link_title | default: entry.url | escape }}</a></p><p>{{ entry.link_description | escape }}</p>{% endif %}{% endif %}
+  <p>{% for tag in entry.tags %} #{{ tag | escape }} {% endfor %}</p>
+</article>

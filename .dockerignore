@@ -1,0 +1,8 @@
+# The preview image only needs the dependency manifest.
+# SILO source/content is bind-mounted read-only at runtime.
+*
+!Gemfile
+
+!scripts/
+scripts/*
+!scripts/test-ruby-runtime.rb

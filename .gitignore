@@ -1,0 +1,73 @@
+_site/
+.jekyll-cache/
+.jekyll-metadata
+.bundle/
+vendor/
+Gemfile.lock
+_config.production.yml
+.DS_Store
+Thumbs.db
+.env
+.env.*
+*.pem
+*.key
+*.p12
+*.pfx
+
+# Local author drafts: never push them to the public repository.
+_drafts/*
+!_drafts/.gitkeep
+
+# SILO local lifecycle workspace: backups, exports, temp, upgrade workspaces/state.
+.silo/
+
+# Portable data/source packs generated locally should not be committed accidentally.
+SILO_Data_*.zip
+SILO_Clean_Source_*.zip
+
+# SILO Desk exact-preview media: local-only, never publish.
+assets/silo-*-preview/
+
+# Local Python runtime/cache files used by SILO Desk.
+__pycache__/
+*.py[cod]
+
+# Runtime vaults must live outside this public repository.
+private-vault/
+approved-vault/
+
+# Keep local runtime artifacts and disposable archives out of Git.
+*.sqlite
+*.sqlite3
+*.db
+*.db-wal
+*.db-shm
+*.log
+*.bak
+SILO_*_source.zip
+.silo-workspace.json
+
+# Local development caches
+.pytest_cache/
+.mypy_cache/
+node_modules/
+
+# Atomic local write staging
+.silo-write-*
+.silo-profile-*
+
+# Local hidden runtime folders and portable archives (including older releases).
+/.*/
+!/.github/
+!/.vscode/
+*_Data_*.zip
+*_Clean_Source_*.zip
+*_source.zip
+.*-workspace.json
+
+# Confidential intellectual-property archives must live outside the repository.
+SILO-IP/
+
+SILO-dev/
+SILO-test/
+SILO-records/
