@@ -1,0 +1,475 @@
+/* Generated SILO Heritage Forest v1.0.0; original UI structure and other themes unchanged. */
+/* main.css */
+html:where(html[data-theme="silo-heritage-forest"]){background:var(--bg);}
+:where(html[data-theme="silo-heritage-forest"]) body{color:var(--text);background:radial-gradient(circle at 82% 6%,rgba(69,88,47,0.14),transparent 28%),radial-gradient(circle at 12% 26%,rgba(141,155,105,0.08),transparent 24%),linear-gradient(180deg,var(--bg),var(--bg2) 44%,var(--bg));background-attachment:fixed;}
+:where(html[data-theme="silo-heritage-forest"]) body:before{background-image:linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px);background-size:58px 58px;}
+:where(html[data-theme="silo-heritage-forest"]) a{color:inherit;text-decoration:none;}
+:where(html[data-theme="silo-heritage-forest"]) a:hover{color:var(--accent);}
+:where(html[data-theme="silo-heritage-forest"]) button{color:inherit;}
+:where(html[data-theme="silo-heritage-forest"]) ::selection{background:rgba(229,200,148,0.22);}
+:where(html[data-theme="silo-heritage-forest"]) :focus-visible{outline:2px solid var(--accent);outline-offset:3px;border-radius:4px;}
+:where(html[data-theme="silo-heritage-forest"]) .skip-link{border:1px solid var(--line-strong);border-radius:8px;background:var(--surface);color:var(--text);}
+:where(html[data-theme="silo-heritage-forest"]) .site-header{border-bottom:1px solid var(--line);background:var(--header);box-shadow:0 12px 48px rgba(0,0,0,.12);}
+:where(html[data-theme="silo-heritage-forest"]) .silo-brand img{border-radius:10px;border:1px solid var(--line-strong);box-shadow:0 0 24px var(--glow);}
+:where(html[data-theme="silo-heritage-forest"]) .brand-dot{color:var(--accent);}
+:where(html[data-theme="silo-heritage-forest"]) .nav{color:var(--muted);}
+:where(html[data-theme="silo-heritage-forest"]) .nav a:hover,:where(html[data-theme="silo-heritage-forest"]) .nav a[aria-current="page"]{color:var(--text);}
+:where(html[data-theme="silo-heritage-forest"]) .language-switch,:where(html[data-theme="silo-heritage-forest"]) .theme-switch{border:1px solid var(--line);border-radius:999px;background:color-mix(in srgb,var(--surface) 75%,transparent);}
+:where(html[data-theme="silo-heritage-forest"]) .language-switch span{color:var(--faint);}
+:where(html[data-theme="silo-heritage-forest"]) .language-switch button,:where(html[data-theme="silo-heritage-forest"]) .theme-switch button{border:0;background:transparent;color:var(--faint);border-radius:999px;}
+:where(html[data-theme="silo-heritage-forest"]) .language-switch button.active,:where(html[data-theme="silo-heritage-forest"]) .theme-switch button.active{color:var(--accent);background:var(--surface3);box-shadow:inset 0 0 0 1px var(--line);}
+:where(html[data-theme="silo-heritage-forest"]) .eyebrow{color:var(--accent);}
+:where(html[data-theme="silo-heritage-forest"]) .hero-copy{color:var(--muted);}
+:where(html[data-theme="silo-heritage-forest"]) .silo-hero-art{border:1px solid var(--line);border-radius:28px;background:var(--surface);box-shadow:var(--shadow),0 0 80px var(--glow);}
+:where(html[data-theme="silo-heritage-forest"]) .silo-hero-art:after{box-shadow:inset 0 0 80px rgba(5,14,11,0.35);}
+:where(html[data-theme="silo-heritage-forest"]) .button,:where(html[data-theme="silo-heritage-forest"]) .quiet-button{border:1px solid transparent;border-radius:11px;}
+:where(html[data-theme="silo-heritage-forest"]) .button{background:linear-gradient(120deg,var(--accent),var(--accent2) 55%,var(--accent3));color:var(--accent-ink);box-shadow:0 10px 34px var(--glow);}
+:where(html[data-theme="silo-heritage-forest"]) .button:hover{color:var(--accent-ink);}
+:where(html[data-theme="silo-heritage-forest"]) .button.ghost,:where(html[data-theme="silo-heritage-forest"]) .quiet-button{background:color-mix(in srgb,var(--surface) 75%,transparent);border-color:var(--line);color:var(--text-soft);box-shadow:none;}
+:where(html[data-theme="silo-heritage-forest"]) .button.ghost:hover,:where(html[data-theme="silo-heritage-forest"]) .quiet-button:hover{border-color:var(--line-strong);color:var(--accent);background:var(--surface2);}
+:where(html[data-theme="silo-heritage-forest"]) .statement{color:var(--faint);}
+:where(html[data-theme="silo-heritage-forest"]) .quick-discover{border-top:1px solid var(--line);}
+:where(html[data-theme="silo-heritage-forest"]) .section-heading a{color:var(--muted);}
+:where(html[data-theme="silo-heritage-forest"]) .discover-card{border:1px solid var(--line);border-radius:16px;background:linear-gradient(145deg,color-mix(in srgb,var(--surface2) 90%,transparent),color-mix(in srgb,var(--surface) 93%,transparent));box-shadow:0 18px 52px rgba(0,0,0,.09);}
+:where(html[data-theme="silo-heritage-forest"]) .discover-card:hover{border-color:var(--line-strong);color:var(--text);box-shadow:0 24px 64px rgba(0,0,0,.16),0 0 42px var(--glow);}
+:where(html[data-theme="silo-heritage-forest"]) .discover-card span{color:var(--accent);}
+:where(html[data-theme="silo-heritage-forest"]) .discover-card small{color:var(--muted);}
+:where(html[data-theme="silo-heritage-forest"]) .post-list{border-top:1px solid var(--line);}
+:where(html[data-theme="silo-heritage-forest"]) .post-row{border-bottom:1px solid var(--line);}
+:where(html[data-theme="silo-heritage-forest"]) .post-meta{color:var(--faint);}
+:where(html[data-theme="silo-heritage-forest"]) .kind{color:var(--accent3);}
+:where(html[data-theme="silo-heritage-forest"]) .lang-chip{border:1px solid var(--line);border-radius:999px;color:var(--faint);}
+:where(html[data-theme="silo-heritage-forest"]) .facet-line{color:var(--faint);}
+:where(html[data-theme="silo-heritage-forest"]) .facet-line>*{border:1px solid var(--line);border-radius:999px;background:color-mix(in srgb,var(--surface) 65%,transparent);}
+:where(html[data-theme="silo-heritage-forest"]) .post-main p{color:var(--muted);}
+:where(html[data-theme="silo-heritage-forest"]) .tags{color:var(--faint);}
+:where(html[data-theme="silo-heritage-forest"]) .tags a:hover{color:var(--accent);}
+:where(html[data-theme="silo-heritage-forest"]) .empty{color:var(--muted);}
+:where(html[data-theme="silo-heritage-forest"]) .library-header>p:not(.eyebrow){color:var(--muted);}
+:where(html[data-theme="silo-heritage-forest"]) .filter-panel{border:1px solid var(--line);border-radius:20px;background:linear-gradient(145deg,color-mix(in srgb,var(--surface2) 95%,transparent),color-mix(in srgb,var(--surface) 96%,transparent));box-shadow:var(--shadow);}
+:where(html[data-theme="silo-heritage-forest"]) .filter-search label,:where(html[data-theme="silo-heritage-forest"]) .filter-grid label,:where(html[data-theme="silo-heritage-forest"]) .custom-date-row label{color:var(--muted);}
+:where(html[data-theme="silo-heritage-forest"]) .filter-search input,:where(html[data-theme="silo-heritage-forest"]) .filter-grid select,:where(html[data-theme="silo-heritage-forest"]) .custom-date-row input,:where(html[data-theme="silo-heritage-forest"]) .archive-toolbar input{border:1px solid var(--line);border-radius:11px;background:var(--bg);color:var(--text);outline:0;}
+:where(html[data-theme="silo-heritage-forest"]) .filter-search input:focus,:where(html[data-theme="silo-heritage-forest"]) .filter-grid select:focus,:where(html[data-theme="silo-heritage-forest"]) .custom-date-row input:focus,:where(html[data-theme="silo-heritage-forest"]) .archive-toolbar input:focus{border-color:var(--line-strong);box-shadow:0 0 0 3px var(--glow);}
+:where(html[data-theme="silo-heritage-forest"]) .filter-footer{border-top:1px solid var(--line);color:var(--muted);}
+:where(html[data-theme="silo-heritage-forest"]) .filter-footer strong{color:var(--accent);}
+:where(html[data-theme="silo-heritage-forest"]) .library-card{border:1px solid var(--line);border-radius:17px;background:linear-gradient(145deg,color-mix(in srgb,var(--surface2) 86%,transparent),color-mix(in srgb,var(--surface) 94%,transparent));}
+:where(html[data-theme="silo-heritage-forest"]) .library-card:hover{border-color:var(--line-strong);box-shadow:0 22px 58px rgba(0,0,0,.15),0 0 45px var(--glow);}
+:where(html[data-theme="silo-heritage-forest"]) .library-card-top{color:var(--faint);}
+:where(html[data-theme="silo-heritage-forest"]) .library-card p{color:var(--muted);}
+:where(html[data-theme="silo-heritage-forest"]) .taxonomy-card{border:1px solid var(--line);border-radius:13px;background:color-mix(in srgb,var(--surface) 86%,transparent);color:var(--text-soft);}
+:where(html[data-theme="silo-heritage-forest"]) .taxonomy-card:hover{border-color:var(--line-strong);background:var(--surface2);}
+:where(html[data-theme="silo-heritage-forest"]) .taxonomy-card b{color:var(--accent);}
+:where(html[data-theme="silo-heritage-forest"]) .topic-cloud a{border:1px solid var(--line);border-radius:999px;color:var(--muted);}
+:where(html[data-theme="silo-heritage-forest"]) .topic-cloud a:hover{border-color:var(--line-strong);background:var(--surface2);color:var(--text);}
+:where(html[data-theme="silo-heritage-forest"]) .topic-cloud span{color:var(--faint);}
+:where(html[data-theme="silo-heritage-forest"]) .archive-count{color:var(--muted);}
+:where(html[data-theme="silo-heritage-forest"]) .archive-list{border-top:1px solid var(--line);}
+:where(html[data-theme="silo-heritage-forest"]) .archive-row{border-bottom:1px solid var(--line);}
+:where(html[data-theme="silo-heritage-forest"]) .archive-row time{color:var(--faint);}
+:where(html[data-theme="silo-heritage-forest"]) .article-meta{color:var(--faint);}
+:where(html[data-theme="silo-heritage-forest"]) .article-meta span:not(:first-of-type)::before{color:var(--line-strong);}
+:where(html[data-theme="silo-heritage-forest"]) .article-summary{color:var(--muted);}
+:where(html[data-theme="silo-heritage-forest"]) .translation-note{border:1px solid var(--line);border-radius:10px;background:var(--surface);color:var(--muted);}
+:where(html[data-theme="silo-heritage-forest"]) .translation-note a{color:var(--accent);}
+:where(html[data-theme="silo-heritage-forest"]) .cover-media img{border:1px solid var(--line);border-radius:var(--radius);background:var(--surface);}
+:where(html[data-theme="silo-heritage-forest"]) .cover-media figcaption{color:var(--faint);}
+:where(html[data-theme="silo-heritage-forest"]) .prose{color:var(--text-soft);}
+:where(html[data-theme="silo-heritage-forest"]) .prose h1,:where(html[data-theme="silo-heritage-forest"]) .prose h2,:where(html[data-theme="silo-heritage-forest"]) .prose h3,:where(html[data-theme="silo-heritage-forest"]) .prose h4{color:var(--text);}
+:where(html[data-theme="silo-heritage-forest"]) .prose a{color:var(--accent);text-decoration:underline;text-decoration-color:color-mix(in srgb,var(--accent) 35%,transparent);}
+:where(html[data-theme="silo-heritage-forest"]) .prose strong{color:var(--text);}
+:where(html[data-theme="silo-heritage-forest"]) .prose blockquote{border-inline-start:2px solid var(--accent);color:var(--muted);}
+:where(html[data-theme="silo-heritage-forest"]) .prose hr{border:0;border-top:1px solid var(--line);}
+:where(html[data-theme="silo-heritage-forest"]) .prose img,:where(html[data-theme="silo-heritage-forest"]) .prose video,:where(html[data-theme="silo-heritage-forest"]) .prose audio{border:1px solid var(--line);border-radius:var(--radius);background:var(--surface);}
+:where(html[data-theme="silo-heritage-forest"]) .video-embed{border:1px solid var(--line);border-radius:var(--radius);background:#000;}
+:where(html[data-theme="silo-heritage-forest"]) .video-embed iframe{border:0;}
+:where(html[data-theme="silo-heritage-forest"]) .document-embed{border:1px solid var(--line);border-radius:var(--radius);background:var(--surface);}
+:where(html[data-theme="silo-heritage-forest"]) .prose code{border:1px solid var(--line);border-radius:6px;background:var(--surface2);color:var(--accent);}
+:where(html[data-theme="silo-heritage-forest"]) .prose pre{border:1px solid var(--line);border-radius:12px;background:var(--code);}
+:where(html[data-theme="silo-heritage-forest"]) .prose pre code{border:0;background:transparent;color:var(--text-soft);}
+:where(html[data-theme="silo-heritage-forest"]) .code-copy{border:1px solid var(--line);border-radius:6px;background:var(--surface);color:var(--faint);}
+:where(html[data-theme="silo-heritage-forest"]) .prose table{border-collapse:collapse;}
+:where(html[data-theme="silo-heritage-forest"]) .prose th,:where(html[data-theme="silo-heritage-forest"]) .prose td{border-bottom:1px solid var(--line);}
+:where(html[data-theme="silo-heritage-forest"]) .prose td{color:var(--muted);}
+:where(html[data-theme="silo-heritage-forest"]) .source-line{border-top:1px solid var(--line);color:var(--muted);}
+:where(html[data-theme="silo-heritage-forest"]) .article-actions{border-top:1px solid var(--line);}
+:where(html[data-theme="silo-heritage-forest"]) .site-footer{border-top:1px solid var(--line);color:var(--faint);}
+@media(max-width:520px){:where(html[data-theme="silo-heritage-forest"]) .silo-hero-art{border-radius:18px;}}
+:where(html[data-theme="silo-heritage-forest"]) .site-dock{border:1px solid var(--line);border-radius:24px;background:color-mix(in srgb,var(--surface) 76%,transparent);box-shadow:0 24px 80px rgba(0,0,0,.26),0 0 50px var(--glow);}
+:where(html[data-theme="silo-heritage-forest"]) .site-dock:before{border:1px solid color-mix(in srgb,var(--line) 72%,transparent);border-radius:18px;}
+:where(html[data-theme="silo-heritage-forest"]) .dock-brand{border-radius:16px;}
+:where(html[data-theme="silo-heritage-forest"]) .dock-brand img{border-radius:12px;border:1px solid var(--line-strong);box-shadow:0 0 28px var(--glow);}
+:where(html[data-theme="silo-heritage-forest"]) .dock-pulse{border:2px solid var(--surface);border-radius:50%;background:var(--accent);box-shadow:0 0 12px var(--accent);}
+:where(html[data-theme="silo-heritage-forest"]) .dock-nav{border-top:1px solid var(--line);border-bottom:1px solid var(--line);}
+:where(html[data-theme="silo-heritage-forest"]) .dock-action,:where(html[data-theme="silo-heritage-forest"]) .dock-switch button{border:0;border-radius:14px;color:var(--faint);background:transparent;}
+:where(html[data-theme="silo-heritage-forest"]) .dock-action:hover,:where(html[data-theme="silo-heritage-forest"]) .dock-action[aria-current="page"],:where(html[data-theme="silo-heritage-forest"]) .dock-switch button:hover,:where(html[data-theme="silo-heritage-forest"]) .dock-switch button.active{color:var(--accent);background:color-mix(in srgb,var(--surface3) 78%,transparent);box-shadow:inset 0 0 0 1px var(--line),0 0 26px var(--glow);}
+:where(html[data-theme="silo-heritage-forest"]) .dock-action[aria-current="page"]:before{border-radius:999px;background:linear-gradient(var(--accent),var(--accent3));box-shadow:0 0 12px var(--accent);}
+:where(html[data-theme="silo-heritage-forest"]) .dock-icon svg,:where(html[data-theme="silo-heritage-forest"]) .dock-switch svg,:where(html[data-theme="silo-heritage-forest"]) .library-view-switch svg,:where(html[data-theme="silo-heritage-forest"]) .search-icon svg{fill:none;stroke:currentColor;}
+:where(html[data-theme="silo-heritage-forest"]) .dock-label{border:1px solid var(--line);border-radius:9px;background:var(--surface2);box-shadow:var(--shadow);color:var(--text-soft);}
+:where(html[data-theme="silo-heritage-forest"]) .dock-switch{background:none;border:0;}
+:where(html[data-theme="silo-heritage-forest"]) .dock-language{border:1px solid var(--line);border-radius:11px;background:color-mix(in srgb,var(--surface2) 78%,transparent);}
+:where(html[data-theme="silo-heritage-forest"]) .dock-language button{border:0;border-radius:8px;background:transparent;color:var(--faint);}
+:where(html[data-theme="silo-heritage-forest"]) .dock-language button.active{color:var(--accent);background:var(--surface3);}
+:where(html[data-theme="silo-heritage-forest"]) .sr-only{border:0 !important;}
+:where(html[data-theme="silo-heritage-forest"]) .library-workbench{border:1px solid var(--line);border-radius:22px;background:linear-gradient(145deg,color-mix(in srgb,var(--surface2) 90%,transparent),color-mix(in srgb,var(--surface) 94%,transparent));box-shadow:var(--shadow);}
+:where(html[data-theme="silo-heritage-forest"]) .library-workbench:before{background:linear-gradient(90deg,transparent,var(--accent),var(--accent3),transparent);}
+:where(html[data-theme="silo-heritage-forest"]) .library-commandbar{border-bottom:1px solid var(--line);}
+:where(html[data-theme="silo-heritage-forest"]) .library-searchbox input{border:1px solid var(--line);border-radius:14px;background:color-mix(in srgb,var(--bg) 74%,transparent);color:var(--text);outline:0;}
+:where(html[data-theme="silo-heritage-forest"]) .library-searchbox input:focus{border-color:var(--line-strong);box-shadow:0 0 0 3px var(--glow);}
+:where(html[data-theme="silo-heritage-forest"]) .search-icon{color:var(--faint);}
+:where(html[data-theme="silo-heritage-forest"]) .library-searchbox kbd{border:1px solid var(--line);border-bottom-color:var(--line-strong);border-radius:7px;background:var(--surface2);color:var(--faint);}
+:where(html[data-theme="silo-heritage-forest"]) .library-result-state{color:var(--faint);}
+:where(html[data-theme="silo-heritage-forest"]) .library-result-state strong{color:var(--accent);}
+:where(html[data-theme="silo-heritage-forest"]) .library-result-state [data-library-total]{color:var(--text-soft);}
+:where(html[data-theme="silo-heritage-forest"]) .library-view-switch{border:1px solid var(--line);border-radius:11px;background:color-mix(in srgb,var(--bg) 62%,transparent);}
+:where(html[data-theme="silo-heritage-forest"]) .library-view-switch button{border:0;border-radius:8px;background:transparent;color:var(--faint);}
+:where(html[data-theme="silo-heritage-forest"]) .library-view-switch button.active{color:var(--accent);background:var(--surface3);box-shadow:inset 0 0 0 1px var(--line);}
+:where(html[data-theme="silo-heritage-forest"]) .time-presets{border-bottom:1px solid var(--line);}
+:where(html[data-theme="silo-heritage-forest"]) .time-presets button{border:1px solid var(--line);border-radius:999px;background:transparent;color:var(--muted);}
+:where(html[data-theme="silo-heritage-forest"]) .time-presets button:hover,:where(html[data-theme="silo-heritage-forest"]) .time-presets button.active{border-color:var(--line-strong);background:var(--surface3);color:var(--accent);box-shadow:0 0 24px var(--glow);}
+:where(html[data-theme="silo-heritage-forest"]) .library-advanced{border-bottom:1px solid var(--line);}
+:where(html[data-theme="silo-heritage-forest"]) .library-advanced summary{color:var(--text-soft);}
+:where(html[data-theme="silo-heritage-forest"]) .filter-orb{border:1px solid var(--accent);border-radius:50%;box-shadow:0 0 0 3px var(--glow),0 0 13px var(--accent);}
+:where(html[data-theme="silo-heritage-forest"]) .active-count{color:var(--faint);}
+:where(html[data-theme="silo-heritage-forest"]) .active-count strong{color:var(--accent);}
+:where(html[data-theme="silo-heritage-forest"]) .library-advanced select,:where(html[data-theme="silo-heritage-forest"]) .library-advanced input[type="date"]{background:color-mix(in srgb,var(--bg) 72%,transparent);}
+:where(html[data-theme="silo-heritage-forest"]) .library-advanced select option:disabled{color:var(--faint);}
+:where(html[data-theme="silo-heritage-forest"]) .active-filters{border-bottom:1px solid var(--line);background:color-mix(in srgb,var(--surface3) 36%,transparent);}
+:where(html[data-theme="silo-heritage-forest"]) .active-filters-title{color:var(--faint);}
+:where(html[data-theme="silo-heritage-forest"]) .filter-chip{border:1px solid var(--line);border-radius:999px;background:var(--surface2);color:var(--muted);}
+:where(html[data-theme="silo-heritage-forest"]) .filter-chip b{color:var(--accent);}
+:where(html[data-theme="silo-heritage-forest"]) .filter-chip:hover{border-color:var(--line-strong);color:var(--text);}
+:where(html[data-theme="silo-heritage-forest"]) .library-workbench .filter-footer{border-top:0;}
+:where(html[data-theme="silo-heritage-forest"]) .filter-hint{color:var(--faint);}
+:where(html[data-theme="silo-heritage-forest"]) .signal-dot{border-radius:50%;background:var(--accent);box-shadow:0 0 10px var(--accent);}
+:where(html[data-theme="silo-heritage-forest"]) .library-card:before{background:linear-gradient(transparent,var(--accent),transparent);}
+@media(max-width:760px){:where(html[data-theme="silo-heritage-forest"]) .site-dock{border-radius:19px;}
+:where(html[data-theme="silo-heritage-forest"]) .site-dock:before{border-radius:14px;}
+:where(html[data-theme="silo-heritage-forest"]) .dock-nav{border:0;border-right:1px solid var(--line);}
+:where(html[data-theme="silo-heritage-forest"]) .dock-controls{border:1px solid var(--line);border-radius:14px;background:color-mix(in srgb,var(--surface) 78%,transparent);box-shadow:0 10px 35px rgba(0,0,0,.14);}}
+:where(html[data-theme="silo-heritage-forest"]) .silo-scroll-progress{background:linear-gradient(180deg,var(--accent),var(--accent3));box-shadow:0 0 14px var(--glow);}
+:where(html[data-theme="silo-heritage-forest"]) .prose img,:where(html[data-theme="silo-heritage-forest"]) .cover-media img,:where(html[data-theme="silo-heritage-forest"]) .prose video,:where(html[data-theme="silo-heritage-forest"]) .prose iframe{border-radius:clamp(10px,1.5vw,18px);}
+:where(html[data-theme="silo-heritage-forest"]) .prose iframe{border:0;}
+:where(html[data-theme="silo-heritage-forest"]) .silo-motion-ready .reveal-node{filter:blur(2px);}
+:where(html[data-theme="silo-heritage-forest"]) .silo-motion-ready .reveal-node.is-revealed{filter:none;}
+:where(html[data-theme="silo-heritage-forest"]) .dock-brand:hover img{filter:saturate(1.08);}
+:where(html[data-theme="silo-heritage-forest"]) body:after{background:radial-gradient(520px circle at var(--silo-pointer-x,72%) var(--silo-pointer-y,18%),color-mix(in srgb,var(--accent3) 9%,transparent),transparent 68%);}
+@media(max-height:760px) and (min-width:761px){:where(html[data-theme="silo-heritage-forest"]) .site-dock{border-radius:20px;}}
+@media(max-width:760px){:where(html[data-theme="silo-heritage-forest"]) .silo-scroll-progress{background:linear-gradient(90deg,var(--accent),var(--accent3));}
+:where(html[data-theme="silo-heritage-forest"]) .library-workbench{border-radius:18px;}}
+@media(max-width:430px){:where(html[data-theme="silo-heritage-forest"]) .silo-hero-art{border-radius:18px;}}
+@media(prefers-reduced-motion:reduce){:where(html[data-theme="silo-heritage-forest"]) .silo-motion-ready .reveal-node,:where(html[data-theme="silo-heritage-forest"]) .silo-motion-ready .reveal-node.is-revealed{filter:none;}}
+@media(print){:where(html[data-theme="silo-heritage-forest"]) body{background:#fff !important;color:#000 !important;}}
+:where(html[data-theme="silo-heritage-forest"]) .silo-hero-art:hover img{filter:saturate(1.04) contrast(1.015);}
+:where(html[data-theme="silo-heritage-forest"]) .library-card{background:linear-gradient(145deg,color-mix(in srgb,var(--surface2) 89%,transparent),color-mix(in srgb,var(--surface) 96%,transparent));}
+:where(html[data-theme="silo-heritage-forest"]) .library-card-media{border-bottom:1px solid var(--line);background:var(--surface2);}
+:where(html[data-theme="silo-heritage-forest"]) .library-card-media:after{background:linear-gradient(180deg,transparent 45%,color-mix(in srgb,var(--surface) 55%,transparent));}
+:where(html[data-theme="silo-heritage-forest"]) .library-card:hover .library-card-media img{filter:saturate(1.06);}
+:where(html[data-theme="silo-heritage-forest"]) .featured-chip{border:1px solid color-mix(in srgb,var(--accent) 35%,var(--line));border-radius:999px;background:color-mix(in srgb,var(--accent) 8%,transparent);color:var(--accent);}
+:where(html[data-theme="silo-heritage-forest"]) .library-card h2 a{background:linear-gradient(currentColor,currentColor) 0 100%/0 1px no-repeat;}
+:where(html[data-theme="silo-heritage-forest"]) .library-card:hover h2 a{background-size:100% 1px;}
+:where(html[data-theme="silo-heritage-forest"]) .library-card-executive{border-top:1px solid color-mix(in srgb,var(--line) 78%,transparent);}
+:where(html[data-theme="silo-heritage-forest"]) .library-card-executive-label{color:var(--accent3);}
+:where(html[data-theme="silo-heritage-forest"]) .library-card-executive p{color:var(--muted);}
+:where(html[data-theme="silo-heritage-forest"]) .library-card-intel{color:var(--faint);}
+:where(html[data-theme="silo-heritage-forest"]) .library-card-intel strong{color:var(--text-soft);}
+:where(html[data-theme="silo-heritage-forest"]) .library-card-open{color:var(--text-soft);}
+:where(html[data-theme="silo-heritage-forest"]) .library-card-open span:last-child{color:var(--accent);}
+:where(html[data-theme="silo-heritage-forest"]) .library-card-open:hover{color:var(--accent);}
+:where(html[data-theme="silo-heritage-forest"]) .library-results[data-view="list"] .library-card-media{border:0;border-inline-end:1px solid var(--line);}
+@media(max-width:760px){:where(html[data-theme="silo-heritage-forest"]) .library-results[data-view="list"] .library-card-media{border:0;border-bottom:1px solid var(--line);}}
+:where(html[data-theme="silo-heritage-forest"]) .adaptive-brand{color:var(--text);}
+:where(html[data-theme="silo-heritage-forest"]) .adaptive-brand:hover{color:var(--text);}
+:where(html[data-theme="silo-heritage-forest"]) .adaptive-brand img{border:1px solid var(--line-strong);border-radius:11px;box-shadow:0 0 22px var(--glow);}
+:where(html[data-theme="silo-heritage-forest"]) .adaptive-nav-icon svg,:where(html[data-theme="silo-heritage-forest"]) .mobile-menu-icon svg,:where(html[data-theme="silo-heritage-forest"]) .mobile-current-icon svg{fill:none;stroke:currentColor;}
+@media(max-width:1180px),(max-height:680px){:where(html[data-theme="silo-heritage-forest"]) .adaptive-topbar{border-bottom:1px solid var(--line);background:color-mix(in srgb,var(--header) 92%,transparent);box-shadow:0 12px 42px rgba(0,0,0,.12);}
+:where(html[data-theme="silo-heritage-forest"]) .adaptive-topbar:after{background:linear-gradient(90deg,transparent,var(--accent),var(--accent3),transparent);}
+:where(html[data-theme="silo-heritage-forest"]) .adaptive-nav-link{border:1px solid transparent;border-radius:11px;color:var(--muted);}
+:where(html[data-theme="silo-heritage-forest"]) .adaptive-nav-link:hover{color:var(--text);background:color-mix(in srgb,var(--surface2) 64%,transparent);border-color:var(--line);}
+:where(html[data-theme="silo-heritage-forest"]) .adaptive-nav-link[aria-current="page"]{color:var(--accent);background:color-mix(in srgb,var(--surface3) 68%,transparent);border-color:var(--line);box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--accent) 6%,transparent);}
+:where(html[data-theme="silo-heritage-forest"]) .adaptive-nav-link[aria-current="page"]:after{border-radius:999px;background:linear-gradient(90deg,var(--accent),var(--accent3));box-shadow:0 0 10px var(--glow);}
+:where(html[data-theme="silo-heritage-forest"]) .silo-scroll-progress{background:linear-gradient(90deg,var(--accent),var(--accent3));}}
+@media(min-width:720px) and (max-width:980px){:where(html[data-theme="silo-heritage-forest"]) .adaptive-nav-text{border:0 !important;}}
+@media(max-width:719px){:where(html[data-theme="silo-heritage-forest"]) .adaptive-brand img{border-radius:10px;}
+:where(html[data-theme="silo-heritage-forest"]) .mobile-current-section{color:var(--muted);}
+:where(html[data-theme="silo-heritage-forest"]) .mobile-current-icon{color:var(--accent);}
+:where(html[data-theme="silo-heritage-forest"]) .mobile-menu-toggle{border:1px solid var(--line);border-radius:13px;background:color-mix(in srgb,var(--surface2) 74%,transparent);color:var(--text);box-shadow:0 8px 24px rgba(0,0,0,.08);}
+:where(html[data-theme="silo-heritage-forest"]) .menu-line{border-radius:999px;background:currentColor;}
+:where(html[data-theme="silo-heritage-forest"]) .mobile-menu-backdrop{border:0;background:rgba(5,14,11,0.58);}
+:where(html[data-theme="silo-heritage-forest"]) .mobile-menu-panel{border-inline-start:1px solid var(--line-strong);background:linear-gradient(155deg,color-mix(in srgb,var(--surface2) 97%,transparent),color-mix(in srgb,var(--bg) 97%,transparent));box-shadow:-24px 0 90px rgba(0,0,0,.38);outline:0;}
+:where(html[data-theme="silo-heritage-forest"])[dir="rtl"] .mobile-menu-panel,:where(html[data-theme="silo-heritage-forest"]) [dir="rtl"] .mobile-menu-panel{box-shadow:24px 0 90px rgba(0,0,0,.38);}
+:where(html[data-theme="silo-heritage-forest"]) .mobile-menu-head{border-bottom:1px solid var(--line);}
+:where(html[data-theme="silo-heritage-forest"]) .mobile-menu-close{border:1px solid var(--line);border-radius:12px;background:var(--surface2);color:var(--muted);}
+:where(html[data-theme="silo-heritage-forest"]) .mobile-menu-close:hover{color:var(--accent);border-color:var(--line-strong);}
+:where(html[data-theme="silo-heritage-forest"]) .mobile-menu-link{border:1px solid transparent;border-radius:14px;color:var(--text-soft);}
+:where(html[data-theme="silo-heritage-forest"]) .mobile-menu-link:hover,:where(html[data-theme="silo-heritage-forest"]) .mobile-menu-link[aria-current="page"]{color:var(--accent);border-color:var(--line);background:color-mix(in srgb,var(--surface3) 64%,transparent);}
+:where(html[data-theme="silo-heritage-forest"]) .mobile-menu-icon{color:var(--muted);}
+:where(html[data-theme="silo-heritage-forest"]) .mobile-menu-link[aria-current="page"] .mobile-menu-icon{color:var(--accent);}
+:where(html[data-theme="silo-heritage-forest"]) .mobile-menu-arrow{color:var(--faint);}
+:where(html[data-theme="silo-heritage-forest"]) .mobile-menu-settings{border-top:1px solid var(--line);}
+:where(html[data-theme="silo-heritage-forest"]) .mobile-menu-setting>span{color:var(--faint);}
+:where(html[data-theme="silo-heritage-forest"]) .mobile-theme-switch,:where(html[data-theme="silo-heritage-forest"]) .mobile-language-switch{border-radius:13px;}}
+@media(max-width:620px){:where(html[data-theme="silo-heritage-forest"]) .library-workbench{border-radius:16px;}}
+:where(html[data-theme="silo-heritage-forest"]) .silo-strategy-sigil{border:1px solid color-mix(in srgb,var(--line-strong) 78%,transparent);border-radius:13px;background:linear-gradient(120deg,color-mix(in srgb,var(--surface2) 84%,transparent),color-mix(in srgb,var(--surface) 74%,transparent));box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--line) 58%,transparent),0 14px 40px rgba(0,0,0,.09),0 0 34px color-mix(in srgb,var(--glow) 72%,transparent);}
+:where(html[data-theme="silo-heritage-forest"]) .silo-strategy-sigil:before{background:linear-gradient(105deg,transparent 18%,color-mix(in srgb,var(--accent) 12%,transparent) 48%,transparent 72%);}
+:where(html[data-theme="silo-heritage-forest"]) .silo-sigil-code{color:var(--text);text-shadow:0 0 20px color-mix(in srgb,var(--accent) 48%,transparent);}
+:where(html[data-theme="silo-heritage-forest"]) .silo-sigil-code::first-letter{color:var(--accent);}
+:where(html[data-theme="silo-heritage-forest"]) .silo-sigil-caption{color:var(--faint);}
+:where(html[data-theme="silo-heritage-forest"]) .smart-language-switch .language-core{color:var(--accent3);}
+html:where(html[data-theme="silo-heritage-forest"])[data-active-lang="fa"] .smart-language-switch .language-core{color:var(--accent);}
+html:where(html[data-theme="silo-heritage-forest"])[data-active-lang="en"] .smart-language-switch .language-core{color:var(--accent3);}
+@media(pointer:coarse),(max-width:980px){:where(html[data-theme="silo-heritage-forest"]) body{background-attachment:scroll;}}
+@media(prefers-reduced-transparency:reduce){:where(html[data-theme="silo-heritage-forest"]) .site-dock,:where(html[data-theme="silo-heritage-forest"]) .adaptive-topbar,:where(html[data-theme="silo-heritage-forest"]) .mobile-menu-panel,:where(html[data-theme="silo-heritage-forest"]) .dock-controls{background:var(--surface) !important;}}
+:where(html[data-theme="silo-heritage-forest"]) .silo-strategy-sigil{border:1px solid color-mix(in srgb,var(--line-strong) 84%,transparent);border-radius:16px;background:
+    radial-gradient(circle at 50% 12%,color-mix(in srgb,var(--accent) 11%,transparent),transparent 52%),
+    linear-gradient(145deg,color-mix(in srgb,var(--surface2) 84%,transparent),color-mix(in srgb,var(--bg) 80%,transparent));box-shadow:
+    inset 0 1px 0 color-mix(in srgb,var(--text) 8%,transparent),
+    inset 0 -15px 28px color-mix(in srgb,var(--bg) 38%,transparent),
+    0 18px 26px rgba(0,0,0,.20),
+    0 34px 72px rgba(0,0,0,.20),
+    0 0 44px color-mix(in srgb,var(--glow) 82%,transparent);}
+:where(html[data-theme="silo-heritage-forest"]) .silo-strategy-sigil:before{border-radius:inherit;background:linear-gradient(108deg,transparent 18%,color-mix(in srgb,var(--accent) 18%,transparent) 46%,color-mix(in srgb,var(--accent3) 10%,transparent) 53%,transparent 78%);}
+:where(html[data-theme="silo-heritage-forest"]) .silo-strategy-sigil:after{border-radius:50%;background:radial-gradient(ellipse at center,color-mix(in srgb,var(--accent) 22%,transparent),transparent 68%);filter:blur(8px);}
+:where(html[data-theme="silo-heritage-forest"]) .silo-sigil-code{color:var(--text);text-shadow:
+    0 1px 0 color-mix(in srgb,var(--text) 22%,transparent),
+    0 3px 0 color-mix(in srgb,var(--accent3) 18%,transparent),
+    0 7px 13px rgba(0,0,0,.34),
+    0 0 23px color-mix(in srgb,var(--accent) 52%,transparent),
+    0 0 52px color-mix(in srgb,var(--glow) 82%,transparent);}
+:where(html[data-theme="silo-heritage-forest"]) .silo-sigil-code:before{color:color-mix(in srgb,var(--accent3) 36%,transparent);filter:blur(.35px);}
+:where(html[data-theme="silo-heritage-forest"]) .silo-sigil-code:after{color:color-mix(in srgb,var(--accent) 20%,transparent);filter:blur(1.4px);}
+:where(html[data-theme="silo-heritage-forest"]) .silo-wave-terminal{border-top:1px solid color-mix(in srgb,var(--accent) 20%,transparent);border-bottom:1px solid color-mix(in srgb,var(--accent3) 16%,transparent);background:
+    repeating-linear-gradient(90deg,transparent 0 11px,color-mix(in srgb,var(--accent) 3%,transparent) 11px 12px),
+    linear-gradient(90deg,transparent,color-mix(in srgb,var(--surface2) 38%,transparent),transparent);box-shadow:0 10px 28px rgba(0,0,0,.12),0 0 28px color-mix(in srgb,var(--glow) 54%,transparent);}
+:where(html[data-theme="silo-heritage-forest"]) .silo-wave-terminal:before{background:linear-gradient(90deg,transparent,color-mix(in srgb,var(--accent) 11%,transparent),transparent);}
+:where(html[data-theme="silo-heritage-forest"]) .silo-wave{filter:drop-shadow(0 5px 5px rgba(0,0,0,.23)) drop-shadow(0 0 10px color-mix(in srgb,var(--accent3) 34%,transparent));}
+:where(html[data-theme="silo-heritage-forest"]) .silo-wave-cursor{border-radius:1px;background:var(--accent);box-shadow:0 0 11px var(--accent);}
+:where(html[data-theme="silo-heritage-forest"]) .smart-language-switch button{border:0;border-radius:9px;background:transparent;color:var(--faint);}
+:where(html[data-theme="silo-heritage-forest"]) .smart-language-switch button:hover{color:var(--text);background:color-mix(in srgb,var(--surface3) 56%,transparent);}
+:where(html[data-theme="silo-heritage-forest"]) .smart-language-switch button.active{color:var(--accent);background:linear-gradient(145deg,color-mix(in srgb,var(--surface3) 88%,transparent),color-mix(in srgb,var(--surface2) 72%,transparent));box-shadow:inset 0 0 0 1px var(--line-strong),0 0 17px color-mix(in srgb,var(--glow) 70%,transparent);}
+@media(max-width:620px){:where(html[data-theme="silo-heritage-forest"]) .silo-strategy-sigil{border-radius:14px;}}
+:where(html[data-theme="silo-heritage-forest"]) .knowledge-breadcrumb{color:var(--muted);}
+:where(html[data-theme="silo-heritage-forest"]) .knowledge-breadcrumb a{color:inherit;text-decoration:none;border-bottom:1px solid transparent;}
+:where(html[data-theme="silo-heritage-forest"]) .knowledge-breadcrumb a:hover{color:var(--text);border-bottom-color:currentColor;}
+:where(html[data-theme="silo-heritage-forest"]) .knowledge-connections{border:1px solid var(--line);border-radius:18px;background:color-mix(in srgb,var(--surface) 86%,transparent);}
+:where(html[data-theme="silo-heritage-forest"]) .connection-group>strong{color:var(--muted);}
+:where(html[data-theme="silo-heritage-forest"]) .connection-group a,:where(html[data-theme="silo-heritage-forest"]) .connection-parent a{color:var(--text);}
+:where(html[data-theme="silo-heritage-forest"]) .knowledge-map-block .taxonomy-copy{color:var(--muted);}
+:where(html[data-theme="silo-heritage-forest"]) .knowledge-tree-list .knowledge-tree-list{border-inline-start:1px solid var(--line);}
+:where(html[data-theme="silo-heritage-forest"]) .knowledge-tree details>summary{border-radius:12px;}
+:where(html[data-theme="silo-heritage-forest"]) .knowledge-tree details>summary:hover{background:var(--surface);}
+:where(html[data-theme="silo-heritage-forest"]) .knowledge-tree summary a{color:var(--text);text-decoration:none;}
+:where(html[data-theme="silo-heritage-forest"]) .knowledge-tree summary span{color:var(--muted);border:1px solid var(--line);border-radius:999px;}
+:where(html[data-theme="silo-heritage-forest"]) .knowledge-tree-entries a{color:var(--muted);text-decoration:none;}
+:where(html[data-theme="silo-heritage-forest"]) .knowledge-tree-entries a:hover{color:var(--text);}
+:where(html[data-theme="silo-heritage-forest"]) .profile-avatar{border-radius:50%;border:1px solid var(--line);background:var(--surface);}
+:where(html[data-theme="silo-heritage-forest"]) .profile-handle{color:var(--muted);}
+:where(html[data-theme="silo-heritage-forest"]) .profile-bio{color:var(--muted);}
+:where(html[data-theme="silo-heritage-forest"]) .profile-details li>span{color:var(--muted);}
+:where(html[data-theme="silo-heritage-forest"]) .profile-details a:hover,:where(html[data-theme="silo-heritage-forest"]) .profile-section-heading a:hover{text-decoration:underline;}
+:where(html[data-theme="silo-heritage-forest"]) .profile-nav{border-bottom:1px solid var(--line);}
+:where(html[data-theme="silo-heritage-forest"]) .profile-nav a{color:var(--muted);}
+:where(html[data-theme="silo-heritage-forest"]) .profile-nav a:first-child{border-bottom:2px solid var(--accent);color:var(--text);}
+:where(html[data-theme="silo-heritage-forest"]) .profile-panel{border:1px solid var(--line);border-radius:14px;background:var(--surface);}
+:where(html[data-theme="silo-heritage-forest"]) .profile-panel-heading{color:var(--muted);border-bottom:1px solid var(--line);}
+:where(html[data-theme="silo-heritage-forest"]) .profile-section-heading a{color:var(--muted);}
+:where(html[data-theme="silo-heritage-forest"]) .profile-social-icon{color:var(--muted);}
+:where(html[data-theme="silo-heritage-forest"]) .profile-markdown h1,:where(html[data-theme="silo-heritage-forest"]) .profile-markdown h2{border-bottom:1px solid var(--line);}
+:where(html[data-theme="silo-heritage-forest"]) .profile-markdown img{border:0;border-radius:0;background:transparent;}
+:where(html[data-theme="silo-heritage-forest"]) .profile-markdown [align="center"]>blockquote{border-inline-start:0;}
+@media (min-width:720px) and (max-width:1180px){:where(html[data-theme="silo-heritage-forest"]) .adaptive-nav-text{border:0 !important;}}
+:where(html[data-theme="silo-heritage-forest"]) .profile-nav.professional-switch a:first-child{border-bottom:0;color:var(--muted);}
+:where(html[data-theme="silo-heritage-forest"]) .profile-nav.professional-switch a[aria-current=location]{border-bottom:2px solid var(--accent);color:var(--text);}
+:where(html[data-theme="silo-heritage-forest"]) .professional-public-heading{border-bottom:1px solid var(--line);}
+:where(html[data-theme="silo-heritage-forest"]) .professional-public-entry{border-inline-start:2px solid var(--line);}
+:where(html[data-theme="silo-heritage-forest"]) .professional-public-entry:before{border-radius:50%;background:var(--accent);}
+:where(html[data-theme="silo-heritage-forest"]) .professional-public-entry+.professional-public-entry{border-top:1px solid var(--line);}
+:where(html[data-theme="silo-heritage-forest"]) .professional-public-entry dt{color:var(--muted);}
+:where(html[data-theme="silo-heritage-forest"]) .professional-public-table{border-collapse:collapse;}
+:where(html[data-theme="silo-heritage-forest"]) .professional-public-table th,:where(html[data-theme="silo-heritage-forest"]) .professional-public-table td{border-bottom:1px solid var(--line);}
+:where(html[data-theme="silo-heritage-forest"]) .professional-public-table th{color:var(--muted);background:var(--surface);}
+:where(html[data-theme="silo-heritage-forest"]) .professional-public-table tr:last-child td{border-bottom:0;}
+:where(html[data-theme="silo-heritage-forest"]) .professional-empty{color:var(--muted);}
+:where(html[data-theme="silo-heritage-forest"]) .signature-link{border:1px solid #374C2A;border-radius:12px;background:#081512;color:#E5C894;text-decoration:none;}
+:where(html[data-theme="silo-heritage-forest"]) .signature-link:hover,:where(html[data-theme="silo-heritage-forest"]) .signature-link[aria-current="page"]{background:#11221E;color:#EDD3A3;border-color:#8D9B69;}
+:where(html[data-theme="silo-heritage-forest"]) .signature-link:focus-visible,:where(html[data-theme="silo-heritage-forest"]) .signature-channel:focus-visible{outline:2px solid #8D9B69;outline-offset:3px;}
+:where(html[data-theme="silo-heritage-forest"]) .signature-identity h1{color:var(--text);}
+:where(html[data-theme="silo-heritage-forest"]) .signature-role{color:var(--muted);}
+:where(html[data-theme="silo-heritage-forest"]) .signature-statement{color:var(--text);}
+:where(html[data-theme="silo-heritage-forest"]) .signature-direct{color:#A69C6B;}
+:where(html[data-theme="silo-heritage-forest"]) .signature-contact{border-top:1px solid var(--line);}
+:where(html[data-theme="silo-heritage-forest"]) .signature-contact h2{color:var(--text);}
+:where(html[data-theme="silo-heritage-forest"]) .signature-contact h2 span:last-child{color:#A69C6B;}
+:where(html[data-theme="silo-heritage-forest"]) .signature-channel{color:var(--muted);border-bottom:1px solid var(--line);}
+:where(html[data-theme="silo-heritage-forest"]) .signature-channel svg{color:#A69C6B;}
+:where(html[data-theme="silo-heritage-forest"]) .signature-channel strong{color:var(--text);}
+:where(html[data-theme="silo-heritage-forest"]) .signature-channel:hover{color:var(--text);}
+:where(html[data-theme="silo-heritage-forest"]) .signature-portrait{border-radius:50%;border:1px solid #374C2A;}
+:where(html[data-theme="silo-heritage-forest"]) .signature-portrait:focus-visible{outline:2px solid #8D9B69;outline-offset:4px;}
+:where(html[data-theme="silo-heritage-forest"]) .signature-real-name{color:var(--muted);}
+:where(html[data-theme="silo-heritage-forest"]) .signature-owner-badge{color:#E5C894;}
+:where(html[data-theme="silo-heritage-forest"]) .signature-code{color:#A69C6B;}
+:where(html[data-theme="silo-heritage-forest"]) .signature-image-dialog{background:#081512;color:#e5f4ed;border:1px solid #374C2A;border-radius:12px;}
+:where(html[data-theme="silo-heritage-forest"]) .signature-image-dialog::backdrop{background:rgba(0,0,0,.91);}
+:where(html[data-theme="silo-heritage-forest"]) .signature-image-dialog button{color:inherit;background:transparent;border:0;}
+:where(html[data-theme="silo-heritage-forest"]) .signature-image-dialog a{color:#E5C894;}
+:where(html[data-theme="silo-heritage-forest"]) .dock-brand{border:1px solid color-mix(in srgb,var(--accent) 32%,transparent);background:color-mix(in srgb,var(--surface2) 85%,transparent);box-shadow:0 0 16px var(--glow);}
+:where(html[data-theme="silo-heritage-forest"]) .dock-brand img{border:0;box-shadow:none;border-radius:9px;}
+:where(html[data-theme="silo-heritage-forest"]) .dock-wordmark{color:var(--text);}
+:where(html[data-theme="silo-heritage-forest"]) .dock-brand:focus-visible,:where(html[data-theme="silo-heritage-forest"]) .adaptive-brand:focus-visible{outline:2px solid var(--accent);outline-offset:3px;}
+:where(html[data-theme="silo-heritage-forest"]) .adaptive-brand .brand-wordmark{color:var(--text);text-shadow:0 0 14px var(--glow);}
+:where(html[data-theme="silo-heritage-forest"]) .adaptive-brand img{box-shadow:0 0 18px var(--glow),inset 0 0 8px var(--glow);}
+:where(html[data-theme="silo-heritage-forest"]) .silo-hero-art{border-color:color-mix(in srgb,var(--accent) 30%,var(--line));box-shadow:var(--shadow),0 0 38px var(--glow);}
+:where(html[data-theme="silo-heritage-forest"]) .silo-hero-art:after{box-shadow:inset 0 0 42px rgba(5,14,11,0.18);}
+:where(html[data-theme="silo-heritage-forest"]) .silo-hero-art .silo-banner-brand img{filter:none !important;}
+:where(html[data-theme="silo-heritage-forest"]) .silo-banner-brand:focus-visible{outline:2px solid #45582F;outline-offset:-4px;}
+:where(html[data-theme="silo-heritage-forest"]) .silo-brand-original:focus-visible,:where(html[data-theme="silo-heritage-forest"]) .silo-brand-dialog button:focus-visible{outline:2px solid #8D9B69;outline-offset:3px;}
+:where(html[data-theme="silo-heritage-forest"]) .silo-brand-dialog{border:1px solid #374C2A;border-radius:18px;background:#050E0B;color:#EDD3A3;box-shadow:0 12px 70px #000b;}
+:where(html[data-theme="silo-heritage-forest"]) .silo-brand-dialog::backdrop{background:rgba(5,14,11,0.88);}
+:where(html[data-theme="silo-heritage-forest"]) .silo-brand-dialog-bar button{border:1px solid #374C2A;border-radius:10px;background:#081512;color:#EDD3A3;}
+:where(html[data-theme="silo-heritage-forest"]) .silo-brand-original{color:#A5AE77;}
+:where(html[data-theme="silo-heritage-forest"]) .silo-home-hero .silo-hero-art{border-radius:clamp(12px,2vw,24px);box-shadow:0 12px 48px rgba(0,0,0,.2);background:#050E0B;}
+:where(html[data-theme="silo-heritage-forest"]) .silo-home-browse .discover-card{box-shadow:none;background:var(--surface);border-radius:12px;}
+:where(html[data-theme="silo-heritage-forest"]) .silo-home-browse .discover-card::after{color:var(--accent);}
+:where(html[data-theme="silo-heritage-forest"]) .silo-home-browse .discover-card:focus-visible,:where(html[data-theme="silo-heritage-forest"]) .silo-home-hero a:focus-visible{outline:2px solid var(--accent);outline-offset:3px;}
+:where(html[data-theme="silo-heritage-forest"]) .silo-home-hero .silo-home-statement{color:var(--text);}
+:where(html[data-theme="silo-heritage-forest"]) .silo-home-statement::after{border-radius:2px;background:var(--accent);}
+:where(html[data-theme="silo-heritage-forest"]) .signature-identity .signature-real-name{color:var(--text);}
+:where(html[data-theme="silo-heritage-forest"]) .signature-brand{border:1px solid var(--line);border-radius:12px;color:var(--text);text-decoration:none;}
+:where(html[data-theme="silo-heritage-forest"]) .signature-brand img{border-radius:7px;}
+:where(html[data-theme="silo-heritage-forest"]) .signature-brand:focus-visible,:where(html[data-theme="silo-heritage-forest"]) .brand-identity-card a:focus-visible{outline:2px solid var(--accent);outline-offset:3px;}
+:where(html[data-theme="silo-heritage-forest"]) .silo-staging-notice{color:#ffe4a3;background:#322710;border:1px solid #7d6533;}
+/* audio.css */
+:where(html[data-theme="silo-heritage-forest"]) .silo-audio{color:#EDD3A3;}
+:where(html[data-theme="silo-heritage-forest"]) .silo-audio summary{border:1px solid #45582F;border-radius:50%;background:#11221E;box-shadow:0 6px 24px #0005;}
+:where(html[data-theme="silo-heritage-forest"]) .silo-audio-panel{border:1px solid #45582F;border-radius:16px;background:#11221E;box-shadow:0 12px 40px #0007;}
+:where(html[data-theme="silo-heritage-forest"]) .silo-audio-panel select,:where(html[data-theme="silo-heritage-forest"]) .silo-audio-panel button{background:#102E2C;color:inherit;border:1px solid #45582F;border-radius:8px;}
+:where(html[data-theme="silo-heritage-forest"]) .silo-audio-panel input[type=range]{accent-color:#8D9B69;}
+:where(html[data-theme="silo-heritage-forest"]) .silo-audio-panel small{color:#A5AE77;}
+:where(html[data-theme="silo-heritage-forest"]) .silo-audio :focus-visible{outline:2px solid #A5AE77;outline-offset:3px;}
+:where(html[data-theme="silo-heritage-forest"]) .silo-audio-panel canvas{background:#081512;border:1px solid #102E2C;border-radius:10px;}
+/* connect.css */
+:where(html[data-theme="silo-heritage-forest"]) .connect-contacts,:where(html[data-theme="silo-heritage-forest"]) .connect-workbench{border:1px solid var(--line);border-radius:18px;background:var(--surface);}
+:where(html[data-theme="silo-heritage-forest"]) .connect-card{border:1px solid var(--line);border-radius:12px;color:var(--text);text-decoration:none !important;background:var(--surface2);}
+:where(html[data-theme="silo-heritage-forest"]) .connect-card:hover{border-color:var(--accent);}
+:where(html[data-theme="silo-heritage-forest"]) .connect-card small{color:var(--muted);}
+:where(html[data-theme="silo-heritage-forest"]) .connect-icon{border-radius:12px;color:white;}
+:where(html[data-theme="silo-heritage-forest"]) .connect-icon.gmail{background:#FEF6D5;}
+:where(html[data-theme="silo-heritage-forest"]) .connect-icon.telegram{background:#374C2A;}
+:where(html[data-theme="silo-heritage-forest"]) .connect-icon.discord{background:#8D9B69;}
+:where(html[data-theme="silo-heritage-forest"]) .connect-note{color:var(--muted);}
+:where(html[data-theme="silo-heritage-forest"]) .profile-identity .connect-contacts{border:0;background:transparent;}
+:where(html[data-theme="silo-heritage-forest"]) .connect-profile-header img{border:1px solid var(--line);border-radius:18px;}
+:where(html[data-theme="silo-heritage-forest"]) .connect-form label{color:var(--muted);}
+:where(html[data-theme="silo-heritage-forest"]) .connect-form input,:where(html[data-theme="silo-heritage-forest"]) .connect-form textarea,:where(html[data-theme="silo-heritage-forest"]) .connect-form select{background:var(--surface2);color:var(--text);border:1px solid var(--line);border-radius:9px;}
+:where(html[data-theme="silo-heritage-forest"]) .connect-form :focus-visible,:where(html[data-theme="silo-heritage-forest"]) .silo-terminal :focus-visible{outline:2px solid #6acb9d;outline-offset:3px;}
+:where(html[data-theme="silo-heritage-forest"]) .connect-actions button,:where(html[data-theme="silo-heritage-forest"]) .connect-actions a{border:1px solid var(--line);background:var(--surface2);color:var(--text);border-radius:9px;text-decoration:none;}
+:where(html[data-theme="silo-heritage-forest"]) .connect-actions .primary{background:#102E2C;color:white;border-color:#374C2A;}
+:where(html[data-theme="silo-heritage-forest"]) .connect-status{color:var(--muted);}
+:where(html[data-theme="silo-heritage-forest"]) .silo-terminal{background:#06110c;color:#b1e6bf;border:1px solid #2a503a;border-radius:16px;box-shadow:0 22px 65px #0003;}
+:where(html[data-theme="silo-heritage-forest"]) .terminal-bar{background:#102019;border-bottom:1px solid #2a503a;color:#a6c8b0;}
+:where(html[data-theme="silo-heritage-forest"]) .terminal-output a{color:#8cffb0;text-decoration:underline;}
+:where(html[data-theme="silo-heritage-forest"]) .terminal-output .command{color:#8dffad;}
+:where(html[data-theme="silo-heritage-forest"]) .terminal-output .muted{color:#8ba999;}
+:where(html[data-theme="silo-heritage-forest"]) .terminal-prompt{border-top:1px solid #2a503a;}
+:where(html[data-theme="silo-heritage-forest"]) .terminal-prompt span{color:#8dffad;}
+:where(html[data-theme="silo-heritage-forest"]) .terminal-prompt input{color:#dcffe5;background:#0a1a11;border:1px solid #31523d;border-radius:6px;}
+:where(html[data-theme="silo-heritage-forest"]) .terminal-prompt button,:where(html[data-theme="silo-heritage-forest"]) .terminal-shortcuts button{color:#b1e6bf;background:#14291c;border:1px solid #31523d;border-radius:6px;}
+:where(html[data-theme="silo-heritage-forest"]) .terminal-shortcuts{border-top:1px solid #2a503a;}
+:where(html[data-theme="silo-heritage-forest"]) .terminal-status{color:#a0bfa9;}
+:where(html[data-theme="silo-heritage-forest"]) .connect-copy{border:1px solid var(--line);border-radius:7px;background:var(--surface2);color:var(--text);}
+:where(html[data-theme="silo-heritage-forest"]) .terminal-page .silo-terminal{background:#020805;color:#64e68e;border-radius:8px;border-color:#1b5030;}
+:where(html[data-theme="silo-heritage-forest"]) .terminal-page .terminal-output{background:repeating-linear-gradient(0deg,#020805 0px,#020805 3px,#051009 4px);color:#72ec99;}
+:where(html[data-theme="silo-heritage-forest"]) .terminal-page .terminal-prompt{background:#020805;}
+:where(html[data-theme="silo-heritage-forest"]) .terminal-page .terminal-prompt input{background:transparent;border:0;color:#9dffb8;}
+:where(html[data-theme="silo-heritage-forest"]) .terminal-page .terminal-bar{background:#07150c;}
+:where(html[data-theme="silo-heritage-forest"]) .silo-klaus{border:1px solid var(--line);border-radius:18px;background:var(--surface);}
+:where(html[data-theme="silo-heritage-forest"]) .klaus-head{border-bottom:1px solid var(--line);}
+:where(html[data-theme="silo-heritage-forest"]) .klaus-avatar{border-radius:13px;border:1px solid #8D9B69;background:radial-gradient(circle,#A5AE77 0 8%,#374C2A 9% 12%,#11221E 13% 35%,#45582F 36% 38%,#11221E 39%);box-shadow:inset 0 0 10px rgba(141,155,105,0.26667);}
+:where(html[data-theme="silo-heritage-forest"]) .klaus-mode{color:var(--muted);}
+:where(html[data-theme="silo-heritage-forest"]) .klaus-message{border:1px solid var(--line);border-radius:12px;background:var(--surface2);}
+:where(html[data-theme="silo-heritage-forest"]) .klaus-message.question{background:var(--surface);}
+:where(html[data-theme="silo-heritage-forest"]) .klaus-source{border-top:1px solid var(--line);}
+:where(html[data-theme="silo-heritage-forest"]) .klaus-source p{color:var(--muted);}
+:where(html[data-theme="silo-heritage-forest"]) .klaus-form input{border:1px solid var(--line);border-radius:10px;color:var(--text);background:var(--surface2);}
+:where(html[data-theme="silo-heritage-forest"]) .klaus-form button{border:1px solid var(--line);border-radius:9px;color:var(--text);background:var(--surface2);}
+:where(html[data-theme="silo-heritage-forest"]) .klaus-foot{color:var(--muted);}
+:where(html[data-theme="silo-heritage-forest"]) .klaus-message small{color:var(--muted);}
+:where(html[data-theme="silo-heritage-forest"]) .klaus-switch img{border-radius:6px;}
+:where(html[data-theme="silo-heritage-forest"]) .silo-klaus img.klaus-avatar{background:none;box-shadow:none;border:0;}
+:where(html[data-theme="silo-heritage-forest"]) .terminal-page .silo-terminal .terminal-prompt{background:#06130b;border-top:1px solid #285039;box-shadow:inset 3px 0 #53c785;}
+:where(html[data-theme="silo-heritage-forest"]) .terminal-page .silo-terminal .terminal-prompt:focus-within{background:#091b10;box-shadow:inset 3px 0 #a6ffba;}
+:where(html[data-theme="silo-heritage-forest"]) .terminal-page .silo-terminal .terminal-prompt span{color:#8ce7a4;}
+:where(html[data-theme="silo-heritage-forest"]) .terminal-page .silo-terminal .terminal-prompt input{background:transparent !important;border:0 !important;box-shadow:none !important;border-radius:0;caret-color:#a6ffba;color:#d9ffe5;outline:none !important;}
+:where(html[data-theme="silo-heritage-forest"]) .terminal-page .silo-terminal .terminal-prompt button{border:1px solid #31523d;background:#10261a;color:#a6ffba;border-radius:6px;}
+:where(html[data-theme="silo-heritage-forest"]) .terminal-page .silo-terminal .terminal-prompt button:focus-visible{outline:2px solid #a6ffba;}
+/* static-panels.css */
+:where(html[data-theme="silo-heritage-forest"]) .static-panel-wall{border:1px solid var(--line);border-radius:24px;}
+:where(html[data-theme="silo-heritage-forest"]) .static-panel-wall .access-symbol{color:var(--accent);}
+:where(html[data-theme="silo-heritage-forest"]) .static-panel-wall input,:where(html[data-theme="silo-heritage-forest"]) .static-panel-wall button,:where(html[data-theme="silo-heritage-forest"]) .audience-exit{color:inherit;background:transparent;border:1px solid var(--line);border-radius:12px;}
+:where(html[data-theme="silo-heritage-forest"]) .static-panel-wall button{background:var(--accent);color:#081512;}
+:where(html[data-theme="silo-heritage-forest"]) .static-panel-wall button:focus-visible,:where(html[data-theme="silo-heritage-forest"]) .static-panel-wall input:focus-visible{outline:2px solid var(--accent);outline-offset:3px;}
+:where(html[data-theme="silo-heritage-forest"]) .panel-intro{border:1px solid var(--line);border-radius:24px;background:var(--surface);}
+:where(html[data-theme="silo-heritage-forest"]) .panel-art img{border-radius:0 !important;}
+:where(html[data-theme="silo-heritage-forest"]) .panel-kicker{color:var(--accent);}
+:where(html[data-theme="silo-heritage-forest"]) .silo-owner-tick{border-radius:50%;background:#45582F;color:white !important;box-shadow:0 0 0 2px var(--surface,transparent);}
+:where(html[data-theme="silo-heritage-forest"]) .terminal-page .terminal-prompt button{border:1px solid #244e34;background:#091b10;}
+:where(html[data-theme="silo-heritage-forest"]) .terminal-page .terminal-status{color:#82b491;}
+:where(html[data-theme="silo-heritage-forest"]) .terminal-page .silo-terminal .terminal-output .command{color:#8cffab;}
+/* experience.css */
+:where(html[data-theme="silo-heritage-forest"]) .nx-card{border:1px solid var(--line);border-radius:20px;background:var(--surface);}
+:where(html[data-theme="silo-heritage-forest"]) .nx-account label,:where(html[data-theme="silo-heritage-forest"]) .nx-card label{color:var(--muted);}
+:where(html[data-theme="silo-heritage-forest"]) .nx-card input,:where(html[data-theme="silo-heritage-forest"]) .nx-card select,:where(html[data-theme="silo-heritage-forest"]) .nx-card textarea,:where(html[data-theme="silo-heritage-forest"]) .nx-toolbar input,:where(html[data-theme="silo-heritage-forest"]) .nx-toolbar select{color:var(--text);background:var(--surface2);border:1px solid var(--line);border-radius:12px;}
+:where(html[data-theme="silo-heritage-forest"]) .nx-card button,:where(html[data-theme="silo-heritage-forest"]) .nx-toolbar button,:where(html[data-theme="silo-heritage-forest"]) .nx-identity-bar button{color:var(--text);background:var(--surface2);border:1px solid var(--line);border-radius:12px;}
+:where(html[data-theme="silo-heritage-forest"]) .nx-card button:hover,:where(html[data-theme="silo-heritage-forest"]) .nx-toolbar button:hover,:where(html[data-theme="silo-heritage-forest"]) .nx-identity-bar button:hover{border-color:var(--accent);color:var(--accent);}
+:where(html[data-theme="silo-heritage-forest"]) .nx-card button:focus-visible,:where(html[data-theme="silo-heritage-forest"]) .nx-toolbar button:focus-visible,:where(html[data-theme="silo-heritage-forest"]) .nx-node:focus-visible,:where(html[data-theme="silo-heritage-forest"]) .nx-identity-bar button:focus-visible{outline:2px solid var(--accent);outline-offset:3px;}
+:where(html[data-theme="silo-heritage-forest"]) .nx-identity-bar{border:1px solid var(--line);border-radius:14px;}
+:where(html[data-theme="silo-heritage-forest"]) .nx-graph-stage{border:1px solid var(--line);border-radius:20px;background:radial-gradient(ellipse at center,color-mix(in srgb,var(--accent) 10%,var(--surface)),var(--surface) 72%);}
+:where(html[data-theme="silo-heritage-forest"]) .nx-edge{stroke:var(--muted);}
+:where(html[data-theme="silo-heritage-forest"]) .nx-edge.manual{stroke:var(--accent);}
+:where(html[data-theme="silo-heritage-forest"]) .nx-node{outline:none;}
+:where(html[data-theme="silo-heritage-forest"]) .nx-node circle{fill:var(--text-soft);stroke:var(--surface);}
+:where(html[data-theme="silo-heritage-forest"]) .nx-node.hub circle{fill:var(--accent);stroke:var(--accent);}
+:where(html[data-theme="silo-heritage-forest"]) .nx-node.hub.manual circle{fill:#E5C894;stroke:#E5C894;}
+:where(html[data-theme="silo-heritage-forest"]) .nx-node text{fill:var(--muted);stroke:var(--surface);}
+:where(html[data-theme="silo-heritage-forest"]) .nx-node:hover text,:where(html[data-theme="silo-heritage-forest"]) .nx-node:focus text,:where(html[data-theme="silo-heritage-forest"]) .nx-selected text,:where(html[data-theme="silo-heritage-forest"]) .nx-node.hub text{fill:var(--text);}
+:where(html[data-theme="silo-heritage-forest"]) .nx-selected circle,:where(html[data-theme="silo-heritage-forest"]) .nx-node:focus circle{stroke:var(--accent);}
+:where(html[data-theme="silo-heritage-forest"]) .nx-clock-time{color:var(--accent);}
+:where(html[data-theme="silo-heritage-forest"]) .nx-date-row{border-bottom:1px solid var(--line);}
+:where(html[data-theme="silo-heritage-forest"]) .nx-date-row span{color:var(--muted);}
+:where(html[data-theme="silo-heritage-forest"]) .nx-week{color:var(--muted);}
+:where(html[data-theme="silo-heritage-forest"]) .nx-days button{border-radius:10px;}
+:where(html[data-theme="silo-heritage-forest"]) .nx-days .today{border-color:var(--accent);color:var(--accent);}
+:where(html[data-theme="silo-heritage-forest"]) .nx-days button[aria-pressed=true]{background:var(--accent);color:#081512;}
+:where(html[data-theme="silo-heritage-forest"]) .nx-days .friday:not([aria-pressed=true]){color:#d28788;}
+:where(html[data-theme="silo-heritage-forest"]) .nx-day-detail{border-top:1px solid var(--line);}
+:where(html[data-theme="silo-heritage-forest"]) .nx-game-board button{color:var(--accent);background:var(--surface2);}
+:where(html[data-theme="silo-heritage-forest"]) .nx-game-board button.lit{background:var(--accent);color:#081512;box-shadow:0 0 22px color-mix(in srgb,var(--accent) 40%,transparent);}
+@media (max-width:1180px),(max-height:760px){:where(html[data-theme="silo-heritage-forest"]) .mobile-current-section{color:var(--muted);}
+:where(html[data-theme="silo-heritage-forest"]) .mobile-menu-toggle{border:1px solid var(--line);border-radius:12px;color:var(--text);background:var(--surface2);}
+:where(html[data-theme="silo-heritage-forest"]) .menu-line{background:currentColor;border-radius:9px;}
+:where(html[data-theme="silo-heritage-forest"]) .mobile-menu-backdrop{background:#0008;border:0;}
+:where(html[data-theme="silo-heritage-forest"]) .mobile-menu-panel{background:var(--surface);border-inline-start:1px solid var(--line);box-shadow:0 20px 70px #0005;}
+:where(html[data-theme="silo-heritage-forest"]) .mobile-menu-close{border:1px solid var(--line);background:var(--surface2);color:var(--text);border-radius:12px;}
+:where(html[data-theme="silo-heritage-forest"]) .mobile-menu-link{border-radius:10px;color:var(--text);}
+:where(html[data-theme="silo-heritage-forest"]) .mobile-menu-link[aria-current=page]{background:var(--surface2);color:var(--accent);}}
+@media(max-width:760px){:where(html[data-theme="silo-heritage-forest"]) .panel-intro{border-radius:18px;}}
+:where(html[data-theme="silo-heritage-forest"]) .nx-graph-legend{color:var(--muted);}
+:where(html[data-theme="silo-heritage-forest"]) .nx-auto-label{color:var(--accent);}
+:where(html[data-theme="silo-heritage-forest"]) .nx-manual-label{color:#E5C894;}
+:where(html[data-theme="silo-heritage-forest"]) .nx-node circle.nx-hit{fill:transparent;stroke:none;}
+:where(html[data-theme="silo-heritage-forest"]) .nx-edge.manual{stroke:#E5C894;}
+:where(html[data-theme="silo-heritage-forest"]) .nx-node.hub.auto circle:not(.nx-hit){fill:var(--accent);}
+:where(html[data-theme="silo-heritage-forest"]) .nx-node.hub.manual circle:not(.nx-hit){fill:#E5C894;}
+:where(html[data-theme="silo-heritage-forest"]) .nx-node:focus circle.nx-hit,:where(html[data-theme="silo-heritage-forest"]) .nx-selected circle.nx-hit{fill:transparent;stroke:none;}
+:where(html[data-theme="silo-heritage-forest"]) .nx-cognition-tabs{border-bottom:1px solid var(--line);}
+:where(html[data-theme="silo-heritage-forest"]) .nx-cognition-tabs button[aria-pressed=true]{border-color:var(--accent);color:var(--accent);background:color-mix(in srgb,var(--accent) 12%,var(--surface2));}
+:where(html[data-theme="silo-heritage-forest"]) .nx-cog-options button.nx-cog-correct{border-color:var(--accent);}
+:where(html[data-theme="silo-heritage-forest"]) .nx-cog-options button.nx-cog-review{border-color:var(--muted);}
+:where(html[data-theme="silo-heritage-forest"]) .nx-cog-results{border-top:1px solid var(--line);}
+:where(html[data-theme="silo-heritage-forest"]) .nx-array-run progress{accent-color:var(--accent);}
+:where(html[data-theme="silo-heritage-forest"]) .nx-array-grid .nx-array-tile{color:var(--accent);border-radius:clamp(5px,1vw,12px);}
+:where(html[data-theme="silo-heritage-forest"]) .nx-array-grid .lit{background:var(--accent);color:#081512;box-shadow:0 0 16px color-mix(in srgb,var(--accent) 45%,transparent);}
+:where(html[data-theme="silo-heritage-forest"]) .nx-section-links a{border:1px solid var(--line);border-radius:12px;color:var(--text);text-decoration:none;}
+:where(html[data-theme="silo-heritage-forest"]) .nx-section-links a:hover,:where(html[data-theme="silo-heritage-forest"]) .nx-section-links a:focus-visible{border-color:var(--accent);color:var(--accent);}
+:where(html[data-theme="silo-heritage-forest"]) .nx-rail-tooltip{border:1px solid var(--line);border-radius:9px;background:var(--surface2);color:var(--text);box-shadow:var(--shadow);}
+:where(html[data-theme="silo-heritage-forest"]) .nx-workspace-switch a[aria-current=page]{border-color:var(--accent);color:var(--accent);background:color-mix(in srgb,var(--accent) 12%,var(--surface));}

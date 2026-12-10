@@ -1,0 +1,15 @@
+'use strict';
+const assert=require('node:assert/strict');
+const {matches,publicPostURL,commands}=require('../assets/js/terminal.js');
+const {pdfFromImages,wrap,markdown}=require('../assets/js/connect.js');
+const base='/SILO',origin='https://silo.example';
+assert.equal(publicPostURL('/SILO/2026/12/02/test/',base,origin),'/SILO/2026/12/02/test/');
+for(const p of ['https://evil.example/SILO/2026/12/02/test/','/SILO/.silo/secret','/SILO/_drafts/a','/SILO/2026/12/02/%2e%2e/','/SILO/2026/12/02/test/?secret=1','/SILO/2026/12/02/test/#x','/SILO/2026/12/02/%2Ftest/','/SILO/2026/12/02/\\test/'])assert.equal(publicPostURL(p,base,origin),null,p);
+assert.equal(publicPostURL('/SILO/research/architecture/',base,origin),'/SILO/research/architecture/');
+for(const p of ['/SILO/desk-preview/test/','/SILO/assets/media/private.pdf','/SILO/2026/12/02/.silo/','/SILO/private-vault/file/','/SILO/_data/profile.json','/SILO/%2e%2e/test/'])assert.equal(publicPostURL(p,base,origin),null,p);
+const docs=[{title:'Reliable network',tags:['systems'],domain:'software',content_id:'reliable'},{title:'شبکه و امنيت',summary:'معماری'}];
+assert.equal(matches(docs,'reliable systems').length,1);assert.equal(matches(docs,'امنیت شبکه').length,1);assert.equal(matches(docs,'').length,0);assert(!commands.includes('exec'));
+const doc={title:'پیشنهاد',date:'2026-12-02',fields:[{label:'موضوع',value:'سلام'}]};assert(markdown(doc).includes('سلام'));
+assert.deepEqual(wrap({measureText:s=>({width:s.length})},'aaaa bbb\nسلام',4),['aaaa','bbb','سلام']);
+const pdf=Buffer.from(pdfFromImages([{data:Uint8Array.from([255,216,255,217]),width:1,height:1},{data:Uint8Array.from([255,216,255,217]),width:1,height:1}]));const txt=pdf.toString('latin1');assert(txt.startsWith('%PDF-1.4'));assert(txt.includes('/Count 2'));let xref=Number(txt.match(/startxref\n(\d+)/)[1]);assert.equal(txt.slice(xref,xref+4),'xref');const offsets=txt.slice(xref).split('\n').slice(3,11);offsets.forEach((v,i)=>{const start=Number(v.slice(0,10));assert(txt.slice(start).startsWith(`${i+1} 0 obj`))});
+console.log('Connect PDF structure and Terminal search/security regression passed');

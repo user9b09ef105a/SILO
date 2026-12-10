@@ -1,0 +1,13 @@
+{% assign profile = site.data.profile %}
+{% unless profile.footer_mode == 'hide' %}<footer class="site-footer">
+  <div class="wide-shell footer-row">
+    <div>© {{ site.time | date: '%Y' }} {{ site.data.legal.copyright_holder | escape }} · <a href="{{ '/feed.xml' | relative_url }}">RSS</a></div>
+    <div class="footer-links">
+      {% unless profile.footer_links_mode == 'hide' %}{% assign profile_links = profile.links | default: site.links %}
+      {% if profile_links.github and profile_links.github != "" %}<a href="{{ profile_links.github }}" rel="me noopener">GitHub</a>{% endif %}
+      {% if profile_links.linkedin and profile_links.linkedin != "" %}<a href="{{ profile_links.linkedin }}" rel="me noopener">LinkedIn</a>{% endif %}
+      {% if profile_links.x and profile_links.x != "" %}<a href="{{ profile_links.x }}" rel="me noopener">X</a>{% endif %}
+      {% endunless %}{% unless page.url == "/" %}<span class="footer-mark" data-i18n="footer.mark"{% if profile.footer_mark_en != nil and profile.footer_mark_en != '__default__' %} data-silo-override-en="{{ profile.footer_mark_en | escape }}"{% endif %}{% if profile.footer_mark_fa != nil and profile.footer_mark_fa != '__default__' %} data-silo-override-fa="{{ profile.footer_mark_fa | escape }}"{% endif %}>public knowledge / static by design</span>{% endunless %}
+    </div>
+  </div>
+</footer>{% endunless %}

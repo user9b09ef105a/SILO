@@ -1,0 +1,93 @@
+name: SILO Quality Gate
+
+on:
+  pull_request:
+    branches: ["main"]
+  push:
+    branches: ["main"]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: silo-quality-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  windows-powershell:
+    name: Windows PowerShell 5.1
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v6
+      - name: Parse all host scripts
+        shell: powershell
+        run: ./scripts/test-powershell.ps1
+
+  quality:
+    name: Quality
+    needs: windows-powershell
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v6
+
+      - name: Run SILO source checks
+        shell: pwsh
+        run: |
+          ./scripts/check.ps1
+          ./scripts/test-publication-boundary.ps1
+
+      - name: Test profile data editor
+        run: cd desk && python3 -m unittest -v test_profile_editor test_public_studio test_soundtrack test_space_studio && python3 -c "from pathlib import Path; from public_studio import read; read(Path('..').resolve()); from space_studio import result; result(Path('..').resolve())"
+
+      - name: Test Execute review
+        run: cd desk && python3 -m unittest -v test_execute_review test_publication_history test_local_changes test_lifecycle
+        env:
+          SILO_REPO: ${{ runner.temp }}/silo-test-repo
+          SILO_DESK_DATA_ROOT: ${{ runner.temp }}/silo-test-runtime
+
+      - name: Test Git-backed public runtime
+        run: node scripts/test-theme-artwork.js && node scripts/test-prayer-times.js && node scripts/test-brand-preview.js && node scripts/test-klaus.js && node scripts/test-public-runtime.js && node scripts/test-toolkit-experiences.js && node scripts/test-connect-terminal.js && node scripts/test-space.js && node scripts/test-retro.js && node --check desk/static/space-studio.js && node --check assets/js/connect.js && node --check assets/js/terminal.js && node --check assets/js/audio.js && node --check assets/js/utilities.js && node --check desk/static/public-studio.js && node --check desk/static/publication-history.js && node --check desk/static/local-changes.js && node --check desk/static/desk.js && node --check desk/static/lifecycle-studio.js && node --check desk/static/theme-artwork-studio.js
+
+      - name: Setup Ruby
+        uses: ruby/setup-ruby@95ef2b042f9d7a56d8268cba8559e2842e2ad01b
+        with:
+          ruby-version: "3.3"
+          bundler-cache: true
+
+      - name: Verify Ruby runtime
+        run: bundle exec ruby scripts/test-ruby-runtime.rb
+
+      - name: Test GitHub-style profile rendering
+        run: bundle exec ruby scripts/test-profile-readme.rb
+
+      - name: Test SEO visibility rules
+        run: ruby scripts/test-seo-rules.rb
+
+      - name: Test full static site
+        run: ruby scripts/test-foundation.rb && bundle exec ruby scripts/test-site-build.rb
+
+      - name: Build Jekyll
+        run: bundle exec jekyll build --strict_front_matter
+        env:
+          JEKYLL_ENV: production
+
+      - name: Verify core output
+        shell: bash
+        run: |
+          set -euo pipefail
+          test -f _site/index.html
+          test -f _site/out-of-the-box/index.html
+          test -f _site/library/index.html
+          test -f _site/space/index.html
+          test -f _site/assets/js/space-defaults.json
+          test -f _site/about/index.html
+          test -f _site/search.json
+          test -f _site/klaus-index.json
+          python3 -m json.tool _site/klaus-index.json >/dev/null
+          test -f _site/release.json
+          test ! -e _site/legal/index.html
+          test -f _site/LICENSE
+          test -f _site/NOTICE
+          python3 -m json.tool _site/release.json >/dev/null

@@ -1,0 +1,76 @@
+/* Generated SILO Heritage Forest v1.0.0; original UI structure and other themes unchanged. */
+/* toolkit-experiences.css */
+:where(html[data-theme="silo-heritage-forest"]) .nx-day-marked:after{border-radius:50%;background:#c9a96b;}
+:where(html[data-theme="silo-heritage-forest"]) .nx-day-marked[data-kind=holiday]:after{background:#e58479;}
+:where(html[data-theme="silo-heritage-forest"]) .nx-day-marked[data-kind=estimate]:after{background:#E5C894;}
+:where(html[data-theme="silo-heritage-forest"]) .nx-month-events{border-top:1px solid var(--line);}
+:where(html[data-theme="silo-heritage-forest"]) .nx-event-row small{color:var(--muted);}
+:where(html[data-theme="silo-heritage-forest"]) .nx-event-dot{border-radius:50%;background:#c9a96b;}
+:where(html[data-theme="silo-heritage-forest"]) .nx-event-holiday,:where(html[data-theme="silo-heritage-forest"]) .nx-event-observed{background:#e58479;}
+:where(html[data-theme="silo-heritage-forest"]) .nx-event-estimate{background:#E5C894;}
+:where(html[data-theme="silo-heritage-forest"]) .nx-event-weekend{background:var(--muted);}
+:where(html[data-theme="silo-heritage-forest"]) .nx-month-events>p{color:var(--muted);}
+:where(html[data-theme="silo-heritage-forest"]) .nx-nexus-stage{border:1px solid #374C2A;border-radius:20px;background:radial-gradient(ellipse at 50% 70%,#102E2C,#081512 65%,#050E0B);}
+:where(html[data-theme="silo-heritage-forest"]) .nx-nexus-stage:before{background:linear-gradient(90deg,transparent 95%,rgba(141,155,105,0.062745) 96%),linear-gradient(transparent 95%,rgba(141,155,105,0.062745) 96%);background-size:35px 35px;}
+:where(html[data-theme="silo-heritage-forest"]) .nx-nexus-ring{border:1px solid rgba(141,155,105,0.36078);border-radius:50%;box-shadow:0 0 35px rgba(69,88,47,0.13333),inset 0 0 28px rgba(69,88,47,0.13333);}
+:where(html[data-theme="silo-heritage-forest"]) .nx-cube-matrix i{border:1px solid currentColor;border-radius:2px;}
+:where(html[data-theme="silo-heritage-forest"]) .nx-new-game .nx-rotate button{background:#11221E;color:#EDD3A3;}
+:where(html[data-theme="silo-heritage-forest"]) .nx-face-controls .is-lit{border-color:#8D9B69;}
+:where(html[data-theme="silo-heritage-forest"]) .nx-face-controls .is-match{box-shadow:inset 3px 0 #72c9a0;}
+:where(html[data-theme="silo-heritage-forest"]) .nx-new-game button[aria-pressed=true]{border-color:var(--accent);color:var(--accent);}
+:where(html[data-theme="silo-heritage-forest"]) .nx-idea-list p{border:1px solid var(--line);border-radius:8px;}
+:where(html[data-theme="silo-heritage-forest"]) .nx-farm-metrics>div{border:1px solid var(--line);border-radius:12px;}
+:where(html[data-theme="silo-heritage-forest"]) .nx-farm-metrics small{color:var(--muted);}
+:where(html[data-theme="silo-heritage-forest"]) .nx-code-readout{color:var(--accent);border:1px solid var(--line);border-radius:8px;}
+:where(html[data-theme="silo-heritage-forest"]) .nx-farm-milestone{border-block:1px solid var(--line);color:var(--accent);}
+:where(html[data-theme="silo-heritage-forest"]) .nx-event-reference{background:#e58479;}
+:where(html[data-theme="silo-heritage-forest"]) .nx-tool-shortcuts a{border:1px solid var(--line);border-radius:11px;background:var(--surface2);color:var(--text);text-decoration:none;}
+:where(html[data-theme="silo-heritage-forest"]) .nx-tool-shortcuts a:hover,:where(html[data-theme="silo-heritage-forest"]) .nx-tool-shortcuts a:focus-visible{border-color:var(--accent);color:var(--accent);}
+:where(html[data-theme="silo-heritage-forest"]) .nx-occasion-legend{color:var(--muted);}
+:where(html[data-theme="silo-heritage-forest"]) .nx-nexus-gridlight{border-radius:50%;background:radial-gradient(ellipse,rgba(141,155,105,0.1098),transparent 70%);}
+:where(html[data-theme="silo-heritage-forest"]) .nx-lattice-stage{background:radial-gradient(ellipse at 50% 45%,#11221E 0%,#081512 48%,#050E0B 82%);--nx-energy:#E5C894;}
+:where(html[data-theme="silo-heritage-forest"]) .nx-lattice-stage:focus-visible{outline:2px solid #E5C894;outline-offset:3px;}
+:where(html[data-theme="silo-heritage-forest"]) .nx-lattice-core{border:1px solid #45582F;border-radius:50%;background:radial-gradient(circle,#102E2C,#081512 65%);box-shadow:inset 0 0 12px #081512;}
+:where(html[data-theme="silo-heritage-forest"]) .is-lit .nx-lattice-core{background:radial-gradient(circle,#EDD3A3,#E5C894 13%,#102E2C 54%,#081512 76%);box-shadow:0 0 26px rgba(229,200,148,0.36078),inset 0 0 12px #b8ffdc55;}
+:where(html[data-theme="silo-heritage-forest"]) .nx-lattice-trace{border:1px solid rgba(141,155,105,0.25098);border-radius:22%;}
+:where(html[data-theme="silo-heritage-forest"]) .nx-lattice-trace.trace-1{border-radius:16%;}
+:where(html[data-theme="silo-heritage-forest"]) .nx-lattice-trace.trace-2{border-radius:28%;}
+:where(html[data-theme="silo-heritage-forest"]) .nx-lattice-trace.is-lit{border-color:#E5C894;box-shadow:inset 0 0 10px rgba(229,200,148,0.2),0 0 12px rgba(229,200,148,0.43922);}
+:where(html[data-theme="silo-heritage-forest"]) .nx-lattice-trace.is-selected{border-width:2px;}
+:where(html[data-theme="silo-heritage-forest"]) .nx-lattice-mark{border-radius:50%;background:#11221E;}
+:where(html[data-theme="silo-heritage-forest"]) .is-focused .nx-lattice-mark{background:#E5C894;box-shadow:0 0 16px #E5C894;}
+:where(html[data-theme="silo-heritage-forest"]) .nx-lattice-stage.is-aligned .nx-nexus-ring{border-color:#b9ffcd;box-shadow:0 0 38px #99ffcc70;}
+:where(html[data-theme="silo-heritage-forest"]) .nx-card .nx-lattice-button{color:#A5AE77;border:1px solid #374C2A;background:rgba(8,21,18,0.87451);border-radius:10px;}
+:where(html[data-theme="silo-heritage-forest"]) .nx-card .nx-lattice-button[aria-pressed=true]{border-color:#E5C894;box-shadow:inset 0 0 10px rgba(229,200,148,0.15686);color:#FEF6D5;}
+:where(html[data-theme="silo-heritage-forest"]) .nx-lattice-controls i,:where(html[data-theme="silo-heritage-forest"]) .nx-lattice-goal-face i{border:1px solid #45582F;border-radius:4px;background:#11221E;}
+:where(html[data-theme="silo-heritage-forest"]) .nx-lattice-controls i.is-lit,:where(html[data-theme="silo-heritage-forest"]) .nx-lattice-goal-face i.is-lit{background:#E5C894;box-shadow:0 0 8px rgba(229,200,148,0.62745);}
+:where(html[data-theme="silo-heritage-forest"]) .nx-lattice-goal{border:1px solid rgba(69,88,47,0.33333);border-radius:12px;}
+:where(html[data-theme="silo-heritage-forest"]) .nx-lattice-goal-face{border:1px dashed rgba(69,88,47,0.50196);border-radius:7px;}
+:where(html[data-theme="silo-heritage-forest"]) .nx-universe{background:radial-gradient(ellipse at 68% 32%,rgba(16,46,44,0.4),transparent 55%),radial-gradient(ellipse at 24% 72%,rgba(16,46,44,0.4),transparent 52%),#050E0B;}
+:where(html[data-theme="silo-heritage-forest"]) .nx-universe .nx-lattice-trace.is-lit{border-color:var(--nx-energy);}
+:where(html[data-theme="silo-heritage-forest"]) .nx-cosmic-symbol{color:#A5AE77;text-shadow:0 0 12px rgba(229,200,148,0.50196);}
+:where(html[data-theme="silo-heritage-forest"]) .nx-universe .is-lit .nx-cosmic-symbol{color:#FEF6D5;text-shadow:0 0 18px var(--nx-energy);}
+:where(html[data-theme="silo-heritage-forest"]) .nx-universe .nx-lattice-button{background:rgba(8,21,18,0.86275);}
+:where(html[data-theme="silo-heritage-forest"]) .nx-universe .nx-lattice-button:focus-visible{outline:2px solid #E5C894;}
+/* retro.css */
+:where(html[data-theme="silo-heritage-forest"]) .retro-stage{border-radius:16px;background:radial-gradient(ellipse at 50% 70%,#3b463d,#081512 55%,#050E0B);}
+:where(html[data-theme="silo-heritage-forest"]) .retro-face{border:1px solid #827d68;background:linear-gradient(135deg,#d9d3ba,#a9a28d);box-shadow:inset 0 0 12px #746f5866;}
+:where(html[data-theme="silo-heritage-forest"]) .retro-back{background:#898675;}
+:where(html[data-theme="silo-heritage-forest"]) .retro-left,:where(html[data-theme="silo-heritage-forest"]) .retro-right{background:#a5a08a;}
+:where(html[data-theme="silo-heritage-forest"]) .retro-glass{border:8px ridge #8b8873;border-radius:22px;background:radial-gradient(ellipse,#163b29,#050E0B 80%);box-shadow:inset 0 0 15px #000;}
+:where(html[data-theme="silo-heritage-forest"]) .retro-display{color:#a6ff9a;text-shadow:0 0 8px #6cfa70;}
+:where(html[data-theme="silo-heritage-forest"]) .retro-brand{color:#44483b;}
+:where(html[data-theme="silo-heritage-forest"]) .retro-lamp{border-radius:50%;background:#565549;}
+:where(html[data-theme="silo-heritage-forest"]) .retro-lamp.on{background:#9dfc72;box-shadow:0 0 8px #9dfc72;}
+:where(html[data-theme="silo-heritage-forest"]) .retro-slot{background:#302f2b;border:3px ridge #b6ae94;}
+:where(html[data-theme="silo-heritage-forest"]) .retro-vents{background:repeating-linear-gradient(90deg,#777563 0 2px,transparent 2px 6px);}
+:where(html[data-theme="silo-heritage-forest"]) .retro-hatch{background:#b9b29a;border:1px solid #8a8269;}
+:where(html[data-theme="silo-heritage-forest"]) .retro-board{background:repeating-linear-gradient(90deg,#485a40 0 10px,#839376 10px 12px);border:3px solid #8c997c;}
+:where(html[data-theme="silo-heritage-forest"]) .retro-keys i{background:linear-gradient(#e9e3ce,#b8b09a);border:1px solid #8f8875;border-radius:2px;}
+:where(html[data-theme="silo-heritage-forest"]) .retro-log{background:#081512;color:#a7e4b2;border-radius:10px;}
+:where(html[data-theme="silo-heritage-forest"]) .retro-hatch{background:linear-gradient(135deg,#d9d3ba,#a9a28d);}
+:where(html[data-theme="silo-heritage-forest"]) .retro-controls button,:where(html[data-theme="silo-heritage-forest"]) .retro-code button{border:1px solid var(--line,#365044);background:var(--surface2,#14251d);color:var(--text,#d9e7dc);border-radius:8px;}
+:where(html[data-theme="silo-heritage-forest"]) .retro-controls button:hover,:where(html[data-theme="silo-heritage-forest"]) .retro-code button:hover{border-color:var(--accent,#83cba0);}
+:where(html[data-theme="silo-heritage-forest"]) .retro-code input{border:1px solid var(--line,#365044);background:var(--surface,#0b1711);color:var(--text,#d9e7dc);border-radius:8px;}
+:where(html[data-theme="silo-heritage-forest"]) .retro-stage:after{color:#a6b9ab;}
+:where(html[data-theme="silo-heritage-forest"]) .retro-glass:after{background:repeating-linear-gradient(0deg,#0003 0 1px,transparent 1px 3px);}

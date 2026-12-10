@@ -1,0 +1,160 @@
+{% comment %}Canonical primary destinations; legacy header_pages is used only for current-page metadata.{% endcomment %}
+{% assign primary_pages = "library.md,space.md,about.md,cooperate.md,requests.md,utilities.md,terminal.md" | split: "," %}
+{% assign brand_logo = site.data.profile.site_logo %}{% if brand_logo == nil or brand_logo == '__default__' %}{% assign brand_logo = '/assets/brand/silo-profile.webp' %}{% endif %}
+{% assign en_translation = nil %}
+{% assign fa_translation = nil %}
+{% if page.translation_key %}
+  {% assign translation_group = site.posts | where: 'translation_key', page.translation_key %}
+  {% assign en_translation = translation_group | where: 'lang', 'en' | first %}
+  {% assign fa_translation = translation_group | where: 'lang', 'fa' | first %}
+{% endif %}
+{% assign current_nav_key = 'home' %}
+{% assign current_nav_title = 'SILO' %}
+{% for path in site.header_pages %}
+  {% assign current_item = site.pages | where: 'path', path | first %}
+  {% if current_item and page.url == current_item.url %}
+    {% assign current_nav_key = current_item.nav_key | default: current_item.title | downcase %}
+    {% assign current_nav_title = current_item.nav_title | default: current_item.title %}
+  {% endif %}
+{% endfor %}
+{% if page.url == "/out-of-the-box/" %}{% assign current_nav_key = "out-of-the-box" %}{% assign current_nav_title = "Out of the Box" %}{% endif %}
+
+<header class="site-dock-shell adaptive-navigation" data-adaptive-navigation>
+  <!-- Signature SILO rail: used only when the viewport has enough width AND height. -->
+  <aside class="site-dock nav-rail" aria-label="SILO command rail">
+    <a class="dock-brand" data-brand-home aria-describedby="silo-brand-help" href="{{ '/' | relative_url }}" aria-label="SILO home" title="Home" data-i18n-title="nav.home" data-dock-label="SILO">
+      <img data-theme-artwork="logo"{% if brand_logo != '' %} src="{% include profile-asset-url.html path=brand_logo %}"{% else %} hidden{% endif %} alt="" width="38" height="38">
+      <span class="dock-wordmark">{% if site.data.profile.site_brand == nil or site.data.profile.site_brand == "__default__" %}SILO{% else %}{{ site.data.profile.site_brand | escape }}{% endif %}</span>
+      <span class="dock-pulse" aria-hidden="true"></span>
+    </a>
+
+    {% include signature-link.html variant="signature-rail" %}
+    <nav class="dock-nav" aria-label="Primary navigation" data-i18n-aria="nav.primary">
+      {% for path in primary_pages %}
+        {% assign item = site.pages | where: 'path', path | first %}
+        {% if item %}
+          {% assign key = item.nav_key | default: item.title | downcase %}
+          <a class="dock-action" href="{{ item.url | relative_url }}"{% if key == 'utilities' or key == 'cooperate' or key == 'solutions' or key == 'terminal' or key == 'space' %} hidden data-silo-feature="{{ key }}"{% endif %}{% if page.url == item.url or page.nav_parent == key %} aria-current="page"{% endif %} title="{{ item.nav_title | default: item.title | escape }}" data-i18n-title="nav.{{ key }}" data-i18n-aria="nav.{{ key }}" data-dock-label="{{ item.nav_title | default: item.title | escape }}">
+            <span class="dock-icon" aria-hidden="true">{% include nav-icon.html key=key %}</span>
+            <span class="dock-label" data-i18n="nav.{{ key }}">{{ item.nav_title | default: item.title | downcase }}</span>
+          </a>
+        {% endif %}
+      {% endfor %}
+    </nav>
+
+    <div class="dock-controls">
+      <div class="theme-switch dock-switch" role="group" aria-label="Theme" data-i18n-aria="theme.label">
+        <button type="button" data-theme-switch="ocean" title='{{ site.data.profile.theme_ocean_name | default: "Ocean" | escape }}' aria-label='{{ site.data.profile.theme_ocean_name | default: "Ocean" | escape }}' data-dock-label='{{ site.data.profile.theme_ocean_name | default: "Ocean" | escape }}'><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 10c2.5 0 2.5-2 5-2s2.5 2 5 2 2.5-2 5-2 2.5 2 3 2"/><path d="M3 15c2.5 0 2.5-2 5-2s2.5 2 5 2 2.5-2 5-2 2.5 2 3 2"/></svg></button>
+        <button type="button" data-theme-switch="light" title='{{ site.data.profile.theme_light_name | default: "Mist" | escape }}' aria-label='{{ site.data.profile.theme_light_name | default: "Mist" | escape }}' data-dock-label='{{ site.data.profile.theme_light_name | default: "Mist" | escape }}'><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="10" r="3.5"/><path d="M12 2.5V4M4.5 10H3M21 10h-1.5M6.7 4.7 5.6 3.6M17.3 4.7l1.1-1.1M5 17h14M7 20h10"/></svg></button>
+        <button type="button" data-theme-switch="silo-heritage-forest" title='{{ site.data.profile.theme_forest_name | default: "Heritage Forest" | escape }}' aria-label='{{ site.data.profile.theme_forest_name | default: "Heritage Forest" | escape }}' data-dock-label='{{ site.data.profile.theme_forest_name | default: "Heritage Forest" | escape }}'><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M12 2 5 12h4l-6 7h8v3h2v-3h8l-6-7h4z"/></svg></button>
+      </div>
+      <div class="language-switch dock-language smart-language-switch" role="group" aria-label="Language" data-i18n-aria="lang.label">
+        <button type="button" data-language-switch="en" aria-label="English" title="English"{% if en_translation %} data-translation-url="{{ en_translation.url | relative_url }}"{% endif %}>EN</button>
+        <button type="button" data-language-switch="fa" aria-label="فارسی" title="فارسی"{% if fa_translation %} data-translation-url="{{ fa_translation.url | relative_url }}"{% endif %}>فا</button>
+      </div>
+    </div>
+  </aside>
+
+  <!-- Standard adaptive top navigation for laptops, tablets and short-height desktops. -->
+  <div class="adaptive-topbar" data-top-navigation>
+    <div class="adaptive-topbar-inner">
+      <a class="adaptive-brand" data-brand-home aria-describedby="silo-brand-help" href="{{ '/' | relative_url }}" aria-label="SILO home" title="Home" data-i18n-title="nav.home">
+        <img data-theme-artwork="logo"{% if brand_logo != '' %} src="{% include profile-asset-url.html path=brand_logo %}"{% else %} hidden{% endif %} alt="" width="34" height="34">
+        {% if site.data.profile.site_brand == nil or site.data.profile.site_brand == '__default__' %}<span class="brand-wordmark">SILO</span>{% elsif site.data.profile.site_brand != '' %}<span>{{ site.data.profile.site_brand | escape }}</span>{% endif %}
+      </a>
+
+      <nav class="adaptive-nav-links" aria-label="Primary navigation" data-i18n-aria="nav.primary">
+        {% for path in primary_pages %}
+          {% assign item = site.pages | where: 'path', path | first %}
+          {% if item %}
+            {% assign key = item.nav_key | default: item.title | downcase %}
+            <a class="adaptive-nav-link" href="{{ item.url | relative_url }}"{% if key == 'utilities' or key == 'cooperate' or key == 'solutions' or key == 'terminal' or key == 'space' %} hidden data-silo-feature="{{ key }}"{% endif %}{% if page.url == item.url or page.nav_parent == key %} aria-current="page"{% endif %} title="{{ item.nav_title | default: item.title | escape }}" data-i18n-title="nav.{{ key }}">
+              <span class="adaptive-nav-icon" aria-hidden="true">{% include nav-icon.html key=key %}</span>
+              <span class="adaptive-nav-text" data-i18n="nav.{{ key }}">{{ item.nav_title | default: item.title | downcase }}</span>
+            </a>
+          {% endif %}
+        {% endfor %}
+      </nav>
+
+      <div class="adaptive-topbar-controls">
+        {% include signature-link.html variant="signature-desktop" %}
+        <div class="theme-switch topbar-theme-switch" role="group" aria-label="Theme" data-i18n-aria="theme.label">
+          <button type="button" data-theme-switch="ocean" title='{{ site.data.profile.theme_ocean_name | default: "Ocean" | escape }}' aria-label='{{ site.data.profile.theme_ocean_name | default: "Ocean" | escape }}' data-dock-label='{{ site.data.profile.theme_ocean_name | default: "Ocean" | escape }}'><span aria-hidden="true">◈</span></button>
+          <button type="button" data-theme-switch="light" title='{{ site.data.profile.theme_light_name | default: "Mist" | escape }}' aria-label='{{ site.data.profile.theme_light_name | default: "Mist" | escape }}' data-dock-label='{{ site.data.profile.theme_light_name | default: "Mist" | escape }}'><span aria-hidden="true">○</span></button>
+        <button type="button" data-theme-switch="silo-heritage-forest" title='{{ site.data.profile.theme_forest_name | default: "Heritage Forest" | escape }}' aria-label='{{ site.data.profile.theme_forest_name | default: "Heritage Forest" | escape }}' data-dock-label='{{ site.data.profile.theme_forest_name | default: "Heritage Forest" | escape }}'><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M12 2 5 12h4l-6 7h8v3h2v-3h8l-6-7h4z"/></svg></button>
+        </div>
+        <div class="language-switch topbar-language-switch smart-language-switch" role="group" aria-label="Language" data-i18n-aria="lang.label">
+          <button type="button" data-language-switch="en" aria-label="English" title="English"{% if en_translation %} data-translation-url="{{ en_translation.url | relative_url }}"{% endif %}>EN</button>
+          <button type="button" data-language-switch="fa" aria-label="فارسی" title="فارسی"{% if fa_translation %} data-translation-url="{{ fa_translation.url | relative_url }}"{% endif %}>فا</button>
+        </div>
+      </div>
+
+      <div class="mobile-current-section" aria-hidden="true">
+        <span class="mobile-current-icon">{% include nav-icon.html key=current_nav_key %}</span>
+        <span data-i18n="nav.{{ current_nav_key }}">{{ current_nav_title }}</span>
+      </div>
+
+      <button class="mobile-menu-toggle" type="button" aria-expanded="false" aria-controls="silo-mobile-menu" data-mobile-menu-toggle data-i18n-aria="nav.menu">
+        <span class="menu-line"></span><span class="menu-line"></span><span class="menu-line"></span>
+        <span class="sr-only" data-i18n="nav.menu">Menu</span>
+      </button>
+    </div>
+  </div>
+
+  <!-- Mobile navigation becomes a familiar app/menu sheet instead of forcing the rail/dock pattern. -->
+  <div class="mobile-menu-layer" data-mobile-menu-layer aria-hidden="true">
+    <button class="mobile-menu-backdrop" type="button" tabindex="-1" aria-label="Close menu" data-mobile-menu-close data-i18n-aria="nav.close"></button>
+    <aside class="mobile-menu-panel" id="silo-mobile-menu" role="dialog" aria-modal="true" aria-label="Primary navigation" data-i18n-aria="nav.primary">
+      <div class="mobile-menu-head">
+        <a class="adaptive-brand" data-brand-home aria-describedby="silo-brand-help" href="{{ '/' | relative_url }}">
+          <img data-theme-artwork="logo"{% if brand_logo != '' %} src="{% include profile-asset-url.html path=brand_logo %}"{% else %} hidden{% endif %} alt="" width="34" height="34">
+          {% if site.data.profile.site_brand == nil or site.data.profile.site_brand == '__default__' %}<span class="brand-wordmark">SILO</span>{% elsif site.data.profile.site_brand != '' %}<span>{{ site.data.profile.site_brand | escape }}</span>{% endif %}
+        </a>
+        <button class="mobile-menu-close" type="button" data-mobile-menu-close aria-label="Close menu" data-i18n-aria="nav.close"><span aria-hidden="true">×</span></button>
+      </div>
+
+      <nav class="mobile-menu-nav" aria-label="Primary navigation" data-i18n-aria="nav.primary">
+        {% include signature-link.html variant="signature-menu" %}
+        <a class="mobile-menu-link" href="{{ '/' | relative_url }}"{% if page.url == '/' %} aria-current="page"{% endif %}>
+          <span class="mobile-menu-icon" aria-hidden="true">{% include nav-icon.html key='home' %}</span>
+          <span data-i18n="nav.home">home</span><span class="mobile-menu-arrow" aria-hidden="true">→</span>
+        </a>
+        {% for path in primary_pages %}
+          {% assign item = site.pages | where: 'path', path | first %}
+          {% if item %}
+            {% assign key = item.nav_key | default: item.title | downcase %}
+            <a class="mobile-menu-link" href="{{ item.url | relative_url }}"{% if key == 'utilities' or key == 'cooperate' or key == 'solutions' or key == 'terminal' or key == 'space' %} hidden data-silo-feature="{{ key }}"{% endif %}{% if page.url == item.url or page.nav_parent == key %} aria-current="page"{% endif %}>
+              <span class="mobile-menu-icon" aria-hidden="true">{% include nav-icon.html key=key %}</span>
+              <span data-i18n="nav.{{ key }}">{{ item.nav_title | default: item.title | downcase }}</span><span class="mobile-menu-arrow" aria-hidden="true">→</span>
+            </a>
+          {% endif %}
+        {% endfor %}
+      </nav>
+
+      <div class="mobile-menu-settings">
+        <a class="mobile-menu-link silo-brand-menu-preview" data-brand-preview href="{{ '/assets/brand/silo-brand-master.png' | relative_url }}" target="_blank" rel="noopener"><span data-i18n="brand.preview">View SILO brand artwork</span></a>
+        <div class="mobile-menu-setting">
+          <span data-i18n="theme.label">Theme</span>
+          <div class="theme-switch mobile-theme-switch" role="group" aria-label="Theme" data-i18n-aria="theme.label">
+            <button type="button" data-theme-switch="ocean" title='{{ site.data.profile.theme_ocean_name | default: "Ocean" | escape }}' aria-label='{{ site.data.profile.theme_ocean_name | default: "Ocean" | escape }}' data-dock-label='{{ site.data.profile.theme_ocean_name | default: "Ocean" | escape }}'>{{ site.data.profile.theme_ocean_name | default: "Ocean" | escape }}</button>
+            <button type="button" data-theme-switch="light" title='{{ site.data.profile.theme_light_name | default: "Mist" | escape }}' aria-label='{{ site.data.profile.theme_light_name | default: "Mist" | escape }}' data-dock-label='{{ site.data.profile.theme_light_name | default: "Mist" | escape }}'>{{ site.data.profile.theme_light_name | default: "Mist" | escape }}</button>
+        <button type="button" data-theme-switch="silo-heritage-forest" title='{{ site.data.profile.theme_forest_name | default: "Heritage Forest" | escape }}' aria-label='{{ site.data.profile.theme_forest_name | default: "Heritage Forest" | escape }}' data-dock-label='{{ site.data.profile.theme_forest_name | default: "Heritage Forest" | escape }}'>{{ site.data.profile.theme_forest_name | default: "Heritage Forest" | escape }}</button>
+          </div>
+        </div>
+        <div class="mobile-menu-setting">
+          <span data-i18n="lang.label">Language</span>
+          <div class="language-switch mobile-language-switch smart-language-switch" role="group" aria-label="Language" data-i18n-aria="lang.label">
+            <button type="button" data-language-switch="en" aria-label="English" title="English"{% if en_translation %} data-translation-url="{{ en_translation.url | relative_url }}"{% endif %}>EN</button>
+            <button type="button" data-language-switch="fa" aria-label="فارسی" title="فارسی"{% if fa_translation %} data-translation-url="{{ fa_translation.url | relative_url }}"{% endif %}>فا</button>
+          </div>
+        </div>
+      </div>
+    </aside>
+  </div>
+</header>
+<span class="sr-only" id="silo-brand-help" data-i18n="brand.help">Double-click or press Shift+Enter to preview the SILO brand artwork.</span>
+<dialog id="silo-brand-dialog" class="silo-brand-dialog" aria-labelledby="silo-brand-dialog-title">
+  <div class="silo-brand-dialog-bar"><h2 id="silo-brand-dialog-title">SILO</h2><button type="button" data-brand-close autofocus aria-label="Close preview" data-i18n-aria="brand.close">×</button></div>
+  <img src="{{ '/assets/brand/silo-brand-master.webp' | relative_url }}" alt="SILO" width="1254" height="1254" loading="lazy" decoding="async">
+  <a class="silo-brand-original" href="{{ '/assets/brand/silo-brand-master.png' | relative_url }}" target="_blank" rel="noopener" data-i18n="brand.original">Open original image</a>
+</dialog>

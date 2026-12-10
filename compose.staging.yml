@@ -1,0 +1,21 @@
+# Independent test preview: no Desk, Redis, agent, or production volume.
+services:
+  preview:
+    build:
+      context: .
+      dockerfile: Dockerfile.preview
+    image: silo-publishing-stage-preview:1.54.0
+    working_dir: /workspace
+    init: true
+    environment:
+      JEKYLL_ENV: production
+      BUNDLE_GEMFILE: /opt/silo/Gemfile
+      BUNDLE_FROZEN: "true"
+    volumes:
+      - .:/workspace:ro
+    tmpfs:
+      - /tmp
+      - /workspace/.silo
+    ports:
+      - "127.0.0.1:4100:4000"
+    command: ["bundle", "exec", "jekyll", "serve", "--source", "/workspace", "--config", "/workspace/_config.yml,/workspace/_config.staging.yml", "--host", "0.0.0.0", "--port", "4000", "--force_polling", "--strict_front_matter", "--disable-disk-cache", "--destination", "/tmp/silo-site"]

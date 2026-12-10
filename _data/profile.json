@@ -1,0 +1,172 @@
+{
+  "name": "silo",
+  "description_en": "A bilingual English and Persian knowledge and work journal for projects, articles, research, notes, media, and documentation.",
+  "description_fa": "یک ژورنال دو‌زبانه فارسی و انگلیسی برای پروژه‌ها، مقاله‌ها، پژوهش، یادداشت‌ها، رسانه و مستندات.",
+  "links": {
+    "github": "https://github.com/user9b09ef105a/SILO",
+    "linkedin": "",
+    "x": ""
+  },
+  "about_en": "SILO is my public knowledge and work journal. I use it for projects, articles, research, notes, media, references, and documentation.\n\nThe Library keeps published material searchable by domain, nature, content type, media type, tags, and time.",
+  "about_fa": "SILO ژورنال عمومی دانش و کار من است؛ برای پروژه‌ها، مقاله‌ها، پژوهش، یادداشت‌ها، رسانه، منابع و مستندات.\n\nکتابخانه محتوای منتشرشده را بر اساس حوزه، ماهیت، نوع محتوا، نوع رسانه، برچسب و زمان قابل جستجو نگه می‌دارد.",
+  "headline_en": "",
+  "headline_fa": "",
+  "portfolio_en": "",
+  "portfolio_fa": "",
+  "avatar": "",
+  "banner": "",
+  "resume_en": "",
+  "resume_fa": "",
+  "handle": "",
+  "bio_en": "",
+  "bio_fa": "",
+  "organization": "",
+  "location": "",
+  "contact": "",
+  "telegram_handle": "",
+  "discord_handle": "",
+  "discord_url": "",
+  "about_header": "",
+  "about_header_mode": "show",
+  "contact_email_mode": "show",
+  "contact_telegram_mode": "show",
+  "contact_discord_mode": "show",
+  "seo_title_en": "",
+  "google_verification": "",
+  "bing_verification": "",
+  "professional": {
+    "enabled": true,
+    "name": {
+      "en": "Professional Profile",
+      "fa": "نمایه حرفه‌ای"
+    },
+    "sections": [
+      {
+        "title": {
+          "en": "Experience",
+          "fa": "سوابق حرفه‌ای"
+        },
+        "visible": true,
+        "layout": "cards",
+        "columns": [
+          {
+            "en": "Role / title",
+            "fa": "سمت"
+          },
+          {
+            "en": "Organization",
+            "fa": "سازمان"
+          },
+          {
+            "en": "Period",
+            "fa": "بازه زمانی"
+          },
+          {
+            "en": "Location / engagement",
+            "fa": "مکان / نوع همکاری"
+          },
+          {
+            "en": "Responsibilities & impact",
+            "fa": "مسئولیت‌ها و دستاوردها"
+          }
+        ],
+        "rows": []
+      },
+      {
+        "title": {
+          "en": "Roles & opportunities",
+          "fa": "نقش‌ها و فرصت‌ها"
+        },
+        "visible": true,
+        "layout": "cards",
+        "columns": [
+          {
+            "en": "Role",
+            "fa": "نقش"
+          },
+          {
+            "en": "Scope / availability",
+            "fa": "دامنه / آمادگی همکاری"
+          },
+          {
+            "en": "Details",
+            "fa": "جزئیات"
+          }
+        ],
+        "rows": []
+      },
+      {
+        "title": {
+          "en": "Focus & core strengths",
+          "fa": "تمرکز و توانمندی‌های اصلی"
+        },
+        "visible": true,
+        "layout": "cards",
+        "columns": [
+          {
+            "en": "Focus / strength",
+            "fa": "تمرکز / توانمندی"
+          },
+          {
+            "en": "Capabilities",
+            "fa": "قابلیت‌ها"
+          },
+          {
+            "en": "Evidence / outcomes",
+            "fa": "شواهد / نتایج"
+          }
+        ],
+        "rows": []
+      },
+      {
+        "title": {
+          "en": "Technology stack",
+          "fa": "پشته فناوری"
+        },
+        "visible": true,
+        "layout": "table",
+        "columns": [
+          {
+            "en": "Domain",
+            "fa": "حوزه"
+          },
+          {
+            "en": "Technologies & tools",
+            "fa": "فناوری‌ها و ابزارها"
+          },
+          {
+            "en": "Application / proficiency",
+            "fa": "کاربرد / تسلط"
+          }
+        ],
+        "rows": []
+      }
+    ]
+  },
+  "signature_name": "",
+  "signature_name_mode": "hide",
+  "signature_handle": "user9",
+  "signature_badge_mode": "show",
+  "signature_nav_mode": "show",
+  "signature_avatar": "",
+  "signature_role_en": "Multidisciplinary",
+  "signature_role_fa": "چندرشته‌ای",
+  "signature_contact_en": "Straight to the point",
+  "signature_contact_fa": "مستقیم سر اصل مطلب",
+  "signature_avatar_mode": "show",
+  "signature_role_mode": "show",
+  "signature_contact_mode": "show",
+  "signature_discord_mode": "show",
+  "signature_telegram_mode": "show",
+  "signature_email_mode": "show",
+  "signature_content_mode": "show",
+  "signature_brand_mode": "hide",
+  "home_statement_code": "FDEI",
+  "home_statement_en": "Fetch · Decode · Execute · Impact",
+  "home_statement_fa": "دریافت · رمزگشایی · اجرا · اثرگذاری",
+  "home_statement_closing_en": "All in one — GYHN.",
+  "home_statement_closing_fa": "همه در یک — GYHN.",
+  "home_statement_note_en": "",
+  "home_statement_note_fa": "",
+  "home_statement_mode": "show"
+}

@@ -1,0 +1,102 @@
+{
+  "id": "silo-heritage-forest",
+  "version": "1.0.0",
+  "palette": {
+    "abyss": "#050E0B",
+    "forest-black": "#081512",
+    "dark-forest": "#11221E",
+    "petrol-teal": "#102E2C",
+    "deep-olive": "#2D3920",
+    "forest-green": "#374C2A",
+    "heritage-olive": "#45582F",
+    "muted-sage": "#8D9B69",
+    "light-sage": "#A5AE77",
+    "bronze-shadow": "#5F4C30",
+    "aged-brass": "#A69C6B",
+    "antique-gold": "#E5C894",
+    "heritage-cream": "#EDD3A3",
+    "ivory-light": "#FEF6D5",
+    "amber-light": "#D88A35",
+    "burnt-rust": "#793B25"
+  },
+  "roles": {
+    "bg": "abyss",
+    "bg2": "forest-black",
+    "surface": "dark-forest",
+    "surface2": "petrol-teal",
+    "surface3": "deep-olive",
+    "text": "heritage-cream",
+    "text-soft": "ivory-light",
+    "muted": "light-sage",
+    "faint": "muted-sage",
+    "accent": "antique-gold",
+    "accent2": "aged-brass",
+    "accent3": "muted-sage",
+    "accent-ink": "abyss",
+    "code": "forest-black"
+  },
+  "distribution": {
+    "dark_forest_black_petrol": 60,
+    "forest_olive_sage": 25,
+    "brass_gold_cream": 10,
+    "amber": 4,
+    "burnt_rust_maximum": 1
+  },
+  "color_space": "sRGB IEC 61966-2-1",
+  "white_point": "D65",
+  "lighting_kelvin": 3200,
+  "gradients": {
+    "atmosphere": [
+      "dark-forest",
+      "forest-black",
+      "abyss"
+    ],
+    "green": [
+      "light-sage",
+      "muted-sage",
+      "heritage-olive",
+      "forest-green",
+      "deep-olive"
+    ],
+    "metal": [
+      "ivory-light",
+      "antique-gold",
+      "aged-brass",
+      "bronze-shadow"
+    ],
+    "petrol": [
+      "petrol-teal",
+      "forest-black"
+    ]
+  },
+  "design_language": [
+    "Heritage Industrial",
+    "Forest Green",
+    "Antique Metallic",
+    "Cinematic"
+  ],
+  "rendering": {
+    "contrast": "high, preserved shadow detail",
+    "saturation": "restrained, organic, muted",
+    "shadows": "cool forest green / petrol teal",
+    "midtones": "natural olive",
+    "highlights": "warm antique cream",
+    "metal": "satin brushed aged brass",
+    "surface": "subtle patina",
+    "bloom": "restrained warm amber",
+    "grain": "fine optional",
+    "exposure": "dark cinematic",
+    "era": "timeless industrial heritage"
+  },
+  "avoid": [
+    "electric cyan",
+    "neon lime",
+    "oversaturated green",
+    "dominant orange casts",
+    "excess gold",
+    "purple shadows",
+    "dominant pure white",
+    "plastic-like finish"
+  ],
+  "reproduction_prompt": "Apply SILO Heritage Forest v1.0.0 only to color identity. Preserve subject, geometry, composition and typography. Approximately 60% dark forest/petrol, 25% olive/sage, 10% brass/cream, 4% amber and at most 1% burnt rust. Organic muted saturation, deep cinematic contrast, cool forest shadows, warm metallic highlights, satin brushed metal, subtle aged patina, restrained bloom and timeless premium atmosphere."
+}

@@ -1,0 +1,156 @@
+{
+  "version": 1,
+  "categories": [
+    {
+      "id": "thoughts",
+      "en": "Perspectives",
+      "fa": "دیدگاه‌ها",
+      "visible": true
+    },
+    {
+      "id": "engineering",
+      "en": "Engineering",
+      "fa": "مهندسی",
+      "visible": true
+    },
+    {
+      "id": "security",
+      "en": "Security",
+      "fa": "امنیت",
+      "visible": true
+    },
+    {
+      "id": "research",
+      "en": "Research & Intelligence",
+      "fa": "پژوهش و تحلیل",
+      "visible": true
+    },
+    {
+      "id": "strategy",
+      "en": "Strategy & Leadership",
+      "fa": "راهبرد و رهبری",
+      "visible": true
+    },
+    {
+      "id": "discovery",
+      "en": "Resources",
+      "fa": "منابع",
+      "visible": true
+    }
+  ],
+  "channels": [
+    {
+      "id": "statements",
+      "category": "thoughts",
+      "en": "Statements",
+      "fa": "گزاره‌ها",
+      "kind": "statement",
+      "visible": true
+    },
+    {
+      "id": "notes",
+      "category": "thoughts",
+      "en": "Field Notes",
+      "fa": "یادداشت‌ها",
+      "kind": "text",
+      "visible": true
+    },
+    {
+      "id": "perspectives",
+      "category": "thoughts",
+      "en": "Perspectives",
+      "fa": "دیدگاه‌ها",
+      "kind": "any",
+      "visible": true
+    },
+    {
+      "id": "systems",
+      "category": "engineering",
+      "en": "Systems & Architecture",
+      "fa": "سامانه‌ها و معماری",
+      "kind": "any",
+      "visible": true
+    },
+    {
+      "id": "implementation",
+      "category": "engineering",
+      "en": "Implementation",
+      "fa": "پیاده‌سازی",
+      "kind": "any",
+      "visible": true
+    },
+    {
+      "id": "security-research",
+      "category": "security",
+      "en": "Security Research",
+      "fa": "پژوهش امنیت",
+      "kind": "any",
+      "visible": true
+    },
+    {
+      "id": "operations",
+      "category": "security",
+      "en": "Operations & Resilience",
+      "fa": "عملیات و تاب‌آوری",
+      "kind": "any",
+      "visible": true
+    },
+    {
+      "id": "findings",
+      "category": "research",
+      "en": "Findings",
+      "fa": "یافته‌ها",
+      "kind": "any",
+      "visible": true
+    },
+    {
+      "id": "experiments",
+      "category": "research",
+      "en": "Experiments",
+      "fa": "آزمایش‌ها",
+      "kind": "any",
+      "visible": true
+    },
+    {
+      "id": "leadership",
+      "category": "strategy",
+      "en": "Leadership",
+      "fa": "رهبری",
+      "kind": "any",
+      "visible": true
+    },
+    {
+      "id": "consulting",
+      "category": "strategy",
+      "en": "Consulting",
+      "fa": "مشاوره",
+      "kind": "any",
+      "visible": true
+    },
+    {
+      "id": "resources",
+      "category": "discovery",
+      "en": "Resources",
+      "fa": "منابع",
+      "kind": "any",
+      "visible": true
+    },
+    {
+      "id": "collections",
+      "category": "discovery",
+      "en": "Curated Collections",
+      "fa": "مجموعه‌ها",
+      "kind": "any",
+      "visible": true
+    },
+    {
+      "id": "references",
+      "category": "discovery",
+      "en": "References",
+      "fa": "ارجاعات",
+      "kind": "link",
+      "visible": true
+    }
+  ],
+  "posts": []
+}

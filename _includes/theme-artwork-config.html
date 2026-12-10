@@ -1,0 +1,11 @@
+{% assign theme_ids = 'ocean,light,forest' | split: ',' %}
+{% assign theme_slots = 'home,logo,about_header,avatar,about_cover,signature,library,klaus,klaus_avatar,cooperate,solutions,graph,space,terminal,utilities' | split: ',' %}
+<script type="application/json" id="silo-theme-artwork-config">{
+{% for theme in theme_ids %}{{ theme | jsonify }}:{
+{% assign prefix = 'theme_' | append: theme | append: '_' %}
+{% assign key = prefix | append: 'artwork' %}"artwork":{{ site.data.profile[key] | default: 'show' | jsonify | silo_safe_json }},
+{% assign key = prefix | append: 'content' %}"content":{{ site.data.profile[key] | default: 'show' | jsonify | silo_safe_json }},
+"slots":{
+{% for slot in theme_slots %}{% assign key = prefix | append: slot | append: '_mode' %}{% assign image_key = prefix | append: slot | append: '_image' %}{{ slot | jsonify }}:{"mode":{{ site.data.profile[key] | default: 'inherit' | jsonify | silo_safe_json }},"image":{{ site.data.profile[image_key] | default: '' | jsonify | silo_safe_json }}}{% unless forloop.last %},{% endunless %}{% endfor %}}
+}{% unless forloop.last %},{% endunless %}{% endfor %}}
+</script>

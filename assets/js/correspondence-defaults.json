@@ -1,0 +1,186 @@
+{
+  "proposal": [
+    {
+      "id": "name",
+      "en": "Name",
+      "fa": "نام",
+      "type": "text",
+      "required": false,
+      "max": 120,
+      "options": []
+    },
+    {
+      "id": "contact",
+      "en": "Reply contact",
+      "fa": "راه تماس",
+      "type": "text",
+      "required": false,
+      "max": 200,
+      "options": []
+    },
+    {
+      "id": "organization",
+      "en": "Organization",
+      "fa": "سازمان",
+      "type": "text",
+      "required": false,
+      "max": 200,
+      "options": []
+    },
+    {
+      "id": "category",
+      "en": "Category",
+      "fa": "دسته‌بندی",
+      "type": "select",
+      "required": true,
+      "max": 200,
+      "options": [
+        {
+          "en": "Engineering",
+          "fa": "مهندسی"
+        },
+        {
+          "en": "Executive & consulting",
+          "fa": "مدیریت و مشاوره"
+        },
+        {
+          "en": "Security",
+          "fa": "امنیت"
+        },
+        {
+          "en": "Research & development",
+          "fa": "پژوهش و توسعه"
+        },
+        {
+          "en": "Product",
+          "fa": "محصول"
+        },
+        {
+          "en": "Strategy",
+          "fa": "راهبرد"
+        },
+        {
+          "en": "Other",
+          "fa": "سایر"
+        }
+      ]
+    },
+    {
+      "id": "subject",
+      "en": "Subject",
+      "fa": "موضوع",
+      "type": "text",
+      "required": true,
+      "max": 200,
+      "options": []
+    },
+    {
+      "id": "details",
+      "en": "Proposal / objectives / scope",
+      "fa": "پیشنهاد، اهداف و محدوده",
+      "type": "textarea",
+      "required": true,
+      "max": 10000,
+      "options": []
+    },
+    {
+      "id": "timeline",
+      "en": "Timeline / contribution",
+      "fa": "زمان‌بندی و مشارکت",
+      "type": "textarea",
+      "required": false,
+      "max": 1000,
+      "options": []
+    },
+    {
+      "id": "references",
+      "en": "References or links",
+      "fa": "منابع یا پیوندها",
+      "type": "text",
+      "required": false,
+      "max": 1000,
+      "options": []
+    }
+  ],
+  "request": [
+    {
+      "id": "name",
+      "en": "Name",
+      "fa": "نام",
+      "type": "text",
+      "required": false,
+      "max": 120,
+      "options": []
+    },
+    {
+      "id": "contact",
+      "en": "Reply contact",
+      "fa": "راه تماس",
+      "type": "text",
+      "required": false,
+      "max": 200,
+      "options": []
+    },
+    {
+      "id": "category",
+      "en": "Category",
+      "fa": "دسته‌بندی",
+      "type": "select",
+      "required": true,
+      "max": 200,
+      "options": [
+        {
+          "en": "Question",
+          "fa": "پرسش"
+        },
+        {
+          "en": "Idea",
+          "fa": "ایده"
+        },
+        {
+          "en": "Guidance",
+          "fa": "راهنمایی"
+        },
+        {
+          "en": "Feedback",
+          "fa": "بازخورد"
+        },
+        {
+          "en": "Research",
+          "fa": "پژوهش"
+        },
+        {
+          "en": "Other",
+          "fa": "سایر"
+        }
+      ]
+    },
+    {
+      "id": "subject",
+      "en": "Subject",
+      "fa": "موضوع",
+      "type": "text",
+      "required": true,
+      "max": 200,
+      "options": []
+    },
+    {
+      "id": "details",
+      "en": "Message / context / question",
+      "fa": "پیام، زمینه و پرسش",
+      "type": "textarea",
+      "required": true,
+      "max": 10000,
+      "options": []
+    },
+    {
+      "id": "references",
+      "en": "References or links",
+      "fa": "منابع یا پیوندها",
+      "type": "text",
+      "required": false,
+      "max": 1000,
+      "options": []
+    }
+  ]
+}

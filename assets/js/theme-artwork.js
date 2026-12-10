@@ -1,0 +1,19 @@
+/* Theme presentation is independent of published content and feature visibility. */
+(function(root,factory){const api=factory();if(typeof module==='object'&&module.exports)module.exports=api;else{root.SILOThemeArtwork=api;api.init(root.document)}})(typeof window==='undefined'?globalThis:window,function(){
+ 'use strict';
+ const stock=new Set(['silo-banner.webp','silo-banner-960.webp','silo-banner-wide.webp','silo-banner-ultrawide.webp','silo-banner-exact.webp','silo-banner-alternate.webp','silo-banner-legacy.webp','silo-profile.webp','silo-profile-full.webp','panel-ask-cube.png','panel-collaboration.webp','panel-graph.webp','panel-knowledge-hub.webp','panel-questions-v2.webp','panel-space.png','panel-utilities-concept.webp']);
+ const themeKey=t=>t==='silo-heritage-forest'?'forest':t==='light'?'light':'ocean';
+ function safePath(path,base){if(typeof path!=='string'||!path)return '';if(/^\/assets\/[A-Za-z0-9._/-]+$/.test(path)&&!path.split('/').includes('..'))return base+path;try{const u=new URL(path);if(['http:','https:'].includes(u.protocol)&&!u.username&&!u.password)return u.href}catch{}return ''}
+ function resolve(cfg,theme,slot,original,base,blocked=false){const key=themeKey(theme),c=cfg[key]||{},p=c.slots?.[slot]||{},mode=p.mode||'inherit';if(blocked||c.artwork==='hide'||mode==='hide'||mode==='remove')return {src:'',hidden:true,changed:false};if(mode==='custom'){const src=safePath(p.image,base);return {src,hidden:!src,changed:true}}if(!original)return {src:'',hidden:true,changed:false};if(mode==='inherit'&&key!=='ocean'){const prefix=base+'/assets/brand/';if(original.startsWith(prefix)){const name=original.slice(prefix.length);if(stock.has(name))return {src:prefix+'themes/'+key+'/'+name.replace(/\.[^.]+$/,'.webp'),hidden:false,changed:true};if(name==='panel-terminal.svg'||name==='klaus.svg')return {src:original,hidden:false,changed:false,tone:key}}}return {src:original,hidden:false,changed:false}}
+ let doc,config={},base='',initial=new WeakMap();
+ function render(node,source,blocked=false){const img=node.tagName==='IMG'?node:node.querySelector('img');if(!img)return;const saved=initial.get(node)||{src:img.getAttribute('src')||'',srcset:img.getAttribute('srcset'),sizes:img.getAttribute('sizes')};initial.set(node,saved);const original=source===undefined?saved.src:source;const result=resolve(config,doc.documentElement.dataset.theme,node.dataset.themeArtwork,original,base,blocked);node.hidden=result.hidden;node.dataset.themeTone=result.tone||'';
+ if(!result.hidden){if(img.getAttribute('src')!==result.src)img.setAttribute('src',result.src);if(result.changed||source!==undefined){img.removeAttribute('srcset');img.removeAttribute('sizes')}else{if(saved.srcset)img.setAttribute('srcset',saved.srcset);if(saved.sizes)img.setAttribute('sizes',saved.sizes)}
+ // The original brand viewer remains a canonical master-art reference.
+ if(node.dataset.themeArtwork==='signature'){node.href=result.src;const dialog=doc.querySelector('.signature-image-dialog');if(dialog){dialog.querySelector('img')?.setAttribute('src',result.src);dialog.querySelector('a')?.setAttribute('href',result.src)}}
+ }
+ }
+ function refresh(){if(!doc)return;const t=themeKey(doc.documentElement.dataset.theme);doc.documentElement.dataset.themeContent=config[t]?.content==='hide'?'hide':'show';doc.querySelectorAll('[data-theme-artwork]:not([data-theme-dynamic])').forEach(n=>render(n,undefined,n.hasAttribute('data-theme-blocked')))}
+ function init(document){doc=document;base=(doc.body.dataset.baseurl||'').replace(/\/$/,'');try{config=JSON.parse(doc.getElementById('silo-theme-artwork-config')?.textContent||'{}')}catch{}refresh();doc.addEventListener('silo:theme',refresh)}
+ function applyDynamic(node,src,blocked){render(node,src,blocked)}
+ return {init,resolve,applyDynamic,themeKey,refresh};
+});

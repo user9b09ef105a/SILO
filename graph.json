@@ -1,0 +1,6 @@
+---
+layout: null
+permalink: /graph.json
+sitemap: false
+---
+[{% assign emitted = false %}{% for post in site.posts %}{% unless post.draft or post.published == false or post.path contains '_drafts/' %}{% if emitted %},{% endif %}{"id":{{ post.url | jsonify }},"url":{{ post.url | relative_url | jsonify }},"title":{{ post.title | jsonify }},"domain":{{ post.domain | default: 'general' | jsonify }},"nature":{{ post.nature | default: 'analysis' | jsonify }},"kind":{{ post.kind | default: 'post' | jsonify }},"media":{{ post.media_type | default: 'text' | jsonify }},"topics":{{ post.topics | jsonify }},"tags":{{ post.tags | jsonify }},"path":{{ post.taxonomy_path | jsonify }},"content_id":{{ post.content_id | jsonify }},"parent_id":{{ post.parent_id | jsonify }},"related_ids":{{ post.related_ids | jsonify }},"series":{{ post.series | jsonify }},"translation_key":{{ post.translation_key | jsonify }},"lang":{{ post.lang | default: 'en' | jsonify }}}{% assign emitted = true %}{% endunless %}{% endfor %}]

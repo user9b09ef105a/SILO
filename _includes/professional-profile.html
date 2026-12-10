@@ -1,0 +1,30 @@
+<section id="professional-profile" aria-label="Professional profile">
+  {% assign professional = include.profile %}
+  {% assign visible_count = 0 %}
+  {% for section in professional.sections %}
+    {% if section.visible %}
+      {% assign entries = section.rows | where: 'visible', true %}
+      {% if entries.size > 0 %}
+        {% assign visible_count = visible_count | plus: 1 %}
+        <section class="professional-public-section profile-panel">
+          <h2 class="professional-public-heading"><span data-lang-copy="en">{{ section.title.en | default: section.title.fa | escape }}</span><span data-lang-copy="fa">{{ section.title.fa | default: section.title.en | escape }}</span></h2>
+          {% if section.layout == 'table' %}
+          <div class="professional-table-wrap" tabindex="0" role="region" aria-label="{{ section.title.en | default: section.title.fa | escape }}">
+            <table class="professional-public-table"><thead><tr>{% for col in section.columns %}<th scope="col"><span data-lang-copy="en">{{ col.en | default: col.fa | escape }}</span><span data-lang-copy="fa">{{ col.fa | default: col.en | escape }}</span></th>{% endfor %}</tr></thead><tbody>
+              {% for entry in entries %}<tr>{% for cell in entry.cells %}<td><span data-lang-copy="en">{{ cell.en | default: cell.fa | escape }}</span><span data-lang-copy="fa">{{ cell.fa | default: cell.en | escape }}</span></td>{% endfor %}</tr>{% endfor %}
+            </tbody></table>
+          </div>
+          {% else %}
+          <div class="professional-timeline">
+            {% for entry in entries %}<article class="professional-public-entry">
+              {% assign first = entry.cells | first %}<h3><span data-lang-copy="en">{{ first.en | default: first.fa | escape }}</span><span data-lang-copy="fa">{{ first.fa | default: first.en | escape }}</span></h3>
+              <dl>{% for cell in entry.cells offset:1 %}{% if cell.en != '' or cell.fa != '' %}{% assign col = section.columns[forloop.index] %}<div><dt><span data-lang-copy="en">{{ col.en | default: col.fa | escape }}</span><span data-lang-copy="fa">{{ col.fa | default: col.en | escape }}</span></dt><dd><span data-lang-copy="en">{{ cell.en | default: cell.fa | escape }}</span><span data-lang-copy="fa">{{ cell.fa | default: cell.en | escape }}</span></dd></div>{% endif %}{% endfor %}</dl>
+            </article>{% endfor %}
+          </div>
+          {% endif %}
+        </section>
+      {% endif %}
+    {% endif %}
+  {% endfor %}
+  {% if visible_count == 0 %}<div class="profile-panel professional-empty"><p data-lang-copy="en">No professional information has been published yet.</p><p data-lang-copy="fa">هنوز اطلاعات حرفه‌ای منتشر نشده است.</p></div>{% endif %}
+</section>

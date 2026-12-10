@@ -1,0 +1,132 @@
+{
+  "version": 1,
+  "categories": [
+    {
+      "id": "thoughts",
+      "en": "Thoughts",
+      "fa": "اندیشه‌ها",
+      "visible": true
+    },
+    {
+      "id": "visual",
+      "en": "Visual",
+      "fa": "تصاویر",
+      "visible": true
+    },
+    {
+      "id": "motion",
+      "en": "Motion",
+      "fa": "ویدیو",
+      "visible": true
+    },
+    {
+      "id": "sound",
+      "en": "Sound",
+      "fa": "صدا",
+      "visible": true
+    },
+    {
+      "id": "discovery",
+      "en": "Discovery",
+      "fa": "کشف",
+      "visible": true
+    },
+    {
+      "id": "highlights",
+      "en": "Highlights",
+      "fa": "گزیده‌ها",
+      "visible": true
+    }
+  ],
+  "channels": [
+    {
+      "id": "statements",
+      "category": "thoughts",
+      "en": "Statements",
+      "fa": "گزاره‌ها",
+      "kind": "statement",
+      "visible": true
+    },
+    {
+      "id": "notes",
+      "category": "thoughts",
+      "en": "Notes",
+      "fa": "یادداشت‌ها",
+      "kind": "text",
+      "visible": true
+    },
+    {
+      "id": "perspectives",
+      "category": "thoughts",
+      "en": "Perspectives",
+      "fa": "دیدگاه‌ها",
+      "kind": "any",
+      "visible": true
+    },
+    {
+      "id": "photography",
+      "category": "visual",
+      "en": "Photography",
+      "fa": "عکاسی",
+      "kind": "image",
+      "visible": true
+    },
+    {
+      "id": "artwork",
+      "category": "visual",
+      "en": "Artwork",
+      "fa": "هنر",
+      "kind": "image",
+      "visible": true
+    },
+    {
+      "id": "videos",
+      "category": "motion",
+      "en": "Videos",
+      "fa": "ویدیوها",
+      "kind": "video",
+      "visible": true
+    },
+    {
+      "id": "voice",
+      "category": "sound",
+      "en": "Voice",
+      "fa": "صدای من",
+      "kind": "audio",
+      "visible": true
+    },
+    {
+      "id": "audio",
+      "category": "sound",
+      "en": "Audio",
+      "fa": "صوت",
+      "kind": "audio",
+      "visible": true
+    },
+    {
+      "id": "resources",
+      "category": "discovery",
+      "en": "Resources",
+      "fa": "منابع",
+      "kind": "any",
+      "visible": true
+    },
+    {
+      "id": "collections",
+      "category": "discovery",
+      "en": "Collections",
+      "fa": "مجموعه‌ها",
+      "kind": "any",
+      "visible": true
+    },
+    {
+      "id": "references",
+      "category": "highlights",
+      "en": "References",
+      "fa": "ارجاعات",
+      "kind": "link",
+      "visible": true
+    }
+  ],
+  "posts": []
+}

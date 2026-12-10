@@ -1,0 +1,5 @@
+# Responsive release 1.45.0-alpha
+
+The existing visual identity and content/publishing architecture are preserved. Responsive refinements are in `assets/css/experience.css`, `assets/css/space.css` and `desk/static/desk.css`. The viewport enables safe-area handling without disabling pinch zoom. Media and long text are constrained, wide tables and code scroll independently, touch controls are larger, and the audio popover scrolls on short screens.
+
+Verification: Chromium Desk fixtures at 1440x1000, 320x640, 390x844, 844x390, 360x800 (Persian), and 1280x900 (Persian) passed editor, navigation, release review and page overflow checks. Space and retro computer fixtures passed at 390px and additional widths 320, 360, 844, 768 and 1920px. Kit fixture passed desktop/mobile interactions and Persian switching. 41 Desk regression tests and five JavaScript suites passed. These are isolated fixtures, not a full rendered Jekyll site or real-device compatibility certification. Verify the actual author/release/public pages on your own devices, including Safari/iOS, before publication.

@@ -1,0 +1,20 @@
+const assert=require('node:assert/strict'),fs=require('node:fs'),path=require('node:path');
+const {resolve,themeKey}=require('../assets/js/theme-artwork.js');
+const root=path.resolve(__dirname,'..'),base='/SILO',forest='silo-heritage-forest',home=base+'/assets/brand/silo-banner.webp';
+assert.equal(resolve({},'ocean','home',home,base).src,home);
+assert.equal(resolve({},forest,'home',home,base).src,base+'/assets/brand/themes/forest/silo-banner.webp');
+assert.equal(resolve({},'light','home',home,base).src,base+'/assets/brand/themes/light/silo-banner.webp');
+const config={forest:{slots:{home:{mode:'custom',image:'/assets/media/profile/theme_forest_home.png'},logo:{mode:'hide'},library:{mode:'remove'},avatar:{mode:'original'}}},ocean:{slots:{home:{mode:'original'}}}};
+assert.equal(resolve(config,forest,'home',home,base).src,base+'/assets/media/profile/theme_forest_home.png');
+assert.equal(resolve(config,'ocean','home',home,base).src,home);
+assert(resolve(config,forest,'logo',home,base).hidden);assert(resolve(config,forest,'library',home,base).hidden);
+assert.equal(resolve(config,forest,'avatar',home,base).src,home);
+assert(resolve(config,forest,'home',home,base,true).hidden);
+assert(resolve({forest:{artwork:'hide'}},forest,'home',home,base).hidden);
+assert(resolve({forest:{slots:{home:{mode:'custom',image:'javascript:alert(1)'}}}},forest,'home',home,base).hidden);
+assert(resolve({forest:{slots:{home:{mode:'custom',image:'/assets/../secret'}}}},forest,'home',home,base).hidden);
+assert.equal(resolve({},forest,'home','https://example.com/image.jpg',base).src,'https://example.com/image.jpg');
+assert.equal(resolve({},forest,'terminal',base+'/assets/brand/panel-terminal.svg',base).tone,'forest');
+for(const key of ['forest','light']){const dir=path.join(root,'assets/brand/themes',key);assert.equal(fs.readdirSync(dir).length,16);for(const file of fs.readdirSync(dir)){const b=fs.readFileSync(path.join(dir,file));assert.equal(b.toString('ascii',8,12),'WEBP');}}
+assert.equal(themeKey(forest),'forest');
+console.log('Theme artwork resolver: independent variants, custom, original, hide, remove, global visibility, unsafe path rejection and 32 image assets passed.');

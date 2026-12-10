@@ -1,0 +1,60 @@
+---
+layout: default
+---
+{% assign profile = site.data.profile %}
+{% assign art = profile.home_art %}{% if art == nil or art == '__default__' %}{% assign art = '/assets/brand/silo-banner.webp' %}{% endif %}
+{% unless profile.home_hero_mode == 'hide' %}<section class="silo-hero silo-home-hero wide-shell{% if art == '' %} silo-hero-no-art{% endif %}">
+  <h1 class="sr-only">SILO</h1>
+  <div class="silo-hero-art" data-theme-artwork="home"{% if art == '' %} hidden{% endif %}>{% assign brand_banners = '/assets/brand/silo-banner.webp,/assets/brand/silo-banner-wide.webp,/assets/brand/silo-banner-ultrawide.webp,/assets/brand/silo-banner-exact.webp' | split: ',' %}{% if brand_banners contains art %}<a class="silo-banner-brand" data-brand-preview href="{{ '/assets/brand/silo-brand-master.png' | relative_url }}" target="_blank" rel="noopener" aria-label="View SILO brand artwork" data-i18n-aria="brand.preview">{% endif %}<img{% if art != '' %} src="{% include profile-asset-url.html path=art %}"{% endif %} alt="{% if profile.home_art_alt == nil or profile.home_art_alt == '__default__' %}SILO brand artwork{% else %}{{ profile.home_art_alt | escape }}{% endif %}"{% if art == '/assets/brand/silo-banner.webp' or art == '/assets/brand/silo-banner-exact.webp' %} width="1920" height="1080"{% if art == '/assets/brand/silo-banner.webp' %} srcset="{{ '/assets/brand/silo-banner-960.webp' | relative_url }} 960w, {{ art | relative_url }} 1920w" sizes="(max-width: 700px) 100vw, 90vw"{% endif %}{% elsif art == '/assets/brand/silo-banner-wide.webp' %} width="1920" height="640"{% elsif art == '/assets/brand/silo-banner-ultrawide.webp' %} width="2560" height="800"{% endif %} loading="eager" decoding="async" fetchpriority="high">{% if brand_banners contains art %}</a>{% endif %}</div>
+    {% unless profile.home_statement_mode == "hide" %}<div class="silo-home-statement silo-manifesto">
+<div data-lang-copy="en" lang="en">
+{% assign statement_value = profile.home_statement_code %}{% if statement_value == nil or statement_value == "__default__" %}{% assign statement_value = "FDEI" %}{% endif %}{% if statement_value != "" %}<strong class="manifesto-code">{{ statement_value | escape }}</strong>{% endif %}
+{% assign statement_value = profile.home_statement_en %}{% if statement_value == nil or statement_value == "__default__" %}{% assign statement_value = "Fetch · Decode · Execute · Impact" %}{% endif %}{% if statement_value != "" %}<span class="manifesto-words">{{ statement_value | escape }}</span>{% endif %}
+{% assign statement_value = profile.home_statement_closing_en %}{% if statement_value == nil or statement_value == "__default__" %}{% assign statement_value = "All in one — GYHN." %}{% endif %}{% if statement_value != "" %}<span class="manifesto-closing">{{ statement_value | escape }}</span>{% endif %}
+{% assign statement_value = profile.home_statement_note_en %}{% if statement_value == nil or statement_value == "__default__" %}{% assign statement_value = "" %}{% endif %}{% if statement_value != "" %}<em class="manifesto-note">{{ statement_value | escape }}</em>{% endif %}
+</div>
+<div data-lang-copy="fa" lang="fa" hidden>
+{% assign statement_value = profile.home_statement_code %}{% if statement_value == nil or statement_value == "__default__" %}{% assign statement_value = "FDEI" %}{% endif %}{% if statement_value != "" %}<strong class="manifesto-code">{{ statement_value | escape }}</strong>{% endif %}
+{% assign statement_value = profile.home_statement_fa %}{% if statement_value == nil or statement_value == "__default__" %}{% assign statement_value = "دریافت · رمزگشایی · اجرا · اثرگذاری" %}{% endif %}{% if statement_value != "" %}<span class="manifesto-words">{{ statement_value | escape }}</span>{% endif %}
+{% assign statement_value = profile.home_statement_closing_fa %}{% if statement_value == nil or statement_value == "__default__" %}{% assign statement_value = "همه در یک — GYHN." %}{% endif %}{% if statement_value != "" %}<span class="manifesto-closing">{{ statement_value | escape }}</span>{% endif %}
+{% assign statement_value = profile.home_statement_note_fa %}{% if statement_value == nil or statement_value == "__default__" %}{% assign statement_value = "" %}{% endif %}{% if statement_value != "" %}<em class="manifesto-note">{{ statement_value | escape }}</em>{% endif %}
+</div>
+</div>{% endunless %}
+    {% unless profile.home_actions_mode == 'hide' %}<div class="hero-actions">
+      <a class="button" href="{{ '/library/' | relative_url }}" data-i18n="home.library"{% if profile.home_library_en != nil and profile.home_library_en != '__default__' %} data-silo-override-en="{{ profile.home_library_en | escape }}"{% endif %}{% if profile.home_library_fa != nil and profile.home_library_fa != '__default__' %} data-silo-override-fa="{{ profile.home_library_fa | escape }}"{% endif %}>Knowledge Hub</a>
+      <a class="button ghost" href="{{ '/projects/' | relative_url }}" data-i18n="home.projects"{% if profile.home_projects_en != nil and profile.home_projects_en != '__default__' %} data-silo-override-en="{{ profile.home_projects_en | escape }}"{% endif %}{% if profile.home_projects_fa != nil and profile.home_projects_fa != '__default__' %} data-silo-override-fa="{{ profile.home_projects_fa | escape }}"{% endif %}>Projects</a>
+    </div>
+    {% endunless %}
+</section>{% endunless %}
+
+{% unless profile.home_discover_mode == 'hide' %}<section class="quick-discover silo-home-browse wide-shell">
+  <div class="section-heading">
+    <div><h2 data-i18n="home.discover"{% if profile.home_discover_en != nil and profile.home_discover_en != '__default__' %} data-silo-override-en="{{ profile.home_discover_en | escape }}"{% endif %}{% if profile.home_discover_fa != nil and profile.home_discover_fa != '__default__' %} data-silo-override-fa="{{ profile.home_discover_fa | escape }}"{% endif %}>Browse</h2></div>
+  </div>
+  <div class="discover-grid">
+    <a class="discover-card" href="{{ '/library/' | relative_url }}?sort=newest"><strong data-i18n="home.newest"{% if profile.home_newest_en != nil and profile.home_newest_en != '__default__' %} data-silo-override-en="{{ profile.home_newest_en | escape }}"{% endif %}{% if profile.home_newest_fa != nil and profile.home_newest_fa != '__default__' %} data-silo-override-fa="{{ profile.home_newest_fa | escape }}"{% endif %}>Latest publications</strong></a>
+    <a class="discover-card" href="{{ '/topics/' | relative_url }}"><strong data-i18n="home.domain"{% if profile.home_domain_en != nil and profile.home_domain_en != '__default__' %} data-silo-override-en="{{ profile.home_domain_en | escape }}"{% endif %}{% if profile.home_domain_fa != nil and profile.home_domain_fa != '__default__' %} data-silo-override-fa="{{ profile.home_domain_fa | escape }}"{% endif %}>Domains & topics</strong></a>
+    <a class="discover-card" href="{{ '/library/' | relative_url }}#filters"><strong data-i18n="home.type"{% if profile.home_type_en != nil and profile.home_type_en != '__default__' %} data-silo-override-en="{{ profile.home_type_en | escape }}"{% endif %}{% if profile.home_type_fa != nil and profile.home_type_fa != '__default__' %} data-silo-override-fa="{{ profile.home_type_fa | escape }}"{% endif %}>Content & media</strong></a>
+    <a class="discover-card" href="{{ '/library/' | relative_url }}#library-query"><strong data-i18n="home.search"{% if profile.home_search_en != nil and profile.home_search_en != '__default__' %} data-silo-override-en="{{ profile.home_search_en | escape }}"{% endif %}{% if profile.home_search_fa != nil and profile.home_search_fa != '__default__' %} data-silo-override-fa="{{ profile.home_search_fa | escape }}"{% endif %}>Search</strong></a>
+  </div>
+</section>{% endunless %}
+
+{% assign featured_posts = site.posts | where: 'featured', true %}
+{% if featured_posts.size > 0 %}
+{% unless profile.home_featured_mode == 'hide' %}<section class="feed silo-home-feed wide-shell" aria-labelledby="featured-heading">
+  <div class="section-heading"><h2 id="featured-heading" data-i18n="home.featured"{% if profile.home_featured_en != nil and profile.home_featured_en != '__default__' %} data-silo-override-en="{{ profile.home_featured_en | escape }}"{% endif %}{% if profile.home_featured_fa != nil and profile.home_featured_fa != '__default__' %} data-silo-override-fa="{{ profile.home_featured_fa | escape }}"{% endif %}>Featured</h2></div>
+  <div class="post-list" data-lang-list>{% for post in featured_posts limit: 8 %}{% include post-row.html post=post %}{% endfor %}</div>
+  <p class="empty" data-lang-empty hidden data-i18n="empty.language">No entries in this language yet.</p>
+</section>{% endunless %}
+{% endif %}
+
+{% unless profile.home_latest_mode == 'hide' %}<section class="feed silo-home-feed wide-shell" aria-labelledby="latest-heading">
+  <div class="section-heading">
+    <h2 id="latest-heading" data-i18n="home.latest"{% if profile.home_latest_en != nil and profile.home_latest_en != '__default__' %} data-silo-override-en="{{ profile.home_latest_en | escape }}"{% endif %}{% if profile.home_latest_fa != nil and profile.home_latest_fa != '__default__' %} data-silo-override-fa="{{ profile.home_latest_fa | escape }}"{% endif %}>Latest publications</h2>
+    <a href="{{ '/library/' | relative_url }}?sort=newest" data-i18n="home.viewAll"{% if profile.home_viewAll_en != nil and profile.home_viewAll_en != '__default__' %} data-silo-override-en="{{ profile.home_viewAll_en | escape }}"{% endif %}{% if profile.home_viewAll_fa != nil and profile.home_viewAll_fa != '__default__' %} data-silo-override-fa="{{ profile.home_viewAll_fa | escape }}"{% endif %}>View all</a>
+  </div>
+  {% if site.posts.size > 0 %}
+    <div class="post-list" data-lang-list>{% for post in site.posts limit: 16 %}{% include post-row.html post=post %}{% endfor %}</div>
+    <p class="empty" data-lang-empty hidden data-i18n="empty.language">No entries in this language yet.</p>
+  {% else %}<p class="empty" data-i18n="empty.published">No published entries yet.</p>{% endif %}
+</section>{% endunless %}

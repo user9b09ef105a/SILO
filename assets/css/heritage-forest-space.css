@@ -1,0 +1,37 @@
+/* Generated SILO Heritage Forest v1.0.0; original UI structure and other themes unchanged. */
+/* space.css */
+:where(html[data-theme="silo-heritage-forest"]) .space-channels,:where(html[data-theme="silo-heritage-forest"]) .space-main{border:1px solid var(--space-line);border-radius:18px;background:var(--space-bg);}
+:where(html[data-theme="silo-heritage-forest"]) .space-label{color:var(--muted);}
+:where(html[data-theme="silo-heritage-forest"]) .space-channel-group{border-top:1px solid var(--space-line);}
+:where(html[data-theme="silo-heritage-forest"]) .space-channel-group h3{color:var(--muted);}
+:where(html[data-theme="silo-heritage-forest"]) .space-shell button,:where(html[data-theme="silo-heritage-forest"]) .space-shell select,:where(html[data-theme="silo-heritage-forest"]) .space-shell input{border:1px solid var(--space-line);border-radius:9px;background:transparent;color:inherit;}
+:where(html[data-theme="silo-heritage-forest"]) .space-shell button:hover,:where(html[data-theme="silo-heritage-forest"]) .space-shell button[aria-pressed=true]{border-color:var(--space-accent);background:color-mix(in srgb,var(--space-accent) 11%,transparent);}
+:where(html[data-theme="silo-heritage-forest"]) .space-shell button:focus-visible,:where(html[data-theme="silo-heritage-forest"]) .space-shell a:focus-visible{outline:2px solid var(--space-accent);outline-offset:3px;}
+:where(html[data-theme="silo-heritage-forest"]) .space-count,:where(html[data-theme="silo-heritage-forest"]) .space-empty{color:var(--muted);}
+:where(html[data-theme="silo-heritage-forest"]) .space-empty{border:1px dashed var(--space-line);border-radius:12px;}
+:where(html[data-theme="silo-heritage-forest"]) .space-post{border:1px solid var(--space-line);border-radius:14px;background:color-mix(in srgb,var(--space-bg) 85%,var(--space-accent) 3%);}
+:where(html[data-theme="silo-heritage-forest"]) .space-meta{color:var(--muted);}
+:where(html[data-theme="silo-heritage-forest"]) .space-meta strong{color:var(--space-accent);}
+:where(html[data-theme="silo-heritage-forest"]) .space-media img,:where(html[data-theme="silo-heritage-forest"]) .space-media video{border-radius:10px;background:#081512;}
+:where(html[data-theme="silo-heritage-forest"]) .space-reference{border:1px solid var(--space-line);border-inline-start:3px solid var(--space-accent);border-radius:9px;text-decoration:none !important;}
+:where(html[data-theme="silo-heritage-forest"]) .space-reference span,:where(html[data-theme="silo-heritage-forest"]) .space-reference small{color:var(--muted);}
+:where(html[data-theme="silo-heritage-forest"]) .space-actions{border-top:1px solid var(--space-line);}
+:where(html[data-theme="silo-heritage-forest"]) .space-post:target{outline:2px solid var(--space-accent);}
+@media(max-width:760px){:where(html[data-theme="silo-heritage-forest"]) .space-channel-group{border:0;}}
+:where(html[data-theme="silo-heritage-forest"]) .space-reference img{border-radius:7px;}
+:where(html[data-theme="silo-heritage-forest"]) .space-reference:focus-visible{outline:2px solid var(--space-accent);}
+:where(html[data-theme="silo-heritage-forest"]) .space-shell{border:1px solid var(--space-line);border-radius:16px;background:var(--space-bg);}
+:where(html[data-theme="silo-heritage-forest"]) .space-channels,:where(html[data-theme="silo-heritage-forest"]) .space-main{border:0;border-radius:0;background:transparent;}
+:where(html[data-theme="silo-heritage-forest"]) .space-channels{background:color-mix(in srgb,var(--space-bg) 92%,#000 8%);border-inline-end:1px solid var(--space-line);}
+:where(html[data-theme="silo-heritage-forest"]) .space-channels button{border-color:transparent;border-radius:6px;}
+:where(html[data-theme="silo-heritage-forest"]) .space-channels button[aria-pressed=true]{border-color:transparent;border-inline-start:3px solid var(--space-accent);}
+:where(html[data-theme="silo-heritage-forest"]) .space-channel-group{border:0;}
+:where(html[data-theme="silo-heritage-forest"]) .space-heading{border-bottom:1px solid var(--space-line);}
+:where(html[data-theme="silo-heritage-forest"]) .space-post{border:0;border-bottom:1px solid var(--space-line);border-radius:0;background:transparent;}
+:where(html[data-theme="silo-heritage-forest"]) .space-avatar{border-radius:50%;background:color-mix(in srgb,var(--space-accent) 15%,var(--space-bg));color:var(--space-accent);}
+:where(html[data-theme="silo-heritage-forest"]) .space-actions{border:0;}
+:where(html[data-theme="silo-heritage-forest"]) .space-actions button{border-color:transparent;}
+:where(html[data-theme="silo-heritage-forest"]) .space-gallery .space-post{border:1px solid var(--space-line);border-radius:10px;}
+:where(html[data-theme="silo-heritage-forest"]) .space-detail{border-inline-start:1px solid var(--space-line);}
+:where(html[data-theme="silo-heritage-forest"]) .space-detail p{color:var(--muted);}
+@media(max-width:760px){:where(html[data-theme="silo-heritage-forest"]) .space-channels{border-inline-end:0;border-bottom:1px solid var(--space-line);}}

@@ -1,0 +1,100 @@
+title: SILO
+description: A bilingual English and Persian knowledge and publishing site for projects, articles, research, notes, media, and documentation.
+description_fa: یک سایت دو‌زبانه فارسی و انگلیسی برای پروژه‌ها، مقاله‌ها، پژوهش، یادداشت‌ها، رسانه و مستندات.
+
+# Production URL/base path are injected by the GitHub Pages workflow.
+url: ""
+baseurl: ""
+
+default_lang: en
+languages: [en, fa]
+timezone: Europe/Bucharest
+
+# Public identity/content personalization lives in _data/profile.json.
+profile_data: "_data/profile.json"
+
+author:
+  name: silo
+
+project:
+  license: "PolyForm-Noncommercial-1.0.0"
+  repository: "https://github.com/user9b09ef105a/SILO"
+
+
+permalink: /:year/:month/:day/:title/
+show_excerpts: true
+markdown: kramdown
+highlighter: rouge
+strict_front_matter: true
+
+header_pages:
+  - library.md
+  - space.md
+  - topics.md
+  - domains.md
+  - projects.md
+  - archive.md
+  - about.md
+  - second-brain.md
+  - cooperate.md
+  - requests.md
+  - intelligence-chat.md
+  - utilities.md
+  - terminal.md
+  - out-of-the-box.html
+
+primary_pages:
+  - library.md
+  - space.md
+  - about.md
+  - cooperate.md
+  - requests.md
+  - utilities.md
+  - terminal.md
+
+links:
+  github: "https://github.com/user9b09ef105a/SILO"
+  linkedin: ""
+  x: ""
+
+social_image: "/assets/brand/silo-social-card.jpg"
+
+content_defaults:
+  domain: general
+  nature: analysis
+  media_type: text
+
+media_policy:
+  warn_file_mb: 10
+  max_local_file_mb: 50
+  warn_total_media_mb: 500
+  target_site_max_mb: 900
+
+exclude:
+  - private-vault
+  - approved-vault
+  - SILO-IP
+  - SILO-dev
+  - SILO-stage
+  - SILO-test
+  - SILO-records
+  - _config.preview.yml
+  - _config.staging.yml
+  - compose.staging.yml
+  - _config.production.yml
+  - .silo
+  - README.md
+  - CONTRIBUTING.md
+  - docs
+  - Gemfile
+  - Gemfile.lock
+  - scripts
+  - desk
+  - silo.ownership.json
+  - stop-desk.cmd
+  - start-desk.cmd
+  - compose.preview.yml
+  - Dockerfile.preview
+  - vendor
+  - .github
+  - .vscode

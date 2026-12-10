@@ -1,0 +1,4 @@
+# Loopback-only development preview. Never deploy this configuration.
+url: "http://127.0.0.1:4100"
+baseurl: "/SILO-stage"
+silo_staging: true

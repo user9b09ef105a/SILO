@@ -1,0 +1,6 @@
+---
+layout: null
+permalink: /public-access.json
+sitemap: false
+---
+{{ site.data.public_access | jsonify }}

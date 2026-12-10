@@ -1,0 +1,9 @@
+/* Scoped presentation policy. Do not recolor authored publication media. */
+[data-theme-artwork][hidden]{display:none!important}
+[data-theme-tone="forest"] img,img[data-theme-tone="forest"]{filter:hue-rotate(-65deg) saturate(.65) sepia(.18)}
+[data-theme-tone="light"] img,img[data-theme-tone="light"]{filter:saturate(.55) brightness(1.13)}
+html[data-theme-content="hide"] .post img:not([data-theme-artwork]),
+html[data-theme-content="hide"] .post .cover-media,
+html[data-theme-content="hide"] .profile-markdown img,
+html[data-theme-content="hide"] .library-card-media,
+html[data-theme-content="hide"] .space-post img{display:none!important}

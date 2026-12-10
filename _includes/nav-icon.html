@@ -1,0 +1,29 @@
+{% assign icon_key = include.key | default: 'default' %}
+{% case icon_key %}
+  {% when 'out-of-the-box' %}<svg viewBox="0 0 24 24"><path d="M12 3 16 6l5 1-1 5 1 5-5 1-4 3-4-3-5-1 1-5-1-5 5-1Z"/><path d="m8 12 3 3 5-6"/></svg>
+  {% when 'home' %}
+    <svg viewBox="0 0 24 24"><path d="M3.5 11.2 12 4l8.5 7.2"/><path d="M5.5 10.5V20h13v-9.5M9.5 20v-5.5h5V20"/></svg>
+  {% when 'library' %}
+    <svg viewBox="0 0 24 24"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v15H6.5A2.5 2.5 0 0 0 4 20.5z"/><path d="M4 5.5v15A2.5 2.5 0 0 1 6.5 18H20"/><path d="M8 7h8M8 11h7"/></svg>
+  {% when 'topics' %}
+    <svg viewBox="0 0 24 24"><circle cx="6" cy="6" r="2.2"/><circle cx="18" cy="7" r="2.2"/><circle cx="12" cy="18" r="2.2"/><path d="M7.9 7.1l8 .7M7.3 7.8l3.6 8.2M16.8 8.8l-3.6 7.2"/></svg>
+  {% when 'domains' %}
+    <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M3.8 12h16.4M12 3.5c2.2 2.3 3.4 5.1 3.4 8.5S14.2 18.2 12 20.5M12 3.5C9.8 5.8 8.6 8.6 8.6 12s1.2 6.2 3.4 8.5"/></svg>
+  {% when 'projects' %}
+    <svg viewBox="0 0 24 24"><rect x="3.5" y="4" width="7" height="7" rx="1.5"/><rect x="13.5" y="4" width="7" height="7" rx="1.5"/><rect x="3.5" y="14" width="7" height="6" rx="1.5"/><path d="M14 17h6M17 14v6"/></svg>
+  {% when 'archive' %}
+    <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5v5l3.4 2M4.5 4.5 7 7"/></svg>
+  {% when 'about' %}
+    <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M12 10.5v6M12 7.3h.01"/></svg>
+  {% when 'second-brain' %}
+    <svg viewBox="0 0 24 24"><circle cx="5" cy="7" r="3"/><circle cx="19" cy="7" r="3"/><circle cx="12" cy="19" r="3"/><path d="M8 7h8M7 10l4 6M17 10l-4 6"/></svg>
+  {% when 'space' %}<svg viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg>
+  {% when 'terminal' %}<svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="3"/><path d="m7 8 4 4-4 4m6 0h4"/></svg>
+  {% when 'cooperate' %}<svg viewBox="0 0 24 24"><path d="M2 12l5-6 4 2m11 4-5-6-4 2-4 4 2 2 3-3 5 5-3 3-3-1-2-2-2 1-4-4M2 12l3 3m17-3-3 4"/></svg>
+  {% when 'solutions' %}<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M9 9a3 3 0 1 1 5 2.2c-1.6 1-2 1.8-2 3M12 17h.01"/></svg>
+  {% when 'klaus' %}<img data-theme-artwork="klaus_avatar" src="{{ '/assets/brand/klaus.svg' | relative_url }}" alt="" width="24" height="24">
+  {% when 'utilities' %}
+    <svg viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="2"/><rect x="14" y="3" width="7" height="7" rx="2"/><rect x="3" y="14" width="7" height="7" rx="2"/><rect x="14" y="14" width="7" height="7" rx="2"/></svg>
+  {% else %}
+    <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"/></svg>
+{% endcase %}

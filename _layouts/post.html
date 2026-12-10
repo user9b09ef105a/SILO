@@ -1,0 +1,67 @@
+---
+layout: default
+---
+{% assign content_lang = page.lang | default: site.default_lang %}
+<article class="article post shell" data-content-language="{{ content_lang }}" dir="{% if content_lang == 'fa' %}rtl{% else %}ltr{% endif %}">
+  <header class="article-header">
+    {% assign silo_path = page.taxonomy_path | default: page.domain | default: 'general' %}
+    {% assign silo_segments = silo_path | split: '/' %}
+    {% if silo_segments.size > 0 %}
+      <nav class="knowledge-breadcrumb" aria-label="Knowledge path">
+        {% assign silo_acc = '' %}
+        {% for segment in silo_segments %}
+          {% if silo_acc == '' %}{% assign silo_acc = segment %}{% else %}{% capture silo_acc %}{{ silo_acc }}/{{ segment }}{% endcapture %}{% endif %}
+          <a href="{{ '/library/' | relative_url }}?path={{ silo_acc | url_encode }}">{{ segment | replace: '-', ' ' }}</a>{% unless forloop.last %}<span aria-hidden="true">/</span>{% endunless %}
+        {% endfor %}
+      </nav>
+    {% endif %}
+    <div class="article-meta">
+      <time datetime="{{ page.date | date_to_xmlschema }}">{{ page.date | date: '%Y.%m.%d' }}</time>
+      {% if page.kind %}<span data-kind-label="{{ page.kind }}">{{ page.kind }}</span>{% endif %}
+      {% assign words = content | number_of_words %}{% assign minutes = words | divided_by: 220 | plus: 1 %}
+      <span><b class="plain" data-reading-minutes="{{ minutes }}">{{ minutes }}</b> <i class="plain" data-i18n="post.minRead">min read</i></span>
+      {% if page.updated %}<span><i class="plain" data-i18n="post.updated">updated</i> {{ page.updated | date: '%Y.%m.%d' }}</span>{% endif %}
+      <span class="lang-chip">{% if content_lang == 'fa' %}FA{% else %}EN{% endif %}</span>
+    </div>
+    <div class="article-facets facet-line">
+      <a href="{{ '/library/' | relative_url }}?domain={{ page.domain | default: 'general' }}" data-domain-label="{{ page.domain | default: 'general' }}">{{ page.domain | default: 'general' }}</a>
+      <a href="{{ '/library/' | relative_url }}?nature={{ page.nature | default: 'analysis' }}" data-nature-label="{{ page.nature | default: 'analysis' }}">{{ page.nature | default: 'analysis' }}</a>
+      <a href="{{ '/library/' | relative_url }}?media={{ page.media_type | default: 'text' }}" data-media-label="{{ page.media_type | default: 'text' }}">{{ page.media_type | default: 'text' }}</a>
+    </div>
+    <h1>{{ page.title | escape }}</h1>
+    {% if page.summary %}<p class="article-summary">{{ page.summary | escape }}</p>{% endif %}
+    {% if page.tags and page.tags.size > 0 %}<div class="tags article-tags">{% for tag in page.tags %}<a href="{{ '/library/' | relative_url }}?q={{ tag | url_encode }}">#{{ tag }}</a>{% endfor %}</div>{% endif %}
+  </header>
+
+  {% if page.translation_key %}{% assign translations = site.posts | where: 'translation_key', page.translation_key %}{% if translations.size > 1 %}<div class="translation-note"><span data-i18n="post.alsoAvailable">Also available:</span>{% for translated in translations %}{% if translated.url != page.url %}<a href="{{ translated.url | relative_url }}">{% if translated.lang == 'fa' %}فارسی{% else %}English{% endif %}</a>{% endif %}{% endfor %}</div>{% endif %}{% endif %}
+
+  {% if page.image %}<figure class="cover-media"><img src="{{ page.image | relative_url }}" alt="{{ page.image_alt | default: page.title | escape }}" fetchpriority="high">{% if page.image_caption %}<figcaption>{{ page.image_caption }}</figcaption>{% endif %}</figure>{% endif %}
+
+  <div class="prose">{{ content }}</div>
+
+  {% assign silo_content_id = page.content_id | default: page.slug %}
+  {% assign silo_children = site.posts | where: 'parent_id', silo_content_id | where: 'lang', content_lang | sort: 'series_order' %}
+  {% assign silo_series = nil %}
+  {% if page.series %}{% assign silo_series = site.posts | where: 'series', page.series | where: 'lang', content_lang | sort: 'series_order' %}{% endif %}
+  {% assign silo_parent = nil %}
+  {% if page.parent_id %}{% assign silo_parent = site.posts | where: 'content_id', page.parent_id | first %}{% endif %}
+  {% if silo_parent or silo_children.size > 0 or page.related_ids or page.series %}
+  <section class="knowledge-connections" aria-label="Connected knowledge">
+    <div class="section-heading"><h2>Connected knowledge</h2></div>
+    {% if silo_parent %}<p class="connection-parent"><strong>Parent:</strong> <a href="{{ silo_parent.url | relative_url }}">{{ silo_parent.title | escape }}</a></p>{% endif %}
+    {% if silo_children.size > 0 %}
+      <div class="connection-group"><strong>Inside this topic</strong><ul>{% for child in silo_children %}<li><a href="{{ child.url | relative_url }}">{{ child.title | escape }}</a></li>{% endfor %}</ul></div>
+    {% endif %}
+    {% if silo_series and silo_series.size > 1 %}
+      <div class="connection-group"><strong>Series</strong><ol>{% for item in silo_series %}<li{% if item.url == page.url %} aria-current="page"{% endif %}><a href="{{ item.url | relative_url }}">{{ item.title | escape }}</a></li>{% endfor %}</ol></div>
+    {% endif %}
+    {% if page.related_ids %}
+      <div class="connection-group"><strong>Related</strong><ul>{% for related_id in page.related_ids %}{% assign related_post = site.posts | where: 'content_id', related_id | first %}{% if related_post %}<li><a href="{{ related_post.url | relative_url }}">{{ related_post.title | escape }}</a></li>{% endif %}{% endfor %}</ul></div>
+    {% endif %}
+  </section>
+  {% endif %}
+
+  {% if page.source_url %}<p class="source-line"><span data-i18n="post.source">Source / reference:</span> <a href="{{ page.source_url }}" rel="noopener">{{ page.source_url }}</a></p>{% endif %}
+
+  <section class="article-actions" aria-label="Article actions" data-i18n-aria="post.actions"><button class="quiet-button" type="button" data-share-title="{{ page.title | escape }}" data-share-url="{{ page.url | absolute_url }}" data-i18n="post.share">Share</button><button class="quiet-button" type="button" data-copy-url="{{ page.url | absolute_url }}" data-i18n="post.copyLink">Copy link</button><a class="quiet-button" href="{{ '/library/' | relative_url }}" data-i18n="post.library">Library</a></section>
+</article>
