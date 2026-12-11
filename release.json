@@ -3,4 +3,4 @@ layout: null
 permalink: /release.json
 sitemap: false
 ---
-{"version":1,"release":"1.54.0","revision":{{ site.silo_commit | default: "" | jsonify }},"tree":{{ site.silo_tree | default: "" | jsonify }}}
+{"version":1,"release":"1.54.1","revision":{{ site.silo_commit | default: "" | jsonify }},"tree":{{ site.silo_tree | default: "" | jsonify }}}

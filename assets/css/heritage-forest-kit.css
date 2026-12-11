@@ -1,15 +1,5 @@
 /* Generated SILO Heritage Forest v1.0.0; original UI structure and other themes unchanged. */
 /* toolkit-experiences.css */
-:where(html[data-theme="silo-heritage-forest"]) .nx-day-marked:after{border-radius:50%;background:#c9a96b;}
-:where(html[data-theme="silo-heritage-forest"]) .nx-day-marked[data-kind=holiday]:after{background:#e58479;}
-:where(html[data-theme="silo-heritage-forest"]) .nx-day-marked[data-kind=estimate]:after{background:#E5C894;}
-:where(html[data-theme="silo-heritage-forest"]) .nx-month-events{border-top:1px solid var(--line);}
-:where(html[data-theme="silo-heritage-forest"]) .nx-event-row small{color:var(--muted);}
-:where(html[data-theme="silo-heritage-forest"]) .nx-event-dot{border-radius:50%;background:#c9a96b;}
-:where(html[data-theme="silo-heritage-forest"]) .nx-event-holiday,:where(html[data-theme="silo-heritage-forest"]) .nx-event-observed{background:#e58479;}
-:where(html[data-theme="silo-heritage-forest"]) .nx-event-estimate{background:#E5C894;}
-:where(html[data-theme="silo-heritage-forest"]) .nx-event-weekend{background:var(--muted);}
-:where(html[data-theme="silo-heritage-forest"]) .nx-month-events>p{color:var(--muted);}
 :where(html[data-theme="silo-heritage-forest"]) .nx-nexus-stage{border:1px solid #374C2A;border-radius:20px;background:radial-gradient(ellipse at 50% 70%,#102E2C,#081512 65%,#050E0B);}
 :where(html[data-theme="silo-heritage-forest"]) .nx-nexus-stage:before{background:linear-gradient(90deg,transparent 95%,rgba(141,155,105,0.062745) 96%),linear-gradient(transparent 95%,rgba(141,155,105,0.062745) 96%);background-size:35px 35px;}
 :where(html[data-theme="silo-heritage-forest"]) .nx-nexus-ring{border:1px solid rgba(141,155,105,0.36078);border-radius:50%;box-shadow:0 0 35px rgba(69,88,47,0.13333),inset 0 0 28px rgba(69,88,47,0.13333);}
@@ -23,10 +13,8 @@
 :where(html[data-theme="silo-heritage-forest"]) .nx-farm-metrics small{color:var(--muted);}
 :where(html[data-theme="silo-heritage-forest"]) .nx-code-readout{color:var(--accent);border:1px solid var(--line);border-radius:8px;}
 :where(html[data-theme="silo-heritage-forest"]) .nx-farm-milestone{border-block:1px solid var(--line);color:var(--accent);}
-:where(html[data-theme="silo-heritage-forest"]) .nx-event-reference{background:#e58479;}
 :where(html[data-theme="silo-heritage-forest"]) .nx-tool-shortcuts a{border:1px solid var(--line);border-radius:11px;background:var(--surface2);color:var(--text);text-decoration:none;}
 :where(html[data-theme="silo-heritage-forest"]) .nx-tool-shortcuts a:hover,:where(html[data-theme="silo-heritage-forest"]) .nx-tool-shortcuts a:focus-visible{border-color:var(--accent);color:var(--accent);}
-:where(html[data-theme="silo-heritage-forest"]) .nx-occasion-legend{color:var(--muted);}
 :where(html[data-theme="silo-heritage-forest"]) .nx-nexus-gridlight{border-radius:50%;background:radial-gradient(ellipse,rgba(141,155,105,0.1098),transparent 70%);}
 :where(html[data-theme="silo-heritage-forest"]) .nx-lattice-stage{background:radial-gradient(ellipse at 50% 45%,#11221E 0%,#081512 48%,#050E0B 82%);--nx-energy:#E5C894;}
 :where(html[data-theme="silo-heritage-forest"]) .nx-lattice-stage:focus-visible{outline:2px solid #E5C894;outline-offset:3px;}

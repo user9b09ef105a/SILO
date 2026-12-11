@@ -6,7 +6,7 @@
 
 This repository contains a knowledge and publishing platform operating under the SILO brand. It combines a private, Docker-based owner workspace with a bilingual English/Persian static Jekyll site, Git-backed version history and reviewed GitHub Pages deployment.
 
-Current release: **1.54.0** · [Implementation guide](docs/START_HERE.md) · [Publication history](docs/PUBLICATION_HISTORY.md) · [License](LICENSE) · [SILO9 brand assets and preview](docs/UPGRADE_1515.md) · [Minimal homepage](docs/UPGRADE_1516.md) · [Heritage Forest release](docs/UPGRADE_1530.md) · [1.54.0 lifecycle release](docs/UPGRADE_1540.md)
+Current release: **1.54.1** · [Implementation guide](docs/START_HERE.md) · [Publication history](docs/PUBLICATION_HISTORY.md) · [License](LICENSE) · [SILO9 brand assets and preview](docs/UPGRADE_1515.md) · [Minimal homepage](docs/UPGRADE_1516.md) · [Heritage Forest release](docs/UPGRADE_1530.md) · [1.54.1 lifecycle release](docs/UPGRADE_1540.md)
 
 ## Platform
 

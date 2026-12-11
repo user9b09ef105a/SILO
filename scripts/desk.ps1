@@ -72,11 +72,11 @@ if ($Pull -or $Rebuild -or $CleanBuild) {
 }
 else {
   $missingServices = @()
-  $previewImages = @(& docker image ls --quiet --filter 'reference=silo-publishing-preview:1.54.0')
+  $previewImages = @(& docker image ls --quiet --filter 'reference=silo-publishing-preview:1.54.1')
   if ($LASTEXITCODE -ne 0) { throw 'Could not inspect SILO preview images.' }
   if ($previewImages.Count -eq 0) { $missingServices += 'preview' }
 
-  $deskImages = @(& docker image ls --quiet --filter 'reference=silo-publishing-desk:1.54.0')
+  $deskImages = @(& docker image ls --quiet --filter 'reference=silo-publishing-desk:1.54.1')
   if ($LASTEXITCODE -ne 0) { throw 'Could not inspect SILO Desk images.' }
   if ($deskImages.Count -eq 0) { $missingServices += 'desk' }
   if ($missingServices.Count -gt 0) {

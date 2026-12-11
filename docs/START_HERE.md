@@ -1,6 +1,6 @@
-# SILO v1.54.0 — Standalone implementation
+# SILO v1.54.1 — Standalone implementation
 
-Production is `user9b09ef105a/SILO`. Development uses Git branches or an optional local worktree, not a separate development repository. Desk remains production-only. Keep private records in a separate repository. See [1.54.0 notes](UPGRADE_1540.md).
+Production is `user9b09ef105a/SILO`. Development uses Git branches or an optional local worktree, not a separate development repository. Desk remains production-only. Keep private records in a separate repository. See [1.54.1 notes](UPGRADE_1541.md).
 
 Run `ruby scripts/test-foundation.rb` inside the preview container before deployment.
 
@@ -94,7 +94,7 @@ No sample posts, starter packs, or retired brand presets ship with this release.
 
 ## Kit Discovery
 
-See [Kit Discovery](TOOLKIT_DISCOVERY.md) for the new holidays and occasions, 3D NEXUS 3D Cube, VERDANT / Island Garden, local progress and source-only upgrade instructions.
+See [Kit Discovery](TOOLKIT_DISCOVERY.md) for calendar explorer, prayer times, 3D NEXUS 3D Cube, VERDANT / Island Garden, local progress and source-only upgrade instructions.
 
 See [Audio guide](AUDIO.md) for site-wide music and game sounds.
 

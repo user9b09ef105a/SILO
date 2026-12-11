@@ -440,7 +440,6 @@ html:where(html[data-theme="silo-heritage-forest"])[data-active-lang="en"] .smar
 :where(html[data-theme="silo-heritage-forest"]) .nx-days button{border-radius:10px;}
 :where(html[data-theme="silo-heritage-forest"]) .nx-days .today{border-color:var(--accent);color:var(--accent);}
 :where(html[data-theme="silo-heritage-forest"]) .nx-days button[aria-pressed=true]{background:var(--accent);color:#081512;}
-:where(html[data-theme="silo-heritage-forest"]) .nx-days .friday:not([aria-pressed=true]){color:#d28788;}
 :where(html[data-theme="silo-heritage-forest"]) .nx-day-detail{border-top:1px solid var(--line);}
 :where(html[data-theme="silo-heritage-forest"]) .nx-game-board button{color:var(--accent);background:var(--surface2);}
 :where(html[data-theme="silo-heritage-forest"]) .nx-game-board button.lit{background:var(--accent);color:#081512;box-shadow:0 0 22px color-mix(in srgb,var(--accent) 40%,transparent);}

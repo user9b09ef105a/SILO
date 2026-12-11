@@ -198,7 +198,6 @@ $required = @(
   'assets/js/second-brain.js',
   'assets/js/utilities.js',
   'assets/js/cognition.js',
-  'assets/js/occasions.js',
   'assets/js/experiences.js',
   'assets/js/retro.js',
   'scripts/test-retro.js',

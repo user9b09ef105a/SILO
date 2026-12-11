@@ -36,7 +36,6 @@
   "tools": {
     "clock": true,
     "calendar": true,
-    "converter": true,
     "games": true,
     "signal": true,
     "logic": true,
@@ -48,7 +47,6 @@
     "engineering": true,
     "adapt": true,
     "english": true,
-    "occasions": true,
     "cube": true,
     "farm": true,
     "retro": true
@@ -171,10 +169,6 @@
           {
             "en": "Product",
             "fa": "محصول"
-          },
-          {
-            "en": "Strategy",
-            "fa": "راهبرد"
           },
           {
             "en": "Other",
@@ -388,10 +382,6 @@
       "fa": ""
     },
     "calendar": {
-      "en": "",
-      "fa": ""
-    },
-    "converter": {
       "en": "",
       "fa": ""
     },

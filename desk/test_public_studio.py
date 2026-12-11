@@ -25,17 +25,26 @@ class PublicStudioTests(unittest.TestCase):
         self.assertTrue(read(self.repo)['master'])
         self.assertTrue(all(v['enabled'] for v in self.cfg['features'].values()))
     def test_toolkit_discovery_controls(self):
-        for k in ('occasions','cube','farm','retro'):
+        for k in ('cube','farm','retro'):
             self.assertTrue(self.cfg['tools'][k])
             self.cfg['tools'][k]=False
         self.assertEqual(save(self.repo,self.cfg),read(self.repo))
-        for k in ('occasions','cube','farm','retro'):
+        for k in ('cube','farm','retro'):
             self.assertFalse(read(self.repo)['tools'][k])
-        for k in ('occasions','cube','farm','retro'):
+        for k in ('cube','farm','retro'):
             del self.cfg['tools'][k]
-        self.assertTrue(all(validate(self.repo,self.cfg)['tools'][k] for k in ('occasions','cube','farm','retro')))
+        self.assertTrue(all(validate(self.repo,self.cfg)['tools'][k] for k in ('cube','farm','retro')))
         self.cfg['tools']['unknown']=True
         with self.assertRaises(ValueError): validate(self.repo,self.cfg)
+    def test_retired_controls_and_category_migration(self):
+        self.cfg['tools'].update(converter=True,occasions=True)
+        self.cfg['names']['converter']={'en':'Old','fa':'Old'}
+        cat=next(f for f in self.cfg['forms']['proposal'] if f['id']=='category')
+        cat['options'].append({'en':'Strategy','fa':'راهبرد'})
+        result=save(self.repo,self.cfg)
+        self.assertNotIn('converter',result['tools']); self.assertNotIn('occasions',result['tools'])
+        self.assertNotIn('converter',result['names']); self.assertTrue(result['tools']['strategy'])
+        self.assertNotIn('Strategy',[o['en'] for f in result['forms']['proposal'] if f['id']=='category' for o in f['options']])
     def test_connect_migration(self):
         for k in ('cooperate','solutions','terminal','space'):
             del self.cfg['features'][k];del self.cfg['panels'][k]
