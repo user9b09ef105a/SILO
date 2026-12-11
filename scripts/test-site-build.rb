@@ -230,8 +230,11 @@ Dir.mktmpdir('silo-site-test-') do |tmp|
   abort 'Graph catalog includes private draft' if catalog.any? { |x| x['title']=='Graph private draft' }
   settings = JSON.parse(File.read(File.join(dest,'public-access.json')))
   abort 'Static settings missing' unless settings['features'].keys.sort == %w[cooperate graph solutions space terminal utilities]
-  %w[occasions cube farm retro].each { |k| abort "Missing toolkit setting: #{k}" unless settings['tools'].key?(k) }
-  %w[assets/js/occasions.js assets/js/experiences.js assets/css/toolkit-experiences.css].each { |name| abort "Missing toolkit asset: #{name}" unless File.file?(File.join(dest,name)) }
+  %w[cube farm retro].each { |k| abort "Missing toolkit setting: #{k}" unless settings['tools'].key?(k) }
+  %w[assets/js/experiences.js assets/css/toolkit-experiences.css].each { |name| abort "Missing toolkit asset: #{name}" unless File.file?(File.join(dest,name)) }
+  abort 'Retired Kit setting emitted' if %w[converter occasions].any? { |k| settings['tools'].key?(k) || settings.fetch('names',{}).key?(k) }
+  abort 'Retired occasion asset emitted' if File.exist?(File.join(dest,'assets/js/occasions.js'))
+  abort 'Retired proposal category emitted' if settings['forms']['proposal'].any? { |f| f['id']=='category' && f['options'].any? { |o| o['en'].downcase=='strategy' || o['fa']=='راهبرد' } }
   abort 'Removed Legal page emitted' if File.exist?(File.join(dest,'legal/index.html'))
   abort 'Legal navigation still present' if [home,doc,library].any? { |page| page.css('a').any? { |a| a['href'].to_s.include?('/legal/') } }
   %w[LICENSE NOTICE THIRD_PARTY_NOTICES.md].each do |name|

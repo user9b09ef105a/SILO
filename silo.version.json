@@ -1,7 +1,7 @@
 {
-  "version": "1.54.0",
+  "version": "1.54.1",
   "name": "SILO",
   "data_pack_schema": "silo-data-pack/v1",
   "source_schema": "silo-source-ownership/v1",
-  "notes": "Portable state, staged selective restoration, clean baseline preparation, editable theme names."
+  "notes": "Calendar and collaboration refinement; portable state and theme controls preserved."
 }

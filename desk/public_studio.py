@@ -10,8 +10,8 @@ PATH = '_data/public_access.json'
 FEATURES = ('graph','utilities','cooperate','solutions','terminal','space')
 NEW_FEATURES = ('cooperate','solutions','terminal','space')
 PANELS = ('library',*FEATURES)
-TOOLS = ('clock','calendar','converter','games','signal','logic','eq','critical','creative','strategy','scan','engineering','adapt','english','occasions','cube','farm','retro')
-NAME_KEYS = ('home', 'library', 'second-brain', 'space', 'about', 'cooperate', 'solutions', 'utilities', 'terminal', 'topics', 'domains', 'projects', 'archive', 'search', 'notes', 'klaus', 'cube', 'farm', 'retro', 'audio', 'clock', 'calendar', 'converter', 'games')
+TOOLS = ('clock','calendar','games','signal','logic','eq','critical','creative','strategy','scan','engineering','adapt','english','cube','farm','retro')
+NAME_KEYS = ('home', 'library', 'second-brain', 'space', 'about', 'cooperate', 'solutions', 'utilities', 'terminal', 'topics', 'domains', 'projects', 'archive', 'search', 'notes', 'klaus', 'cube', 'farm', 'retro', 'audio', 'clock', 'calendar',  'games')
 IMAGES = {'.png','.jpg','.jpeg','.gif','.webp'}
 
 def form_defaults():
@@ -72,7 +72,8 @@ def validate(repo,v,pending=None):
     # Older saved configurations can omit these three Kit controls.
     tools=v['tools']
     if isinstance(tools,dict):
-        tools={**{k:True for k in ('occasions','cube','farm','retro')},**tools}
+        tools={**{k:True for k in ('cube','farm','retro')},**tools}
+        tools.pop('converter',None); tools.pop('occasions',None)
     for k,val in shape(tools,TOOLS,'tools').items(): d['tools'][k]=boolean(val)
     for k,val in shape(v['panels'],PANELS,'panels').items():
         shape(val,d['panels'][k],k)
@@ -84,6 +85,7 @@ def validate(repo,v,pending=None):
     d['audio_icon']=v['audio_icon']
     d['klaus']=boolean(v['klaus'])
     names = {**d['names'], **v['names']} if isinstance(v['names'], dict) else v['names']
+    if isinstance(names,dict): names.pop('converter',None); names.pop('occasions',None)
     for key, labels in shape(names, NAME_KEYS, 'display names').items():
         d['names'][key]={lang:string(val,80,'display name') for lang,val in shape(labels,('en','fa'),'display name').items()}
     for key,fields in shape(v['forms'],('proposal','request'),'forms').items():
@@ -105,6 +107,9 @@ def validate(repo,v,pending=None):
                 shape(o,('en','fa'),'choice'); a,b=string(o['en'],120,'choice'),string(o['fa'],120,'choice')
                 if not a or not b: raise ValueError('Both choice labels are required.')
                 choices.append(dict(en=a,fa=b))
+            if key=='proposal' and id=='category':
+                choices=[o for o in choices if o['en'].casefold()!='strategy' and o['fa']!='راهبرد']
+                if f['type']=='select' and not choices: raise ValueError('Proposal category requires a remaining choice.')
             result.append(dict(id=id,en=en,fa=fa,type=f['type'],required=boolean(f['required']),max=f['max'],options=choices))
         d['forms'][key]=result
     g=shape(v['graph'],('links','groups'),'graph')

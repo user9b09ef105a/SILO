@@ -4,7 +4,7 @@ services:
     build:
       context: .
       dockerfile: Dockerfile.preview
-    image: silo-publishing-stage-preview:1.54.0
+    image: silo-publishing-stage-preview:1.54.1
     working_dir: /workspace
     init: true
     environment:

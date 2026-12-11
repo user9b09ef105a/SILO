@@ -1,30 +1,10 @@
 # SILO Kit Discovery — v1.38.0-alpha
 
-The three additions are static browser programs. They do not require SILOBOT, a public backend, user accounts, API credentials, third-party runtime libraries or new services. Once published, GitHub Pages serves the files. A current browser with Intl calendar and CSS 3D support is recommended. The programs do not assess IQ, EQ or personality; NEXUS is an abstract interactive pattern puzzle, and PELAGOS is a fictional simulation.
+The browser programs are static browser programs. They do not require SILOBOT, a public backend, user accounts, API credentials, third-party runtime libraries or new services. Once published, GitHub Pages serves the files. A current browser with Intl calendar and CSS 3D support is recommended. The programs do not assess IQ, EQ or personality; NEXUS is an abstract interactive pattern puzzle, and PELAGOS is a fictional simulation.
 
-## Calendar Explorer: holidays and occasions
+## Calendar Explorer
 
-1. Open Kit and select a calendar: Gregorian, Solar Hijri or civil Lunar Hijri.
-2. Select a region: all, Iran, US federal, England & Wales, or selected world occasions.
-3. Browse months or jump to a Gregorian date. The selected day displays equivalent dates in all three calendar systems, bilingual holiday/occasion labels and their categories. Month markers and the scrollable month list distinguish holidays/observed dates, lunar estimates and cultural occasions. Fridays are marked for Iran.
-4. Change the site's language to Persian for Persian labels and RTL. Region is separate from language: English is not a single holiday jurisdiction.
-
-### Scope and accuracy
-
-- The Iran catalog includes 10 recurring solar holiday entries, 17 recurring religious holiday entries, Friday weekly rest and selected cultural/national occasions (including Yalda, Chaharshanbe Suri, Saadi, Ferdowsi, Hafez, Khayyam and Teachers' Day).
-- A fixed published-date reference snapshot for Iranian year 1405 (March 21, 2026–March 20, 2027) replaces civil estimates of the religious holiday dates for that year. Solar and lunar observances may coincide; the snapshot yields 26 distinct holiday dates, excluding ordinary Fridays. This is a transcribed reference, not a live government feed. The date converter itself continues to show *civil* lunar dates, which can differ from Iranian official reckoning. All other years' religious holidays are estimates.
-- US federal and England & Wales regular holiday rules are implemented with normal substitute/observed-date rules. Fixed dates on weekends and substitute dates are both listed, with different labels. Special bank holidays, jurisdiction-specific holidays, inauguration exceptions, ad hoc closures and historical law changes are not represented. England & Wales is not all of the UK. The international occasions are a curated selection, not all UN observances.
-- Rules reflect current-era conventions and are not an authoritative historical record. The date-conversion range is 1900–2200; an annual official holiday calendar must be consulted for legal, payroll, travel or time-critical use. No network request is made to holiday websites; the source links are for independent verification.
-
-Reference sources consulted on 2026-12-02:
-
-- US Office of Personnel Management federal holidays and observed-day rules: https://www.opm.gov/policy-data-oversight/pay-leave/federal-holidays/
-- GOV.UK regular England and Wales bank holidays and substitutes: https://www.gov.uk/bank-holidays
-- Iran's Calendar Center, University of Tehran (official source to verify updates): https://calendar.ut.ac.ir/
-- Published-date reference used for 1405 religious holidays: https://calendar.rooy.dad/en/1405 ; cross-check list at https://taghvimshamsi.ir/en/holidays/1405/
-- Selected cultural/national occasions: https://taghvimshamsi.ir/en/occasions/1405/ and https://www.persian-calendar.com/en/events/1404
-
-The program implements its own rules and bilingual labels; no third-party library or bulk dataset was bundled.
+Select Gregorian, Solar Hijri or civil Lunar Hijri. Browse months or jump to a Gregorian date. The selected day displays equivalent dates in all three calendar systems and prayer times. Calendar dates are civil calculations, not a local lunar observation.
 
 ## NEXUS / 3D Cube — نکسوس / مکعب سه‌بعدی
 
@@ -49,7 +29,7 @@ Every simulated day waters growing plants in plot order if enough freshwater is 
 
 ## Desk control and publishing
 
-Desk → Website → Kit features has three new independent settings: Holidays & occasions (`occasions`, requires Calendar), NEXUS 3D Cube (`cube`), and PELAGOS Ocean Grove (`farm`). These are separate from the existing Cognition Lab controls. The global optional-sections and Kit switches still apply. New controls default to enabled for clean installations and older valid public settings that do not yet contain those keys. Save locally; author preview reflects the new configuration after rebuild/refresh. Open Execute, review pending source changes, build the release, inspect port 4001 and approve publication. Static visibility settings are not authentication or access-control boundaries.
+Desk → Website → Kit features has independent settings: NEXUS 3D Cube (`cube`), and PELAGOS Ocean Grove (`farm`). These are separate from the existing Cognition Lab controls. The global optional-sections and Kit switches still apply. New controls default to enabled for clean installations and older valid public settings that do not yet contain those keys. Save locally; author preview reflects the new configuration after rebuild/refresh. Open Execute, review pending source changes, build the release, inspect port 4001 and approve publication. Static visibility settings are not authentication or access-control boundaries.
 
 The original public SILO artwork, homepage, legal files and publishing workflow are preserved. No game progress or private ideas become Git content; the only game-related public configuration is the feature flags. Browser storage is isolated by origin, so the public site, port 4000 and port 4001 have independent progress. Clearing site data or using another browser removes/changes progress. Storage may be unavailable in private browsing; in that case play remains in memory. All source and bundled assets are hosted on the site; a reload without network is not guaranteed because no service worker is installed.
 

@@ -3,7 +3,7 @@ services:
     build:
       context: .
       dockerfile: Dockerfile.preview
-    image: silo-publishing-preview:1.54.0
+    image: silo-publishing-preview:1.54.1
     working_dir: /workspace
     init: true
     environment:
@@ -44,7 +44,7 @@ services:
 
   # Serves only the last successful candidate built from a temporary Git index.
   release-preview:
-    image: silo-publishing-preview:1.54.0
+    image: silo-publishing-preview:1.54.1
     working_dir: /tmp
     init: true
     environment:
@@ -75,7 +75,7 @@ services:
     build:
       context: ./desk
       dockerfile: Dockerfile
-    image: silo-publishing-desk:1.54.0
+    image: silo-publishing-desk:1.54.1
     working_dir: /app
     init: true
     environment: &desk-env
@@ -107,7 +107,7 @@ services:
     build:
       context: ./desk
       dockerfile: Dockerfile
-    image: silo-publishing-desk:1.54.0
+    image: silo-publishing-desk:1.54.1
     working_dir: /app
     init: true
     environment: *desk-env
@@ -123,7 +123,7 @@ services:
     build:
       context: ./desk
       dockerfile: Dockerfile
-    image: silo-publishing-desk:1.54.0
+    image: silo-publishing-desk:1.54.1
     working_dir: /app
     init: true
     environment: *desk-env
